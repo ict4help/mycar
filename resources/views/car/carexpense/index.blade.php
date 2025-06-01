@@ -1,0 +1,91 @@
+@extends('layouts.app')
+
+@section('content')
+
+<title>{{ __('general.Car_Expenses') }}  {{ __('general.View') }}</title>
+
+<div class="container">
+    <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+        <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-basket-fill"></i> {{ __('general.Car_Expenses')}}</b>
+            <i class="bi bi-arrow-right-circle"></i>
+            <button class="btn btn-sm btn-dark text-white float-end">
+                <a href="{{route('carexpense.create')}}">
+                    <span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }}</b>
+                </a>
+            </button>
+        </div><hr>
+
+        <div class="p-3">
+            <table id="exampleExpenses" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($carexpenses) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%">
+                <thead>
+                    <tr>
+                        <th>{{ __('general.Car_Name') }}</th>
+                        <th>{{ __('general.Car_Shop_Name') }}</th>
+                        <th>{{ __('general.Car_Expense_Type_Short') }}</th>
+                        <th>{{ __('general.Car_Expense_Date') }}</th>
+                        <th>{{ __('general.Car_Km') }}</th>
+                        <th>{{ __('general.Car_Km_Type_Short') }}</th>                
+                        <th>{{ __('general.Car_Expense_Cost') }}</th>
+                        <th>{{ __('general.Currency') }}</th>
+                        <th>{{ __('general.Car_Expense_Note') }}</th>
+                        <th>{{__('general.Car_Options') }}</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    @if (count($carexpenses) > 0)
+                        @foreach ($carexpenses as $carexpense)
+                            <tr data-entry-id="{{ $carexpense->id }}">
+                                <td>{!! $carexpense->carGarage['carname'] ?? ''!!}</td>
+                                <td>{!! $carexpense->carShop['shop_name'] ?? ''!!}</td>
+                                <td>{!! $carexpense->carExpenseType['expensestypename'] ?? ''!!}</td>
+                                <td>{!! $carexpense->shopdate !!}</td>
+                                <td>{!! $carexpense->carodometer !!}</td>
+                                <td>{!! $carexpense->carOdometerType['car_odometer_types_name'] ?? ''!!}</td>                        
+                                <td>{!! $carexpense->expensescost !!}</td>
+                                <td>{!! $carexpense->carCurrency['currencyname'] ?? ''!!}</td>
+                                <td>{!! $carexpense->expensesnote !!}</td>
+                                <!-- <td>{!! \Illuminate\Support\Str::limit($carexpense->expensesnote, 20) !!}</td> -->
+                                <td>                        
+                                <a href="{{ route('carexpense.show',[$carexpense->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.Car_View') }}</a>
+                                <a href="{{ route('carexpense.edit',[$carexpense->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Car_Edit') }}</a>
+
+                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carexpense.destroy', $carexpense->id])) !!}
+                                {!! Form::submit(__('general.Car_Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
+                                {!! Form::close() !!}
+                                </td>
+                            </tr>
+                        @endforeach
+                    @else
+                    @endif
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@stop
+
+@section('javascript')
+
+    <script type="text/javascript">
+        $('#exampleExpenses').DataTable({
+            layout: {
+              topStart: {
+                  buttons: ['copy', 'csv', 'excel', 'print']
+              }
+            },
+            scrollX: true,
+            responsive: true,
+            //columnDefs: [{ width: '8%', targets: 0 }] //the width of an column (e.g. 1 is first one)
+
+        });
+    </script>
+
+    <script>
+        window._token = '{{ csrf_token() }}';
+        window.route_mass_crud_entries_destroy = '{{ route('carexpense.mass_destroy') }}';
+    </script>
+
+@endsection

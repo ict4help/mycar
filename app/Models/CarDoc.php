@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\CarGarage;
+
+class CarDoc extends Model
+{
+    use HasFactory;
+
+    protected $table = 'car_docs';
+    protected $fillable = ['carid', 'carpath', 'carpicture', 'cardocument', 'created_by'];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        CarDoc::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function CarGarage()
+    {
+        return $this->belongsTo(CarGarage::class, 'carid');
+    }
+}

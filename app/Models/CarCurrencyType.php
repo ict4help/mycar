@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Auth;
+
+class CarCurrencyType extends Model
+{
+    use HasFactory;
+
+    protected $table = 'currencies';
+    protected $fillable = ['currencyname', 'created_by', 'updated_by'];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        CarExpenseType::observe(new \App\Observers\UserActionsObserver);
+    }
+
+}

@@ -1,0 +1,2 @@
+<!-- <img height="30" id="svg_2" width="120" x="10" y="10" src="myfiles/uploads/logo/logo.png" class="mx-auto d-block" alt="..."> -->
+<img height="35" width="100" src="myfiles/uploads/logo/logo.png" class="mx-auto d-block" alt="...">
