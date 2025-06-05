@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UsersController;
 use App\Http\Controllers\CarGaragesController;
 use App\Http\Controllers\CarServicesController;
 use App\Http\Controllers\CarServiceTypesController;
@@ -68,7 +69,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('cargarage', 'App\Http\Controllers\CarGaragesController');
     Route::post('cargarage_mass_destroy', [CarGaragesController::class, 'massDestroy'])->name('cargarage.mass_destroy');
     Route::get('/cargarage/makedefault/{id}', [App\Http\Controllers\CarGaragesController::class, 'makeDefault'])->name('cargarage.makeDefault');
-
+    Route::post('/cargarage/dragdefault/{carid}/{docid}', [App\Http\Controllers\CarGaragesController::class, 'dragDefault'])->name('cargarage.dragDefault');
 
     //Service
     Route::resource('carservice', 'App\Http\Controllers\CarServicesController');

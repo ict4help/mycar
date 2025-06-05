@@ -4,7 +4,9 @@
 
 <title>{{ __('general.Car_Locations') }}</title>
 
-<div class="text-center text-secondary fs-4">{{ __('general.Car_Locations') }} | {{ __('general.View') }}</div><br>
+    <div class="text-left px-4 fs-4" style="margin-left: 90px;">
+        <b><i class="bi bi-car-front-fill"></i> {{ __('general.Car_Locations')}} | {{ __('general.View') }}</b>
+    </div><hr>
 
 <div class="container shadow-lg border p-4">
 

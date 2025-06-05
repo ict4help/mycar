@@ -167,6 +167,7 @@ return [
     'Make_Car_Default' => 'Implicit',
     'Make_Car_Default_Text' => 'Seteaza ca Implicit pentru a aparea in Pagina Principala.',
     'Made_Default' => 'Masina a fost setata ca Principala.',
+    'Drag_Car_Text' => 'Trageti o masina in fata primei pentru a o face implicita',
 
     //Car Expense
     'Expenses' => 'Cheltuieli',

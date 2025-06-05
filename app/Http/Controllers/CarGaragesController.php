@@ -36,29 +36,6 @@ class CarGaragesController extends Controller
     }
 
     /**
-     * Make the Car as Default.
-     */
-    public function makeDefault(Request $request, string $id)
-    {
-        $userId = auth()->id();
-
-        $cargarage = CarGarage::findOrFail($id);
-
-        // Check ownership
-        if ((int)$cargarage->created_by !== (int)$userId) {
-            abort(403, 'Unauthorized action.');
-        }
-
-        // Reset all user's garages to NO
-        CarGarage::where('created_by', $userId)->update(['make_default' => 'NO']);
-
-        // Set selected one to YES
-        CarGarage::where('id', $id)->update(['make_default' => 'YES']);
-
-        return redirect()->route('cargarage.index')->with('success', __('general.Made_Default'));
-    }
-
-    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -194,15 +171,16 @@ class CarGaragesController extends Controller
 
         $mycarpath = CarDoc::where('carid', $id)->orderBy('id', 'desc')->value('carpath');
         $carpicture = CarDoc::where('carid', $id)->where('car_selection', 1)->orderBy('id', 'desc')->value('carpicture');
-        //dd($carpicture);
         $picturepath = '../myfiles/uploads/Car/' .$mycarpath .'/' .$carpicture;
-        //dd($picturepath);
 
-        $cardocs = Storage::disk('publiclocalcarpath')->files($mycarpath);
+        $cardocpics = CarDoc::where('carid', $id)->get()->sortByDesc('car_selection');
+        //dd($cardocpic);
+
         $carimgs = Storage::disk('publiclocalcarpath')->files($mycarpath);
+        $cardocs = Storage::disk('publiclocalcarpath')->files($mycarpath);
         //dd($cardocs);
 
-        return view('car/cargarage.show', compact('cargarage', 'picturepath', 'cardocs', 'carimgs'));
+        return view('car/cargarage.show', compact('cargarage', 'picturepath', 'cardocs', 'carimgs', 'cardocpics'));
     }
 
     /**
@@ -277,7 +255,7 @@ class CarGaragesController extends Controller
                 //dd($imageName);
                 $carpicture1 = $imageName;
                 $cardocument1 = $docName;
-                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed on cargarage main page
+                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed as preview on cargarage SHOW page
                 DB::insert('INSERT INTO car_docs (carid, car_selection, carpath, carpicture, cardocument, created_by) VALUES (?, ?, ?, ?, ?, ?)', array($id, $carselection, $foldername, $carpicture1, $cardocument1, $created_by));
             }elseif ($carpicture) {
                 $validated = request()->validate(
@@ -292,7 +270,7 @@ class CarGaragesController extends Controller
                 $imageName = substr($imagePath, ++$vinlen, 44);
                 //dd($imageName);
                 $carpicture1 = $imageName;
-                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed on cargarage main page
+                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed as preview on cargarage SHOW page
                 DB::insert('INSERT INTO car_docs (carid, car_selection, carpath, carpicture, created_by) VALUES (?, ?, ?, ?, ?)', array($id, $carselection, $foldername, $carpicture1, $created_by));
             }elseif ($cardocument) {
                 $validated = request()->validate(
@@ -312,6 +290,59 @@ class CarGaragesController extends Controller
 
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Updated_Successfully'));
         //return redirect()->back()->with('success', "The Car was updated with success.");
+    }
+
+    /**
+     * Make the Car as Default.
+     */
+    public function makeDefault(Request $request, string $id)
+    {
+        $userId = auth()->id();
+
+        $cargarage = CarGarage::findOrFail($id);
+
+        // Check ownership
+        if ((int)$cargarage->created_by !== (int)$userId) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        // Reset all user's garages to NO
+        CarGarage::where('created_by', $userId)->update(['make_default' => 'NO']);
+
+        // Set selected one to YES
+        CarGarage::where('id', $id)->update(['make_default' => 'YES']);
+
+        return redirect()->route('cargarage.index')->with('success', __('general.Made_Default'));
+    }
+
+    /**
+     * Make the Car as Default.
+     */
+    public function dragDefault(Request $request, string $carid, string $docid)
+    {
+        $userId = auth()->id();
+
+        //dd($docid);
+
+        // Optionally check that this doc belongs to a car owned by the user
+        $doc = CarDoc::where('id', $docid)->where('carid', $carid)->firstOrFail();
+
+        // Reset all car_selection for that car to 0
+        CarDoc::where('carid', $carid)->update(['car_selection' => '0']);
+
+        // Set dragged CarDoc to default
+        CarDoc::where('id', $docid)->update(['car_selection' => '1']);
+
+        // Set this one as selected
+        /*$doc->car_selection = 1;
+        $doc->save();*/
+
+        /*return response()->json([
+            'status' => 'success',
+            'message' => 'CarDoc set as default.'
+        ]);*/
+
+        return redirect()->route('cargarage.index')->with('success', __('general.Made_Default'));
     }
 
     /**

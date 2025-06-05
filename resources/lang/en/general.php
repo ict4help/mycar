@@ -162,6 +162,7 @@ return [
     'Make_Car_Default' => 'Make Default',
     'Make_Car_Default_Text' => 'Make Default & Show in Dashboard as Main Car',
     'Made_Default' => 'Made the Car as Default',
+    'Drag_Car_Text' => 'Drag a car in front of the first one to make it default',
 
     //Car Expense
     'Expenses' => 'Expenses',
