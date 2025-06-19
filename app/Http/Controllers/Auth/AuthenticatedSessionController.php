@@ -27,7 +27,8 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
-        $request->session()->regenerate();
+        // $request->session()->regenerate();
+        session()->regenerate();
 
         return redirect()->intended(RouteServiceProvider::HOME);
     }
@@ -37,12 +38,17 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $locale = session('language');
         Auth::guard('web')->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+        session(['language' => $locale]);
 
-        $request->session()->invalidate();
+        // $request->session()->invalidate();
 
-        $request->session()->regenerateToken();
+        // $request->session()->regenerateToken();
 
-        return redirect('/');
+        // return redirect('/');
+        return redirect()->route('login');
     }
 }

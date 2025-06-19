@@ -41,7 +41,7 @@ class LanguageMiddleware
     }*/
 
     // We check if the User has a default language and if has then will be used as default language (not global, but only for him )
-    public function handle(Request $request, Closure $next): Response
+    /*public function handle(Request $request, Closure $next): Response
     {
         if (!Session::has('language')) {
             if (Auth::check() && Auth::user()->language) {
@@ -56,5 +56,14 @@ class LanguageMiddleware
             App::setLocale(Session::get('language'));
 
             return $next($request);
+    }*/
+
+    public function handle($request, Closure $next)
+    {
+        $locale = Session::get('language') ?? 'en';
+        // Session::put('locale', $locale); // We don't need to call Session::put() again in the middleware unless you're defaulting it.
+        App::setLocale($locale);
+
+        return $next($request);
     }
 }
