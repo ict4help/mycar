@@ -60,8 +60,9 @@ class CarGaragesController extends Controller
             $relations = [ 'carfueltype' => DB::table('car_fuel_types')->where('created_by', Auth()->user()->id)->pluck('fueltypename', 'id')];
             $relations1 = [ 'carfuelunit' => DB::table('car_fuel_units')->where('created_by', Auth()->user()->id)->pluck('fuelunitname', 'id')];
             $relations2 = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'currencyname')];
+            $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')];
 
-            return view('car/cargarage.create', $relations + $relations1 + $relations2);
+            return view('car/cargarage.create', $relations + $relations1 + $relations2 + $relations3);
         }
     }
 
@@ -193,8 +194,9 @@ class CarGaragesController extends Controller
         $relations = [ 'carfueltype' => DB::table('car_fuel_types')->where('created_by', Auth()->user()->id)->pluck('fueltypename', 'id')/*->prepend('Please select', ''),*/ ];
         $relations1 = [ 'carfuelunit' => DB::table('car_fuel_units')->where('created_by', Auth()->user()->id)->pluck('fuelunitname', 'id')/*->prepend('Please select', ''),*/ ];
         $relations2 = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'currencyname')/*->prepend('Please select', ''),*/ ];
+        $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')];
 
-        return view('car/cargarage.edit', compact('cargarage') + $relations + $relations1 + $relations2);
+        return view('car/cargarage.edit', compact('cargarage') + $relations + $relations1 + $relations2 + $relations3);
     }
 
     /**
@@ -345,45 +347,78 @@ class CarGaragesController extends Controller
         return redirect()->route('cargarage.index')->with('success', __('general.Made_Default'));
     }
 
+    public function copyCar($id)
+    {
+        // Find the cargarage
+        $cargarage = CarGarage::findOrFail($id);
+        //dd($cargarage->cargarage_name);
+
+        // Create a duplicate
+        //$newcargarage = $cargarages->replicate();
+        //$newcargarage->save();
+
+        // Create a duplicate
+        $maxid = Cargarage::orderBy('id', 'desc')->max('id');
+        $carname = $cargarage->carname . '_copied' . $maxid;
+        $cargarage_code = $cargarage->cargarage_code . '_copied' . $maxid;
+        $carvin = $cargarage->carvin . '_copied' . $maxid;
+        $created_by = auth()->id();
+
+        Cargarage::create([
+            'carname' => $carname,
+            'cargarage_code' => $cargarage_code,
+            'caryear' => $cargarage->caryear,
+            'carvin' => $carvin,
+            'cargarageodometer' => $cargarage->cargarageodometer,
+            'carodometertype' => $cargarage->carodometertype,
+            'carpurchasedate' => $cargarage->carpurchasedate,
+            'currency' => $cargarage->currency,
+            'carpurchaseprice' => $cargarage->carpurchaseprice,
+            'carfueltype' => $cargarage->carfueltype,
+            'carfuelunit' => $cargarage->carfuelunit,
+            'cartankcapacity' => $cargarage->cartankcapacity,
+            'carnote' => $cargarage->carnote,
+            'make_default' => $cargarage->make_default,
+            'created_by' => $created_by,
+            'updated_by' => $created_by,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('cargarage.index')->with('success', __('general.Record_Copied'));
+    }
+
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
     {
         //
-        $cardocid = CarDoc::where('carid', $id)->value('id');
-        $cardoc = CarDoc::findOrFail($cardocid);
+        $request = CarGarage::findOrFail($id);
+        $cardoc = CarDoc::where('carid', $id)->first();
 
-        $folderPath=public_path('/myfiles/uploads/Car/' . $cardoc->carpath);
-        //dd($folderPath);
-        if ($folderPath != false) {
-            $folder =File::deleteDirectory($folderPath);
-        }else{} 
-        
-        $cardocvinpath = CarDoc::where('carid', $id)->value('carpath');
-        $cardocvins = CarDoc::where('carpath', $cardocvinpath)->get();
-            foreach ($cardocvins as $cardocvin) {
-                $cargaragedoc = CarDoc::findOrFail($cardocvin->id);
-                //dd($cardocvin->id);
-                $cargaragedoc->delete();                
+        if ($cardoc) {
+            $folderPath = public_path('/myfiles/uploads/Car/' . $cardoc->carpath);
+
+            if (File::exists($folderPath)) {
+                File::deleteDirectory($folderPath);
             }
+        }
 
-        $carexpenses = CarExpense::where('carid', $id)->get();
-            foreach ($carexpenses as $carexpense) {
-                $carexpense = CarExpense::findOrFail($carexpense->id);
-                //dd($carexpense->id);
-                $carexpense->delete();                
-            }
+        // List all related models to delete by carid
+        $relatedModels = [
+            CarDoc::class,
+            CarExpense::class,
+            CarService::class,
+        ];
 
-        $carservices = CarService::where('carid', $id)->get();
-            foreach ($carservices as $carservice) {
-                $carservice = CarService::findOrFail($carservice->id);
-                //dd($carservice->id);
-                $carservice->delete();                
-            }       
+        // Delete all related records in bulk
+        foreach ($relatedModels as $model) {
+            $model::where('carid', $id)->delete();
+        }
 
-        $cargarage = CarGarage::findOrFail($id);
-        $cargarage->delete();
+        // Delete the car
+        $request->delete();
 
         return redirect()->route('cargarage.index')->with('success', __('general.Deleted_Successfully'));
     }

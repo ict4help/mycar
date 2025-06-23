@@ -71,7 +71,7 @@
                         </div>           
                     @else
                     @endif                    
-                    <a class="float-end" href="{{ __('general.App_Link') }}" target="_blank">© {{date('Y')}} {{ __('general.App_Name') }}. {{ __('general.AllRightReserver') }}</a>
+                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ __('general.App_Name') }}. {{ __('general.AllRightReserver') }}</a>
                 </div>
             </div>
         </main>

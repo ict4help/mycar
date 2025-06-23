@@ -148,7 +148,7 @@
 @section('javascript')
 
 <script type="text/javascript"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
 
 <script type="text/javascript">
 	const ctx = document.getElementById('myChart');
@@ -227,9 +227,19 @@ new Chart(ctx1, {
 
 <!-- Car Service Odometer -->
 <!-- Odometer CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/odometer/themes/odometer-theme-default.css">
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/odometer/themes/odometer-theme-default.css"> -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+/*@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');*/
+
+/* latin */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/orbitron/v34/yMJMMIlzdpvBhQQL_SC3X9yhF25-T1ny_CmBoWgz.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 body {
 	background-color: #111;
@@ -239,12 +249,12 @@ body {
 
 .odometer {
 	font-family: 'Orbitron', sans-serif;
-	font-size: 72px;
+	font-size: 70px;
 	color: #00ffcc;
 	text-shadow: 0 0 5px #00ffee, 0 0 10px #00ffee, 0 0 20px #00ffee;
 	background: #000;
 	border-radius: 12px;
-	padding: 20px 40px;
+	padding: 20px 10px;
 	display: inline-block;
 	margin: 40px auto;
 	box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
@@ -262,7 +272,7 @@ h2 {
 	}
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/odometer/odometer.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/odometer/odometer.min.js"></script> -->
 <script>
 	document.addEventListener("DOMContentLoaded", function () {
 	document.getElementById('odometerGarage').innerText = {{ $odometerGarage }};

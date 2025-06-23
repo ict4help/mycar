@@ -47,7 +47,7 @@ return [
     'New_Placeholder' => 'Create new option...',
     'Update_Denied' => 'This Record cannot be Updated!',
     'Delete_Denied' => 'This Record cannot be Deleted!',
-    'Car_Garage' => 'Garage',
+    'Car_Garage' => 'Car',
     'View' => 'View',
     'Create' => 'Create',
     'Edit' => 'Edit',
@@ -68,6 +68,9 @@ return [
     'Car_Expenses' => 'Expenses',
     'Car_Shops' => 'Shops',
     'Car_Locations' => 'Locations',
+    'Record_Copied' => "Record Copied!",
+    'Copy' => "Copy",
+    'Copy_Confirm' => "Copy Confirm",
 
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',

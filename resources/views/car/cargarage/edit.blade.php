@@ -51,8 +51,19 @@
             </div>
 
             <div class="col-sm-6 mb-4 form-group">
+                {!! Form::label('carpurchasedate', __('general.Car_Purchased_Date'), ['class' => 'control-label']) !!}
+                {!! Form::date('carpurchasedate', old('carpurchasedate'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                <p class="help-block"></p>
+                @if($errors->has('carpurchasedate'))
+                    <p class="help-block">
+                        {{ $errors->first('carpurchasedate') }}
+                    </p>
+                @endif
+            </div>
+
+            <div class="col-sm-6 mb-4 form-group">
                 {!! Form::label('cargarageodometer', __('general.Car_Km'), ['class' => 'control-label']) !!}
-                {!! Form::text('cargarageodometer', old('cargarageodometer'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                {!! Form::number('cargarageodometer', old('cargarageodometer'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
                 <p class="help-block"></p>
                 @if($errors->has('cargarageodometer'))
                     <p class="help-block">
@@ -62,12 +73,23 @@
             </div>
 
             <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carpurchasedate', __('general.Car_Purchased_Date'), ['class' => 'control-label']) !!}
-                {!! Form::date('carpurchasedate', old('carpurchasedate'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                {!! Form::label('carodometertype', __('general.Car_Km_Type'), ['class' => 'control-label']) !!}
+                {!! Form::select('carodometertype', $carodometertype, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
                 <p class="help-block"></p>
-                @if($errors->has('carpurchasedate'))
+                @if($errors->has('carodometertype'))
                     <p class="help-block">
-                        {{ $errors->first('carpurchasedate') }}
+                        {{ $errors->first('carodometertype') }}
+                    </p>
+                @endif
+            </div>
+
+            <div class="col-sm-6 mb-4 form-group">
+                {!! Form::label('carpurchaseprice', __('general.Car_Purchased_Price'), ['class' => 'control-label']) !!}
+                {!! Form::number('carpurchaseprice', old('carpurchaseprice'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                <p class="help-block"></p>
+                @if($errors->has('carpurchaseprice'))
+                    <p class="help-block">
+                        {{ $errors->first('carpurchaseprice') }}
                     </p>
                 @endif
             </div>
@@ -83,18 +105,7 @@
                 @endif
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carpurchaseprice', __('general.Car_Purchased_Price'), ['class' => 'control-label']) !!}
-                {!! Form::text('carpurchaseprice', old('carpurchaseprice'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('carpurchaseprice'))
-                    <p class="help-block">
-                        {{ $errors->first('carpurchaseprice') }}
-                    </p>
-                @endif
-            </div>
-
-            <div class="col-sm-6 mb-4 form-group">
+            <div class="col-sm-6 mb-3 form-group">
                 {!! Form::label('carfueltype1', __('general.Car_Fuel_Type'), ['class' => 'control-label']) !!}
                 {!! Form::select('carfueltype', $carfueltype, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
                 <p class="help-block"></p>
@@ -105,7 +116,7 @@
                 @endif
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
+            <div class="col-sm-6 mb-3 form-group">
                 {!! Form::label('carfuelunit1', __('general.Car_Fuel_Unit'), ['class' => 'control-label']) !!}
                 {!! Form::select('carfuelunit', $carfuelunit, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
                 <p class="help-block"></p>
@@ -116,9 +127,9 @@
                 @endif
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
+            <div class="col-sm-6 mb-3 form-group">
                 {!! Form::label('cartankcapacity', __('general.Car_Tank_Capacity'), ['class' => 'control-label']) !!}
-                {!! Form::text('cartankcapacity', old('cartankcapacity'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                {!! Form::number('cartankcapacity', old('cartankcapacity'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
                 <p class="help-block"></p>
                 @if($errors->has('cartankcapacity'))
                     <p class="help-block">

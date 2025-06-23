@@ -68,6 +68,7 @@ Route::middleware('auth')->group(function () {
     //Car Garage
     Route::resource('cargarage', 'App\Http\Controllers\CarGaragesController');
     Route::post('cargarage_mass_destroy', [CarGaragesController::class, 'massDestroy'])->name('cargarage.mass_destroy');
+    Route::get('/cargarage/{id}/copy', [CarGaragesController::class, 'copyCar'])->name('cargarage.copy');
     Route::get('/cargarage/makedefault/{id}', [App\Http\Controllers\CarGaragesController::class, 'makeDefault'])->name('cargarage.makeDefault');
     Route::post('/cargarage/dragdefault/{carid}/{docid}', [App\Http\Controllers\CarGaragesController::class, 'dragDefault'])->name('cargarage.dragDefault');
 

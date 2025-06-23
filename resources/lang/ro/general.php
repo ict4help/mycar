@@ -48,18 +48,15 @@ return [
     'New_Placeholder' => 'Creaza o noua optiune...',
     'Update_Denied' => 'Aceasta inregistrare nu poate fi actualizata!',
     'Delete_Denied' => 'Aceasta inregistrare nu poate fi stearsa!',
-
-    'Car_Garage' => 'Masina mea',
+    'Car_Garage' => 'Masina',
     'View' => 'Vizualizeaza',
     'Create' => 'Adauga',
     'Edit' => 'Editeaza',
     'Enabled' => 'Activat',
     'Disabled' => 'Dezactivat',
-
     'Add_Car' => 'Adauga masina',
     'Total_Cars' => 'Total masini',
     'View_Cars' => 'Vizualizare masini',
-
     'Car_View' => 'Vezi',
     'Car_Edit' => 'Editeaza',
     'Car_Delete' => 'Sterge',
@@ -72,6 +69,9 @@ return [
     'Car_Expenses' => 'Cheltuieli',
     'Car_Shops' => 'Magazine',
     'Car_Locations' => 'Locatie',
+    'Record_Copied' => "Inregistrarea a fost copiata!",
+    'Copy' => "Copiaza",
+    'Copy_Confirm' => "Confirma copierea",
 
     //Menu
     'Settings' => 'Setari',
@@ -81,7 +81,7 @@ return [
     'Menu' => 'Meniu',
     'hello_world' => 'Salut',
     'Welcome' => "Welcome!",
-    'MyCar' => 'Masina mea',
+    'MyCar' => 'Masina',
     'Dashboard' => 'Pagina principala',
     'About_Us' => "Despre noi",
     'History' => "Istoric",

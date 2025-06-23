@@ -52,7 +52,7 @@
 
             <div class="col-sm-6 mb-4 form-group">
                 {!! Form::label('carodometer', __('general.Car_Km'), ['class' => 'control-label']) !!}
-                {!! Form::text('carodometer', old('carodometer'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                {!! Form::number('carodometer', old('carodometer'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
                 <p class="help-block"></p>
                 @if($errors->has('carodometer'))
                     <p class="help-block">
@@ -74,7 +74,7 @@
 
             <div class="col-sm-6 mb-4 form-group">
                 {!! Form::label('expensescost', __('general.Car_Expense_Cost'), ['class' => 'control-label']) !!}
-                {!! Form::text('expensescost', old('expensescost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                {!! Form::number('expensescost', old('expensescost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
                 <p class="help-block"></p>
                 @if($errors->has('expensescost'))
                     <p class="help-block">
