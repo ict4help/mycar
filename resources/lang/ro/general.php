@@ -45,7 +45,7 @@ return [
     'Delete' => 'Sterge',
     'Delete_Confirm' => 'Confirmati stergerea?',
     'Placeholder' => 'Alege o optiune...',
-    'New_Placeholder' => 'Creaza o noua optiune...',
+    'New_Placeholder' => 'Creeaza o noua optiune...',
     'Update_Denied' => 'Aceasta inregistrare nu poate fi actualizata!',
     'Delete_Denied' => 'Aceasta inregistrare nu poate fi stearsa!',
     'Car_Garage' => 'Masina',

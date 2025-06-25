@@ -325,8 +325,8 @@ class ComposerStaticInit2ea1303d62510f6a93f18802869fac14
         ),
         'Spatie\\Ignition\\' => 
         array (
-            0 => __DIR__ . '/..' . '/spatie/ignition/src',
-            1 => __DIR__ . '/..' . '/spatie/error-solutions/legacy/ignition',
+            0 => __DIR__ . '/..' . '/spatie/error-solutions/legacy/ignition',
+            1 => __DIR__ . '/..' . '/spatie/ignition/src',
         ),
         'Spatie\\Html\\' => 
         array (
@@ -366,8 +366,8 @@ class ComposerStaticInit2ea1303d62510f6a93f18802869fac14
         ),
         'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-            1 => __DIR__ . '/..' . '/psr/http-factory/src',
+            0 => __DIR__ . '/..' . '/psr/http-factory/src',
+            1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
         'Psr\\Http\\Client\\' => 
         array (
@@ -609,6 +609,7 @@ class ComposerStaticInit2ea1303d62510f6a93f18802869fac14
         'App\\Http\\Requests\\UpdateCarGarageRequest' => __DIR__ . '/../..' . '/app/Http/Requests/UpdateCarGarageRequest.php',
         'App\\Http\\Requests\\UpdateCarLocationRequest' => __DIR__ . '/../..' . '/app/Http/Requests/UpdateCarLocationRequest.php',
         'App\\Http\\Requests\\UpdateCarShopRequest' => __DIR__ . '/../..' . '/app/Http/Requests/UpdateCarShopRequest.php',
+        'App\\Listeners\\SetLocaleAfterLogin' => __DIR__ . '/../..' . '/app/Listeners/SetLocaleAfterLogin.php',
         'App\\Models\\CarCurrencyType' => __DIR__ . '/../..' . '/app/Models/CarCurrencyType.php',
         'App\\Models\\CarDoc' => __DIR__ . '/../..' . '/app/Models/CarDoc.php',
         'App\\Models\\CarExpense' => __DIR__ . '/../..' . '/app/Models/CarExpense.php',

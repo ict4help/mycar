@@ -58,6 +58,7 @@ return array(
     'App\\Http\\Requests\\UpdateCarGarageRequest' => $baseDir . '/app/Http/Requests/UpdateCarGarageRequest.php',
     'App\\Http\\Requests\\UpdateCarLocationRequest' => $baseDir . '/app/Http/Requests/UpdateCarLocationRequest.php',
     'App\\Http\\Requests\\UpdateCarShopRequest' => $baseDir . '/app/Http/Requests/UpdateCarShopRequest.php',
+    'App\\Listeners\\SetLocaleAfterLogin' => $baseDir . '/app/Listeners/SetLocaleAfterLogin.php',
     'App\\Models\\CarCurrencyType' => $baseDir . '/app/Models/CarCurrencyType.php',
     'App\\Models\\CarDoc' => $baseDir . '/app/Models/CarDoc.php',
     'App\\Models\\CarExpense' => $baseDir . '/app/Models/CarExpense.php',
