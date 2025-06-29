@@ -62,7 +62,7 @@
             </div>
 
             <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carodometertype1', __('general.Car_Odometer_Type'), ['class' => 'control-label']) !!}
+                {!! Form::label('carodometertype', __('general.Car_Odometer_Type'), ['class' => 'control-label']) !!}
                 {!! Form::select('carodometertype', $carodometertype, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
                 <p class="help-block"></p>
                 @if($errors->has('carodometertype'))
@@ -85,7 +85,8 @@
 
             <div class="col-sm-6 mb-4 form-group">
                 {!! Form::label('servicecost', __('general.Car_Service_Cost'), ['class' => 'control-label']) !!}
-                {!! Form::number('servicecost', old('servicecost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                <!-- {!! Form::number('servicecost', old('servicecost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!} -->
+                <input type="number" step="any" min="0" name="servicecost" value="{{$carservice->servicecost}}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
                 <p class="help-block"></p>
                 @if($errors->has('servicecost'))
                     <p class="help-block">

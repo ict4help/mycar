@@ -32,6 +32,8 @@ return [
 
     //User
     'Language' => 'Language',
+    'One_Word' => 'Please enter only one word!',
+    'No_Space' => 'No space between words!',
 
     //Index Page View
     'No_Entries_in_Table' => 'No entries in table',

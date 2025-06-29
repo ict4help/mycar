@@ -25,7 +25,7 @@
 
         <div>
             <x-input-label for="email" :value="__('general.Email')" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required autocomplete="username" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" placeholder="{{ __('general.One_Lower_Word_Only') }}" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
@@ -57,7 +57,11 @@
 
             <div class="col-6">
                 <x-input-label for="role_id" :value="__('general.User_Role')" />
+                @if(Auth::user()->role === 'Admin')
                 {!! Form::select('role', ['Admin' => __('general.User_Role_Admin'), 'User' => __('general.User_Role_User')], old('role', $user->role), ['class' => 'form-control', 'placeholder' => __('general.Selection')]) !!}
+                @else
+                {!! Form::select('role', ['Admin' => __('general.User_Role_Admin'), 'User' => __('general.User_Role_User')], old('role', $user->role), ['class' => 'form-control', 'disabled' => 'true']) !!}
+                @endif
                 <x-input-error :messages="$errors->get('role_id')" class="mt-2" />
             </div>
         </div>

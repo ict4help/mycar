@@ -378,7 +378,7 @@ class CarGaragesController extends Controller
             'carfuelunit' => $cargarage->carfuelunit,
             'cartankcapacity' => $cargarage->cartankcapacity,
             'carnote' => $cargarage->carnote,
-            'make_default' => $cargarage->make_default,
+            'make_default' => 'NO',
             'created_by' => $created_by,
             'updated_by' => $created_by,
             'created_at' => now(),

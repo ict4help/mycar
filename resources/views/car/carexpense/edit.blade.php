@@ -74,7 +74,8 @@
 
             <div class="col-sm-6 mb-4 form-group">
                 {!! Form::label('expensescost', __('general.Car_Expense_Cost'), ['class' => 'control-label']) !!}
-                {!! Form::number('expensescost', old('expensescost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
+                <!-- {!! Form::number('expensescost', old('expensescost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!} -->
+                <input type="number" step="any" min="0" name="expensescost" value="{{$carexpense->expensescost}}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
                 <p class="help-block"></p>
                 @if($errors->has('expensescost'))
                     <p class="help-block">

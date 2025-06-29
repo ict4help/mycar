@@ -33,6 +33,8 @@ return [
 
     //User
     'Language' => 'Limba',
+    'One_Word' => 'Un cuvant, fara spatii!',
+    'No_Space' => 'Fara spatii intre cuvinte!',
 
     //Index Page View
     'No_Entries_in_Table' => 'Nu sunt inregistrari in tabel',

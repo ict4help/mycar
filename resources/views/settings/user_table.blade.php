@@ -4,7 +4,7 @@
         <i class="bi bi-arrow-right-circle"></i>
         <button class="btn btn-sm btn-dark text-white float-end">
             <a href="{{route('user.create')}}">
-                <span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }} {{ __('general.User') }}</b>
+                <span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }}</b>
             </a>
         </button>
     </div><hr>
