@@ -59,7 +59,7 @@
         <!-- <p>Please check our video on <a href="" target="_blank">MyCar</a></p> -->
         <p>Check the demo on <a href="https://mycardemo.allinsidemarket.eu" target="_blank">DEMO</a></p>
         <p>You can thank to <a href="https://allinsidemarket.eu" target="_blank">Allinside Market Codes</a></p>
-        <p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside" target="_blank">Allinside</a></p><a href="https://buymeacoffee.com/allinside/extras" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+        <p>You can buy me a coffee <a href="https://buymeacoffee.com/allinside/extras" target="_blank">Allinside</a></p><a href="https://buymeacoffee.com/allinside/extras" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
     </div>
 </div>
 @stop
