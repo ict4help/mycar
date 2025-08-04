@@ -28,7 +28,7 @@
                         {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Car_Delete_Confirm'))."');", 'route' => ['cargarage.destroy', $cargarage->id])) !!}
                         {!! Form::submit(__('general.Car_Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
                         {!! Form::close() !!}
-                        @if($cargarage->make_default === null OR $cargarage->make_default === '' OR $cargarage->make_default === 'NO')
+                        @if($cargarage->make_default == 'NO')
                         <span><a href="{{ route('cargarage.makeDefault',[$cargarage->id]) }}" class="btn btn-sm btn-outline-secondary float-end" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Make_Car_Default_Text')}}">{{__('general.Make_Car_Default') }}</a></span>
                         @else
                         @endif

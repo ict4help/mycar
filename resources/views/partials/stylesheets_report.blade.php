@@ -22,8 +22,8 @@
 }
 </style>
 
-<link rel="stylesheet" href="{{ url('quickadmin/css/reports') }}/2.9.2-semantic.min.css"/>
-<link rel="stylesheet" href="{{ url('quickadmin/css/reports') }}/2.0.8-css-dataTables.semanticui.css"/>
-<link rel="stylesheet" href="{{ url('quickadmin/css/reports') }}/3.0.2-css-buttons.semanticui.css"/>
+<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/2.9.2-semantic.min.css"/>
+<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/2.0.8-css-dataTables.semanticui.css"/>
+<link rel="stylesheet" href="{{ url('public/quickadmin/css/reports') }}/3.0.2-css-buttons.semanticui.css"/>
 
 <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.2/css/responsive.bootstrap5.css"/>

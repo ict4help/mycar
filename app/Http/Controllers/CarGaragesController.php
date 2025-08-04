@@ -99,6 +99,7 @@ class CarGaragesController extends Controller
         $request->carfuelunit = Request::get('carfuelunit');
         $request->cartankcapacity = Request::get('cartankcapacity');
         $request->carnote = Request::get('carnote');
+        $request->make_default = 'NO';
         $request->created_by = Auth::user()->id;
 
         $request->save();

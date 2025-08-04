@@ -11,7 +11,7 @@ class CarDoc extends Model
     use HasFactory;
 
     protected $table = 'car_docs';
-    protected $fillable = ['carid', 'carpath', 'carpicture', 'cardocument', 'created_by'];
+    protected $fillable = ['carid', 'car_selection', 'carpath', 'carpicture', 'cardocument', 'created_by'];
 
     public static function boot()
     {
