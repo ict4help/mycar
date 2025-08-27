@@ -68,13 +68,13 @@
           <li><strong><div class="warning custom-block"><p class="custom-block-title">Warning</strong></div>
             One license is valid for one client (Non Company or Company). If you intend to use it for multiple clients and/or unlimited cars, you must purchase the application and install it on Premise Server. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
           </li>
-          * L1 - Non Company or Company & No License (1 car), L4 - Non Company & License (4 cars), L8 - Company & License
+          * L1 - Non Company or Company & No License (1 car), L4 - Non Company & License (4 cars), L8 - Company & License  (8 cars)
         </ul>
         <h4 id="list-item-6">Site & DB & Email Configuration</h4>
         <ul>Update the .env file with the App name, Timezone data
           <div class="card bg-tertiar p-2">
-            APP_NAME=PMS (change with any name)<br>
-            APP_ENV=local (leave like this "locale")<br>
+            APP_NAME=PMS (change with any name - no spaces)<br>
+            APP_ENV=local (leave like this "local")<br>
             APP_KEY=base64:2CC5R8QbDUtVr3X1TVDg9Js4fxsRhN8IHWkt/Kxe9L8= (change it in Settings-Commands-KeyGenerate)<br>
             APP_DEBUG=true (change to "true" or "false" to see the errors in browser)<br>
             APP_TIMEZONE=UTC (change to your location timezone e.g. Europe/London )<br>

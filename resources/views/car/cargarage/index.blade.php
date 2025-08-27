@@ -15,7 +15,7 @@
                 <?php
                 $carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
                 $carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
-                $path = 'myfiles/uploads/Car' .'/' .$carpath .'/' .$carpicture;
+                $path = 'public/myfiles/uploads/Car' .'/' .$carpath .'/' .$carpicture;
                 //dd($path);
                 ?>
                 <div class="card shadow mx-2 mb-2" style="width: 26rem;">              

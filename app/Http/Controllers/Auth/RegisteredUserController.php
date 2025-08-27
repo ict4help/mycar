@@ -52,6 +52,8 @@ class RegisteredUserController extends Controller
             'role' => 'User',
             'userstate' => $request->userstate,
             'status' => 'Disabled',
+            'userlicense' => '0',
+            'language' => 'en',
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'created_by' => '0',

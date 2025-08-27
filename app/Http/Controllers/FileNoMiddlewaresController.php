@@ -10,7 +10,7 @@ class FileNoMiddlewaresController extends Controller
 
     public static function getLogo($filename) {
 
-        $path = './myfiles/uploads/logo/' .$filename;
+        $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
 
         readfile($path);
@@ -19,7 +19,7 @@ class FileNoMiddlewaresController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './myfiles/uploads/icons/' .$filename;
+        $path = './public/myfiles/uploads/icons/' .$filename;
         //dd($path);
 
         readfile($path);

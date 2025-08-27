@@ -19,7 +19,7 @@ class FilesController extends Controller
 
     public static function getLogo($filename) {
 
-        $path = './myfiles/uploads/logo/' .$filename;
+        $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
 
         readfile($path);
@@ -28,7 +28,7 @@ class FilesController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './myfiles/uploads/icons/' .$filename;
+        $path = './public/myfiles/uploads/icons/' .$filename;
         //dd($path);
 
         readfile($path);
@@ -37,7 +37,7 @@ class FilesController extends Controller
 
     public static function getImagesBackground($filename) {
 
-        $path = './myfiles/uploads/images/' .$filename;
+        $path = './public/myfiles/uploads/images/' .$filename;
         //dd($path);
 
         readfile($path);
@@ -48,7 +48,7 @@ class FilesController extends Controller
 
         $mycarimagepath = CarDoc::where('created_by', Auth()->user()->id)->where('carpicture', $filename)->orderBy('id', 'desc')->value('carpath');
         //dd($mycarpicturepath);
-        $path = './myfiles/uploads/Car/' .$mycarimagepath .'/' .$filename;
+        $path = './public/myfiles/uploads/Car/' .$mycarimagepath .'/' .$filename;
         //dd($path);
 
         //readfile($path); //this shows the pdf file encoded
@@ -60,7 +60,7 @@ class FilesController extends Controller
 
         $mycardocpath = CarDoc::where('created_by', Auth()->user()->id)->where('cardocument', $filename)->orderBy('id', 'desc')->value('carpath');
         //dd($filename);
-        $path = './myfiles/uploads/Car/' .$mycardocpath .'/' .$filename;
+        $path = './public/myfiles/uploads/Car/' .$mycardocpath .'/' .$filename;
         //dd($path);
 
         //readfile($path);
