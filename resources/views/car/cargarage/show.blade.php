@@ -11,12 +11,12 @@
 <div class="container shadow-lg border p-4">
     
     <div class="card" style="auto">
-        <img src="{{$picturepath}}"></img>
+        <img src="{{ route('getCarImage', [$carpicture]) }}"></img>
     </div>
 
     <table class="table table-bordered table-striped shadow">
         <tr><th>{{ __('general.Car_Name') }}</th>
-        <td>{{ $cargarage->carname }}</td></tr>
+        <td>{{ $cargarage->name }}</td></tr>
         <!-- <tr><th>{{__('general.Car_Model') }}</th>
         <td>{!! $cargarage->carmodel !!}</td></tr> -->
         <tr><th>{{__('general.Car_Year') }}</th>
@@ -31,10 +31,10 @@
         <td>{!! $cargarage->carpurchaseprice !!}</td></tr>
         <tr><th>{{__('general.Car_Fuel_Type') }}</th>
         <!-- <td>{!! $cargarage->carfueltype !!}</td></tr> -->
-        <td>{!! $cargarage->CarFuelType['fueltypename'] ?? ''!!}</td></tr>
+        <td>{!! $cargarage->CarFuelType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Fuel_Unit') }}</th>
         <!-- <td>{!! $cargarage->carfuelunit !!}</td></tr> -->
-        <td>{!! $cargarage->CarFuelUnit['fuelunitname'] ?? ''!!}</td></tr>
+        <td>{!! $cargarage->CarFuelUnit['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Tank_Capacity') }}</th>
         <td>{!! $cargarage->cartankcapacity !!}</td></tr>
         <tr><th>{{__('general.Car_Image_Path') }}<p>{{__('general.Drag_Car_Text') }}</p></th>

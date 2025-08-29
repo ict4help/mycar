@@ -66,7 +66,7 @@ class CarGaragesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCarGarageRequest $request)
+    public function store(Request $request)
     {
         //
         //$request = $this->saveFiles($request);
@@ -84,7 +84,7 @@ class CarGaragesController extends Controller
 
         $request = new CarGarage;
 
-        $request->carname = Request::get('carname');
+        $request->name = Request::get('name');
         $request->carvin = Request::get('carvin');
         $request->caryear = Request::get('caryear');
         $request->cargarageodometer = Request::get('cargarageodometer');
@@ -106,9 +106,9 @@ class CarGaragesController extends Controller
         $carid = CarGarage::orderBy('id', 'desc')->max('id');
         //dd($foldername);
 
-        /*if (! file_exists(public_path('public/myfiles/uploads/Car') . '/' . $foldername)) {
-            mkdir(public_path('public/myfiles/uploads/Car') . '/' . $foldername, 0644);
-            mkdir(public_path('public/myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
+        /*if (! file_exists(public_path('myfiles/uploads/Car') . '/' . $foldername)) {
+            mkdir(public_path('myfiles/uploads/Car') . '/' . $foldername, 0644);
+            mkdir(public_path('myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
         }*/
 
         $request = new CarDoc;
@@ -122,7 +122,6 @@ class CarGaragesController extends Controller
         $cardocument = request()->file('cardocument');
 
             if ($carpicture AND $cardocument) {
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
                 $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
                 //dd($imagePath);
@@ -134,7 +133,6 @@ class CarGaragesController extends Controller
                 $request->carpicture = $imageName;
                 $request->cardocument = $docName;
             }elseif ($carpicture) {
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
                 //dd($imagePath);
                 $validated ['carpicture'] = $imagePath;
@@ -142,7 +140,6 @@ class CarGaragesController extends Controller
                 //dd($imageName);
                 $request->carpicture = $imageName;
             }elseif ($cardocument) {
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
                 //dd($docPath);
                 $validated ['cardocument'] = $docPath;
@@ -152,9 +149,6 @@ class CarGaragesController extends Controller
             }else{}
 
         $request->save();
-
-        //$request = $this->saveFiles($request);
-        //CarGarage::create($request->all());
 
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Register_Successfully'));
         //return redirect()->back()->with('success', 'The Car was successfully registered!');
@@ -170,16 +164,9 @@ class CarGaragesController extends Controller
 
         $mycarpath = CarDoc::where('carid', $id)->orderBy('id', 'desc')->value('carpath');
         $carpicture = CarDoc::where('carid', $id)->where('car_selection', 1)->orderBy('id', 'desc')->value('carpicture');
-        $picturepath = '../public/myfiles/uploads/Car/' .$mycarpath .'/' .$carpicture;
-
         $cardocpics = CarDoc::where('carid', $id)->get()->sortByDesc('car_selection');
-        //dd($cardocpic);
 
-        $carimgs = Storage::disk('publiclocalcarpath')->files($mycarpath);
-        $cardocs = Storage::disk('publiclocalcarpath')->files($mycarpath);
-        //dd($cardocs);
-
-        return view('car/cargarage.show', compact('cargarage', 'picturepath', 'cardocs', 'carimgs', 'cardocpics'));
+        return view('car/cargarage.show', compact('cargarage', 'carpicture', 'cardocpics'));
     }
 
     /**
@@ -189,23 +176,23 @@ class CarGaragesController extends Controller
     {
         //
         $cargarage = CarGarage::findOrFail($id);
-        $relations = [ 'carfueltype' => DB::table('car_fuel_types')->where('created_by', Auth()->user()->id)->pluck('fueltypename', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations1 = [ 'carfuelunit' => DB::table('car_fuel_units')->where('created_by', Auth()->user()->id)->pluck('fuelunitname', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations2 = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'currencyname')/*->prepend('Please select', ''),*/ ];
-        $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')];
+        $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-        return view('car/cargarage.edit', compact('cargarage') + $relations + $relations1 + $relations2 + $relations3);
+        return view('car/cargarage.edit', compact('cargarage', 'carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateCarGarageRequest $request, string $id)
+    public function update(Request $request, string $id)
     {
         //
         $request = CarGarage::findOrFail($id);
 
-        $request->carname = Request::get('carname');
+        $request->name = Request::get('name');
         $request->carvin = Request::get('carvin');
         $request->caryear = Request::get('caryear');
         $request->cargarageodometer = Request::get('cargarageodometer');
@@ -228,9 +215,9 @@ class CarGaragesController extends Controller
         $carselection = '1';
         //dd($vinlen);
 
-        /*if (! file_exists(public_path('public/myfiles/uploads/Car') . '/' . $foldername)) {
-            mkdir(public_path('public/myfiles/uploads/Car') . '/' . $foldername, 0644);
-            mkdir(public_path('public/myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
+        /*if (! file_exists(public_path('myfiles/uploads/Car') . '/' . $foldername)) {
+            mkdir(public_path('myfiles/uploads/Car') . '/' . $foldername, 0644);
+            mkdir(public_path('myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
         }*/        
 
         $carpicture = request()->file('carpicture');
@@ -244,10 +231,9 @@ class CarGaragesController extends Controller
                         'cardocument' => 'file|mimes:txt,pdf|max:1024',
                     ]
                 );
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
                 $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
-                //dd($imagePath);
+                //dd($docPath);
                 $validated ['carpicture'] = $imagePath;
                 $validated ['cardocument'] = $docPath;
                 $imageName = substr($imagePath, ++$vinlen, 44);
@@ -263,7 +249,6 @@ class CarGaragesController extends Controller
                         'carpicture' => 'file|mimes:jpg,jpeg,png|max:2048',
                     ]
                 );
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
                 //dd($imagePath);
                 $validated ['carpicture'] = $imagePath;
@@ -278,7 +263,6 @@ class CarGaragesController extends Controller
                         'cardocument' => 'file|mimes:txt,pdf|max:1024',
                     ]
                 );
-                $folderPath=public_path('/public/myfiles/uploads/Car/' . $foldername);
                 $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
                 //dd($docPath);
                 $validated ['cardocument'] = $docPath;
@@ -396,7 +380,7 @@ class CarGaragesController extends Controller
         $cardoc = CarDoc::where('carid', $id)->first();
 
         if ($cardoc) {
-            $folderPath = public_path('/public/myfiles/uploads/Car/' . $cardoc->carpath);
+            $folderPath = public_path('/myfiles/uploads/Car/' . $cardoc->carpath);
 
             if (File::exists($folderPath)) {
                 File::deleteDirectory($folderPath);
@@ -429,7 +413,7 @@ class CarGaragesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarGarage::whereIn('id', $request->input('ids'))->get();
+            $entries = CarGarage::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

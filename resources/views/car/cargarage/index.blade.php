@@ -23,14 +23,11 @@
                     <?php
                     $carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
                     $carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
-                    // $path = 'public/myfiles/uploads/Car' .'/' .$carpath .'/' .$carpicture;
-                    // $path = route('getCar') .'/' .$carpath .'/' .$carpicture;
-                    //dd($path);
                     ?>
                     <div class="col-md-3">
                         <div class="card shadow mb-4 shadow-lg">
                             <div class="card-header bg-secondary">             
-                                <img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="card-img-top" alt="MyCar"></img>
+                                <img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="card-img-top" alt="MyCar"  style="height: 10rem;"></img>
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title">{!! $cargarage->carname !!}<!--  {!! $cargarage->carmodel !!} --></h5>

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\CarFuelType;
 use App\Models\CarFuelUnit;
+use App\Models\CarOdometerType;
+use App\Models\CarCurrencyType;
 use App\Models\CarDoc;
 use App\Models\UserApp;
 
@@ -23,12 +25,22 @@ class CarGarage extends Model
         CarGarage::observe(new \App\Observers\UserActionsObserver);
     }
 
-    public function CarFuelType()
+    public function carFuelType()
     {
         return $this->belongsTo(CarFuelType::class, 'carfueltype');
     }
 
-    public function CarFuelUnit()
+    public function carOdometerType()
+    {
+        return $this->belongsTo(CarOdometerType::class, 'carodometertype');
+    }
+
+    public function carCurrencyType()
+    {
+        return $this->belongsTo(CarCurrencyType::class, 'currency');
+    }
+
+    public function carFuelUnit()
     {
         return $this->belongsTo(CarFuelUnit::class, 'carfuelunit');
     }

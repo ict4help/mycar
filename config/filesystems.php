@@ -44,30 +44,6 @@ return [
             'throw' => false,
         ],
 
-        'publiclocalcarpath' => [
-            'driver' => 'local',
-            'root' => 'myfiles/uploads/Car',
-            'url' => env('APP_URL').'/public',
-            'visibility' => 'public',
-            'throw' => false,
-        ],
-
-        'publiclocalpicture' => [
-            'driver' => 'local',
-            'root' => 'myfiles/uploads/Car/picture',
-            'url' => env('APP_URL').'/public',
-            'visibility' => 'public',
-            'throw' => false,
-        ],
-
-        'publiclocaldoc' => [
-            'driver' => 'local',
-            'root' => 'myfiles/uploads/Car/doc',
-            'url' => env('APP_URL').'/public',
-            'visibility' => 'public',
-            'throw' => false,
-        ],
-
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
@@ -77,6 +53,14 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => false,
+        ],
+
+        'publiclocalcarpath' => [
+            'driver' => 'local',
+            'root' => public_path('myfiles/uploads/Car'),
+            'url' => env('APP_URL') . '/myfiles/uploads/Car',
+            'visibility' => 'public',
             'throw' => false,
         ],
 
