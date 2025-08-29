@@ -60,6 +60,7 @@
     <div class="modal-dialog">
         <div class="modal-content" id="userModalContent">
             <!-- Modal content will be injected here -->
+            @include('settings.user_modal')
         </div>
     </div>
 </div>

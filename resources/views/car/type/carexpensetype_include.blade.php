@@ -5,21 +5,13 @@
         </div>
         <div class="card-body">
             
-            {!! Form::open(['method' => 'POST', 'route' => ['carexpensetype.store'], 'files' => true,]) !!}
-            <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carexpensetype.store') }}" style="display: inline;">
-            @csrf -->
-            <div class="mb-1 form-group">
-                {!! Form::text('expensestypename', null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.New_Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('expensestypename'))
-                    <p class="help-block">
-                        {{ $errors->first('expensestypename') }}
-                    </p>
-                @endif
-            </div>
-            {!! Form::submit('Save', ['class' => 'btn btn-sm btn-success']) !!}
-            {!! Form::close() !!}
-            <!-- </form> -->
+            <form enctype="multipart/form-data" method="POST" action="{{ route('carexpensetype.store') }}" style="display: inline;">
+            @csrf
+                <div class="mb-1 form-group">
+                    <input type="text" name="expensestypename" maxlength="45" value="{{ old('expensestypename') }}" id="expensestypeName" class="form-control" aria-label="expensestypeName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                </div>
+                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+            </form>
             <hr>
 
             <table id="carexpensetype" class="table table-bordered table-hover table-condensed table-responsive text-start {{ count($carexpensetypes) > 0 ? 'datatable' : '' }} dt-select">
@@ -56,30 +48,26 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <div class="mb-1 form-group">
-                                                        {!! Form::label('expensestypename', __('general.Car_Expense_Type'), ['class' => 'control-label']) !!}
-                                                        {!! Form::text('expensestypename', old('expensestypename', $carexpensetype->expensestypename), ['class' => 'form-control', 'required' => 'true']) !!}
-                                                        <p class="help-block"></p>
-                                                        @if($errors->has('expensestypename'))
-                                                            <p class="help-block">
-                                                                {{ $errors->first('expensestypename') }}
-                                                            </p>
-                                                        @endif
+                                                        <label class="input-group mb-1" for="expensestypeName">{{ __('general.Car_Expense_Type') }}</label>
+                                                        <input type="text" name="expensestypename" maxlength="45" value="{{ old('expensestypename', $carexpensetype->expensestypename ?? '') }}" id="expensestypeName" class="form-control" aria-label="expensestypeName" placeholder="{{ __('general.New_Placeholder') }}" required>
                                                     </div>
+                                                    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
                                                 </div>
                                                 <div class="modal-footer">
-                                                    {!! Form::submit( __('general.Update'), ['class' => 'btn btn-success']) !!}
-                                                        <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
-                                                        <a href="{{ route('type.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-                                                    </form>
+                                                    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+                                                    <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+                                                    <a href="{{ route('carexpensetype.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </form>
 
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carexpensetype.destroy', $carexpensetype->id])) !!}
-                                {!! Form::submit(__('general.Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
+                                <form method="POST" action="{{ route('carexpensetype.destroy',[$carexpensetype->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                </form>
                                 </td>
                             </tr>
                         @endforeach

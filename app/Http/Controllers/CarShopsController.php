@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Request;
 use App\Http\Requests\StoreCarShopRequest;
 use App\Http\Requests\UpdateCarShopRequest;
 use App\Models\CarShop;
+use App\Models\CarLocation;
 use DB;
 use Auth;
 
@@ -18,11 +19,10 @@ class CarShopsController extends Controller
     public function index()
     {
         //
-        $count = DB::table('car_shops')->where('created_by', Auth()->user()->id)->count();
-        $carshops = CarShop::all();
+        $count = CarShop::where('created_by', Auth()->user()->id)->count();
         $carshops = CarShop::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
-        return view('car/carshop.index', compact('carshops', 'count'));
+        return view('car/carshop.index', compact('count', 'carshops'));
     }
 
     /**
@@ -31,20 +31,20 @@ class CarShopsController extends Controller
     public function create()
     {
         //
-        $relations = [ 'locationname' => DB::table('car_locations')->where('created_by', Auth()->user()->id)->pluck('location_name', 'location_name')/*->prepend('Please select', ''),*/ ];
+        $locationnames = CarLocation::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-        return view('car/carshop.create', $relations);
+        return view('car/carshop.create', compact('locationnames'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCarShopRequest $request)
+    public function store(Request $request)
     {
         //
         $request = new CarShop;
 
-        $request->shop_name = Request::get('shop_name');
+        $request->name = Request::get('name');
         $request->locationname = Request::get('locationname');
         $request->created_by = Auth::user()->id;
 
@@ -71,9 +71,9 @@ class CarShopsController extends Controller
     {
         //
         $carshop = CarShop::findOrFail($id);
-        $relations = [ 'locationname' => DB::table('car_locations')->where('created_by', Auth()->user()->id)->pluck('location_name', 'location_name')/*->prepend('Please select', ''),*/ ];
+        $locationnames = CarLocation::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-        return view('car/carshop.edit', compact('carshop') + $relations);
+        return view('car/carshop.edit', compact('carshop', 'locationnames'));
     }
 
     /**
@@ -84,7 +84,7 @@ class CarShopsController extends Controller
         //
         $request = CarShop::findOrFail($id);
         
-        $request->shop_name = Request::get('shop_name');
+        $request->name = Request::get('name');
         $request->locationname = Request::get('locationname');
         $request->updated_by = Auth::user()->id;
 
@@ -113,7 +113,7 @@ class CarShopsController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarShop::whereIn('id', $request->input('ids'))->get();
+            $entries = CarShop::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

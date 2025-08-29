@@ -17,7 +17,7 @@
         </div><hr>
 
         <div class="p-3">
-            <table id="exampleCarService" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($carservices) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%">
+            <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($carservices) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%">
                 <thead>
                     <tr>
                         <!-- <th style="text-align:center;"><input type="checkbox" id="select-all" /></th> -->
@@ -70,24 +70,8 @@
 @stop
 
 @section('javascript')
-
-    <script type="text/javascript">
-        $('#exampleCarService').DataTable({
-            layout: {
-              topStart: {
-                  buttons: ['copy', 'csv', 'excel', 'print']
-              }
-            },
-            scrollX: true,
-            responsive: true,
-            //columnDefs: [{ width: '8%', targets: 0 }] //the width of an column (e.g. 1 is first one)
-
-        });
-    </script>
-
     <script>
         window._token = '{{ csrf_token() }}';
         window.route_mass_crud_entries_destroy = '{{ route('carservice.mass_destroy') }}';
     </script>
-
 @endsection

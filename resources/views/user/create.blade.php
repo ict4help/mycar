@@ -10,132 +10,83 @@
             <b><i class="bi bi-person-lines-fill"></i> {{ __('general.User')}} | {{ __('general.Create') }}</b>
         </div><hr>
 
-    {!! Form::open(['method' => 'POST', 'route' => ['user.store'], 'files' => true,]) !!}
-    <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('user.store') }}">
-        @csrf -->
+    <form enctype="multipart/form-data" method="POST" action="{{ route('user.store') }}">
+        @csrf
 
     <div class="text-start">
         <div class="row">
-            <div class="col-sm-12 mb-4 form-group">
-                {!! Form::label('name', __('general.Name'), ['class' => 'control-label']) !!}
-                {!! Form::text('name', null, ['class' => 'form-control', 'required' => 'true']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('name'))
-                    <p class="help-block">
-                        {{ $errors->first('name') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="userName">{{ __('general.Name') }}</label>
+                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="userName" class="form-control" aria-label="userName" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('role', __('general.Role'), ['class' => 'control-label']) !!}
-                {!! Form::select('role', ['Admin' => __('general.User_Role_Admin'), 'User' => __('general.User_Role_User')], null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Selection')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('role'))
-                    <p class="help-block">
-                        {{ $errors->first('role') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="userRole">{{ __('general.Role') }}</label>
+                <select class="form-select" name="role" value="{{ old('role') }}" id="userRole" aria-label="userRole" required="true">
+                    <option value="Admin">{{ __('general.User_Role_Admin') }}</option>
+                    <option value="User">{{ __('general.User_Role_User') }}</option>
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('userstate', __('general.User_State'), ['class' => 'control-label']) !!}
-                {!! Form::select('userstate', ['NC' => __('general.User_State_NC'), 'C' => __('general.User_State_C')], null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Selection')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('userstate'))
-                    <p class="help-block">
-                        {{ $errors->first('userstate') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="userState">{{ __('general.User_State') }}</label>
+                <select class="form-select" name="userstate" value="{{ old('userstate') }}" id="userState" aria-label="userState" required="true">
+                    <option value="NC">{{ __('general.User_State_NC') }}</option>
+                    <option value="C">{{ __('general.User_State_C') }}</option>
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('status', __('general.Status'), ['class' => 'control-label']) !!}
-                {!! Form::select('status', ['Enabled' => __('general.Enabled'), 'Disabled' => __('general.Disabled')], null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Selection')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('status'))
-                    <p class="help-block">
-                        {{ $errors->first('status') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
+                <select class="form-select" name="status" value="{{ old('status') }}" id="userStatus" aria-label="userStatus" required="true">
+                    <option value="Enabled">{{ __('general.Enabled') }}</option>
+                    <option value="Disabled">{{ __('general.Disabled') }}</option>
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('email', __('general.Email'), ['class' => 'control-label']) !!}
-                {!! Form::text('email', null, ['class' => 'form-control', 'required' => 'true']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('email'))
-                    <p class="help-block">
-                        {{ $errors->first('email') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="form-label mb-1" for="userEmail">{{ __('general.Email') }}</label>
+                <input type="text" name="email" minlength="6" maxlength="45" id="userEmail" class="form-control" aria-label="userEmail" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('userlicense', __('general.License'), ['class' => 'control-label']) !!}
-                {!! Form::text('userlicense', null, ['class' => 'form-control', 'placeholder' => '']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('userlicense'))
-                    <p class="help-block">
-                        {{ $errors->first('userlicense') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="userLicense">{{ __('general.License') }}</label>
+                <input type="text" name="userlicense" minlength="0" maxlength="10" value="{{ old('userlicense') }}" id="userLicense" class="form-control" aria-label="userLicense" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('language', __('general.Language'), ['class' => 'control-label']) !!}
-                {!! Form::text('language', null, ['class' => 'form-control', 'placeholder' => 'en, ro... (only vailable on app)']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('language'))
-                    <p class="help-block">
-                        {{ $errors->first('language') }}
-                    </p>
-                @endif
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="userLanguage">{{ __('general.Language') }}</label>
+                <input type="text" name="language" minlength="0" maxlength="10" value="{{ old('language') }}" id="userLanguage" class="form-control" aria-label="userLanguage" placeholder="{{ __('en, ro...') }}" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('password', __('general.Password'), ['class' => 'control-label']) !!}
-                <input id="password" type="password" minlength="6" maxlength="20" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-                    @error('password')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
+            <div class="col-sm-4 mb-4">
+                <label class="form-label mb-1" for="userPassword">{{ __('general.Password') }}</label>
+                <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" title="{{ __('general.No_Space') }}" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.No_Space') }}" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('password', __('general.Confirm_Password'), ['class' => 'control-label']) !!}
-                <input id="password-confirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" required autocomplete="new-password">
+            <div class="col-sm-4 mb-4 form-group">
+                <label class="form-label mb-1" for="passwordConfirm">{{ __('general.Confirm_Password') }}</label>
+                <input id="passwordConfirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" required autocomplete="new-password">
             </div>
 
         </div>
     </div>
-
-        {!! Form::submit( __('general.Save'), ['class' => 'btn btn-success']) !!}
-        <a href="{{ route('setting.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-    {!! Form::close() !!}
-    <!-- </form> -->
+        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+        <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+        <!-- <a href="{{ route('user.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+    </form>
 
 </div>
 @stop
 
 @section('javascripts')
-<!-- Prevent typing space under input field -->
-<!-- This is for one element -->
-<!-- <script>
-  document.getElementById('userPassword').addEventListener('keypress', function (e) {
-    if (e.key === ' ') {
-      e.preventDefault();
-    }
-  });
-</script> -->
-<script>
-  ['email', 'password', 'password-confirm'].forEach(function(id) {
-    document.getElementById(id).addEventListener('keypress', function(e) {
-      if (e.key === ' ') {
-        e.preventDefault();
-      }
-    });
-  });
-</script>
+    <script>
+      ['userEmail', 'userPassword', 'passwordConfirm'].forEach(function(id) {
+        document.getElementById(id).addEventListener('keypress', function(e) {
+          if (e.key === ' ') {
+            e.preventDefault();
+          }
+        });
+      });
+    </script>
 @endsection

@@ -43,6 +43,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 <script src="https://cdn.datatables.net/2.0.2/js/dataTables-2.0.2.bootstrap5.js"></script> -->
 
 @yield('javascript')
+@yield('javascripts')
 @yield('js')
 @yield('scripts')
 
@@ -55,65 +56,16 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
 
     $('#example').DataTable({
     layout: {
-      topStart: {
-          buttons: ['copy', 'csv', 'excel', 'print']
-      }
+        topStart: {
+            buttons: ['copy', 'csv', 'excel', 'print', 'pageLength']
+        }
     },
+    pageLength: 100, // Set default number of records per page
+    lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]], // Dropdown options
     scrollX: true,
     responsive: true,
-    columnDefs: [{ width: '8%', targets: 0 }] //the width of an column (e.g. 1 is first one)
+    //order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
+    //columnDefs: [{ width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
 
 });
 </script>
-
-<!-- <script>
-$('#example').DataTable();
-</script> -->
-
-<!-- <script>
-$('#carcurrencytype').DataTable();
-</script>
-
-<script>
-$('#carexpensetype').DataTable();
-</script>
-
-<script>
-$('#carodometertype').DataTable();
-</script>
-
-<script>
-$('#carservicetype').DataTable();
-</script>
-
-<script>
-$('#carfueltype').DataTable();
-</script>
-
-<script>
-$('#carfuelunit').DataTable();
-</script> -->
-
-<!-- <script>
-const myCarouselElement = document.querySelector('#myCarousel')
-const carousel = new bootstrap.Carousel(myCarouselElement, {
-  interval: 2000,
-  wrap: false
-})
-</script> -->
-
-<!-- <script>
-    $('.date').datepicker({
-        autoclose: true,
-        dateFormat: "{{ config('app.date_format_js') }}"
-    });
-</script> -->
-
-<!-- <script type="text/javascript">
-    $(document).keypress(
-  function(event){
-    if (event.which == '13') {
-      event.preventDefault();
-    }
-});
-</script> -->

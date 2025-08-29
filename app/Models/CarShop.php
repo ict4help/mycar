@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\CarLocation;
 use App\Models\UserApp;
 
 class CarShop extends Model
@@ -18,5 +19,10 @@ class CarShop extends Model
         parent::boot();
 
         CarShop::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function shopLocation()
+    {
+        return $this->belongsTo(CarLocation::class, 'locationname');
     }
 }

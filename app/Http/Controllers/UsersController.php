@@ -51,9 +51,9 @@ class UsersController extends Controller
     {
         //
         $validator = Validator::make(Request::all(), [
-            'name' => ['string', 'max:55'],
+            'name' => ['string', 'max:45'],
             // 'userstate' => ['required'],
-            'email' => ['string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'email' => ['string', 'lowercase', 'email', 'max:45', 'unique:' . User::class],
             'password' => ['confirmed', Password::defaults()],
         ]);
 

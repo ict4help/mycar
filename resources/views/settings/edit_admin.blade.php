@@ -1,9 +1,8 @@
 <div class="text-center text-success fs-4">{{ __('general.Settings') }}</div><hr>
 	<div class="container shadow p-4 mt-2 bg-body-tertiary rounded">
-		{!! Form::model($setting, ['method' => 'PUT', 'route' => ['setting.update', $setting->id]]) !!}
-		<!-- <form enctype="multipart/form-data" method="POST" action="{{ route('setting.update', $setting->id) }}">
+		<form enctype="multipart/form-data" method="POST" action="{{ route('setting.update', $setting->id) }}">
 		@csrf
-		@method('PUT') -->
+		@method('PUT')
 		<div class="row">
 			<div class="col-md-6">
 				<div class="row">
@@ -112,8 +111,7 @@
 			<input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}" style="width: 100%;">
 			<!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
 
-		<!-- </form> -->
-		{!! Form::close() !!}
+		</form>
 		
 		<div class="row">
 			<div class="col-md-12 mt-4">

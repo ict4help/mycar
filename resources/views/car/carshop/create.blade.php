@@ -10,49 +10,29 @@
             <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Car_Shops')}} | {{ __('general.Create') }}</b>
         </div><hr>
 
-    {!! Form::open(['method' => 'POST', 'route' => ['carshop.store'], 'files' => true,]) !!}
-    <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carshop.store') }}">
-        @csrf -->
+    <form enctype="multipart/form-data" method="POST" action="{{ route('carshop.store') }}">
+        @csrf
 
     <div class="text-start">
         <div class="row">
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('shop_name', __('general.Car_Shop_Name'), ['class' => 'control-label']) !!}
-                {!! Form::text('shop_name', null, ['class' => 'form-control', 'required' => 'true']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('shop_name'))
-                    <p class="help-block">
-                        {{ $errors->first('shop_name') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
+                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="shopName" class="form-control" aria-label="shopName" required>
             </div>
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('locationname', __('general.Car_Location_Name'), ['class' => 'control-label']) !!}
-                {!! Form::select('locationname', $locationname, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Car_Location_Name_Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('locationname'))
-                    <p class="help-block">
-                        {{ $errors->first('locationname') }}
-                    </p>
-                @endif
+
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="locationName">{{ __('general.Car_Location_Name') }}</label>
+                <select class="form-select" name="locationname" id="locationName" aria-label="locationName" required>
+                    <option value="" disabled selected>{{ __('general.Select') }}</option>
+                    @foreach($locationnames as $locationname) <option value="{{ $locationname->id }}">{{ $locationname->name }}</option>@endforeach
+                </select>
             </div>
         </div>
-    </div><hr>
-
-            {!! Form::submit(__('general.Save'), ['class' => 'btn btn-success']) !!}
-            <a href="{{ route('carshop.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-    {!! Form::close() !!}
-    <!-- </form> -->
+    </div>
+        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+        <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+        <a href="{{ route('carshop.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+    </form>
 
 </div>
-@stop
-
-@section('javascript')
-    @parent
-    <script>
-        $('.date').datepicker({
-            autoclose: true,
-            dateFormat: "{{ config('app.date_format') }}"
-        });
-    </script>    
 @stop
