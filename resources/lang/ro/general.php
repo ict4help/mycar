@@ -151,7 +151,7 @@ return [
     'Car_Model' => 'Model',
     'Car_Year' => 'An fabricatie',
     'Car_VIN' => 'Serie sasiu (VIN)',
-    'Car_Km' => 'Kilometraj',
+    'Car_Odometer' => 'Kilometraj',
     'Car_Odometer_Type' => 'UM Kilometraj',
     'Car_Odometer_Type_Short' => 'UM',
     'Car_Purchased_Date' => 'Data cumpararii',

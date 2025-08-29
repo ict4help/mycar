@@ -29,21 +29,19 @@
                     @if (count($carlocations) > 0)
                         @foreach ($carlocations as $carlocation)
                             <tr data-entry-id="{{ $carlocation->id }}">
-                                <td>{!! $carlocation->location_name !!}</td>
+                                <td>{!! $carlocation->name !!}</td>
                                 <td>                        
-                                <a href="{{ route('carlocation.show',[$carlocation->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.Car_Location_View') }}</a>
-                                <a href="{{ route('carlocation.edit',[$carlocation->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Car_Location_Edit') }}</a>
+                                <a href="{{ route('carlocation.show',[$carlocation->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
+                                <a href="{{ route('carlocation.edit',[$carlocation->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><i class="bi bi-pencil-square"></i></a>
 
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carlocation.destroy', $carlocation->id])) !!}
-                                {!! Form::submit(__('general.Car_Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
-                                </td>
+                                <form method="POST" action="{{ route('carlocation.destroy',[$carlocation->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                </form>
                             </tr>
                         @endforeach
                     @else
-                        <!-- <tr>
-                            <td colspan="4">{{ __('general.No_Entries_in_Table') }}</td>
-                        </tr> -->
                     @endif
                 </tbody>
             </table>

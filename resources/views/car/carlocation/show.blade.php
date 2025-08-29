@@ -12,7 +12,7 @@
 
     <table class="table table-bordered table-striped shadow">
         <tr><th>{{ __('general.Car_Location_Name') }}</th>
-        <td>{{ $carlocation->location_name }}</td></tr>
+        <td>{{ $carlocation->name }}</td></tr>
     </table>
 
     <a href="{{ route('carlocation.index') }}" class="btn btn-outline-secondary text-dark shadow">{{ __('general.Cancel') }}</a>

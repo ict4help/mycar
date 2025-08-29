@@ -42,7 +42,7 @@ class CarLocationsController extends Controller
         //
         $request = new CarLocation;
 
-        $request->location_name = Request::get('location_name');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -80,7 +80,7 @@ class CarLocationsController extends Controller
         //
         $request = CarLocation::findOrFail($id);
         
-        $request->location_name = Request::get('location_name');
+        $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
@@ -108,7 +108,7 @@ class CarLocationsController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarLocation::whereIn('id', $request->input('ids'))->get();
+            $entries = CarLocation::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

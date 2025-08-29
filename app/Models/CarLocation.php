@@ -10,7 +10,7 @@ class CarLocation extends Model
     use HasFactory;
 
     protected $table = 'car_locations';
-    protected $fillable = ['location_name', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 
     public static function boot()
     {

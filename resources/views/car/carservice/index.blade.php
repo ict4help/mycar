@@ -25,8 +25,8 @@
                         <th>{{ __('general.Car_Service_Shop_Name') }}</th>
                         <th>{{ __('general.Car_Service_Type') }}</th>
                         <th>{{ __('general.Car_Service_Date') }}</th>
-                        <th>{{ __('general.Car_Km') }}</th>
-                        <th>{{ __('general.Car_Km_Type_Short') }}</th>
+                        <th>{{ __('general.Car_Odometer') }}</th>
+                        <th>{{ __('general.Car_Odometer_Type_Short') }}</th>
                         <th>{{ __('general.Car_Service_Cost') }}</th>
                         <th>{{ __('general.Currency') }}</th>
                         <th>{{ __('general.Car_Service_Note') }}</th>
@@ -38,23 +38,24 @@
                     @if (count($carservices) > 0)
                         @foreach ($carservices as $carservice)
                             <tr data-entry-id="{{ $carservice->id }}">
-                                <td>{!! $carservice->carGarage['carname'] ?? ''!!}</td>
-                                <td>{!! $carservice->carShop['shop_name'] ?? ''!!}</td>
-                                <td>{!! $carservice->carServiceType['servicestypename'] ?? ''!!}</td>
+                                <td>{!! $carservice->carGarage['name'] ?? ''!!}</td>
+                                <td>{!! $carservice->carShop['name'] ?? ''!!}</td>
+                                <td>{!! $carservice->carServiceType['name'] ?? ''!!}</td>
                                 <td>{!! $carservice->servicedate !!}</td>
                                 <td>{!! $carservice->carodometer !!}</td>
-                                <td>{!! $carservice->carOdometerType['car_odometer_types_name'] ?? ''!!}</td>
+                                <td>{!! $carservice->carOdometerType['name'] ?? ''!!}</td>
                                 <td>{!! $carservice->servicecost !!}</td>
-                                <td>{!! $carservice->carCurrency['currencyname'] ?? ''!!}</td>
+                                <td>{!! $carservice->carCurrency['name'] ?? ''!!}</td>
                                 <td>{!! \Illuminate\Support\Str::limit($carservice->servicenote, 20) !!}</td>
                                 <td>
-                                
-                                <a href="{{ route('carservice.show',[$carservice->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.Car_View') }}</a>
-                                <a href="{{ route('carservice.edit',[$carservice->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Car_Edit') }}</a>
+                                    <a href="{{ route('carservice.show',[$carservice->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
+                                    <a href="{{ route('carservice.edit',[$carservice->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><i class="bi bi-pencil-square"></i></a>
 
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carservice.destroy', $carservice->id])) !!}
-                                {!! Form::submit(__('general.Car_Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
+                                    <form method="POST" action="{{ route('carservice.destroy',[$carservice->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                        @csrf
+                                        @method ('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach

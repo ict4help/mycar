@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->string('app_name');
-            $table->string('app_email');
-            $table->string('app_link');
+            $table->string('app_name', 45);
+            $table->string('app_email', 45);
+            $table->string('app_link', 100);
             $table->string('paypaldonation', 8);
             $table->string('policyterm', 8);
             $table->string('registrationstatus', 8);

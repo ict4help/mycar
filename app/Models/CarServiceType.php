@@ -10,7 +10,7 @@ class CarServiceType extends Model
     use HasFactory;
 
     protected $table = 'car_services_types';
-    protected $fillable = ['servicestypename', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 
     public static function boot()
     {

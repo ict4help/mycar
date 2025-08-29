@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('car_shops', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('locationname');
+            $table->string('name', 45);
+            $table->string('locationname', 4);
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable(); 
             $table->timestamps();

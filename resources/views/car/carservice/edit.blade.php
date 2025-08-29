@@ -10,128 +10,97 @@
             <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Car_Service')}} | {{ __('general.Edit') }}</b>
         </div><hr>
 
-    {!! Form::model($carservice, ['method' => 'PUT', 'route' => ['carservice.update', $carservice->id]]) !!}
-    <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carservice.update', $carservice->id) }}">
-        @csrf
-        @method('PUT') -->
-        
-    <div class="text-start">            
+    <form enctype="multipart/form-data" method="POST" action="{{ route('carservice.update', $carservice->id) }}">
+    @csrf
+    @method('PUT')
+
+    <div class="text-start">  
         <div class="row">
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carid', __('general.Car_Name'), ['class' => 'control-label']) !!}
-                {!! Form::select('carid', $carid, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('carid'))
-                    <p class="help-block">
-                        {{ $errors->first('carid') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="carID">{{ __('general.Car_Name') }}</label>
+                <select class="form-select" name="carid" id="carID" aria-label="carID" required>
+                    @foreach($carids as $carid)
+                        <option value="{{ $carid->id }}"
+                            @if($carid->id == $carservice->carGarage['id']) selected @endif>
+                            {{ $carid->name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('servicename', __('general.Car_Shop_Name'), ['class' => 'control-label']) !!}
-                {!! Form::select('servicename', $servicename, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('shopname'))
-                    <p class="help-block">
-                        {{ $errors->first('servicename') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
+                <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
+                    @foreach($shopnames as $shopname)
+                        <option value="{{ $shopname->id }}"
+                            @if($shopname->id == $carservice->carShop['id']) selected @endif>
+                            {{ $shopname->name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('servicedate', __('general.Car_Expense_Date'), ['class' => 'control-label']) !!}
-                {!! Form::date('servicedate', old('servicedate'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('servicedate'))
-                    <p class="help-block">
-                        {{ $errors->first('servicedate') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="serviceDate">{{ __('general.Car_Expense_Date') }}</label>
+                <input type="date" name="servicedate" value="{{ old('servicedate', $carservice->servicedate ?? '') }}" id="serviceDate" class="form-control" aria-label="serviceDate" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carodometer', __('general.Car_Km'), ['class' => 'control-label']) !!}
-                {!! Form::number('carodometer', old('carodometer'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('carodometer'))
-                    <p class="help-block">
-                        {{ $errors->first('carodometer') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Odometer') }}</label>
+                <input type="text" name="carodometer" maxlength="45" value="{{ old('carodometer', $carservice->carodometer ?? '') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('carodometertype', __('general.Car_Odometer_Type'), ['class' => 'control-label']) !!}
-                {!! Form::select('carodometertype', $carodometertype, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('carodometertype'))
-                    <p class="help-block">
-                        {{ $errors->first('carodometertype') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
+                <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
+                    @foreach($carodometertypes as $carodometertype)
+                        <option value="{{ $carodometertype->id }}"
+                            @if($carodometertype->id == $carservice->carOdometerType['id']) selected @endif>
+                            {{ $carodometertype->name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('servicetype', __('general.Car_Service_Type'), ['class' => 'control-label']) !!}
-                {!! Form::select('servicetype', $servicetype, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('servicetype'))
-                    <p class="help-block">
-                        {{ $errors->first('servicetype') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="serviceType">{{ __('general.Car_Service_Type') }}</label>
+                <select class="form-select" name="servicetype" id="serviceType" aria-label="serviceType" required>
+                    @foreach($servicetypes as $servicetype)
+                        <option value="{{ $servicetype->id }}"
+                            @if($servicetype->id == $carservice->carServiceType['id']) selected @endif>
+                            {{ $servicetype->name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('servicecost', __('general.Car_Service_Cost'), ['class' => 'control-label']) !!}
-                <!-- {!! Form::number('servicecost', old('servicecost'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '']) !!} -->
-                <input type="number" step="any" min="0" name="servicecost" value="{{$carservice->servicecost}}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
-                <p class="help-block"></p>
-                @if($errors->has('servicecost'))
-                    <p class="help-block">
-                        {{ $errors->first('servicecost') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="serviceCost">{{ __('general.Car_Service_Cost') }}</label>
+                <input type="number" name="servicecost" min="0" max="999999999" value="{{ old('servicecost', $carservice->servicecost ?? '') }}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
             </div>
 
-            <div class="col-sm-6 mb-4 form-group">
-                {!! Form::label('currency', __('general.Currency'), ['class' => 'control-label']) !!}
-                {!! Form::select('currency', $currency, null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('currency'))
-                    <p class="help-block">
-                        {{ $errors->first('currency') }}
-                    </p>
-                @endif
+            <div class="col-sm-6 mb-4">
+                <label class="input-group mb-1" for="currencyType">{{ __('general.Currency') }}</label>
+                <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
+                    @foreach($currencies as $currency)
+                        <option value="{{ $currency->id }}"
+                            @if($currency->id == $carservice->carCurrency['id']) selected @endif>
+                            {{ $currency->name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
 
-            <div class="col-sm-12 mb-4 form-group">
-                {!! Form::label('servicenote', __('general.Car_Service_Note'), ['class' => 'control-label']) !!}
-                {!! Form::textarea('servicenote', old('servicenote'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => '', 'rows' => 6, 'cols' => 1]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('servicenote'))
-                    <p class="help-block">
-                        {{ $errors->first('servicenote') }}
-                    </p>
-                @endif
+            <div class="col-sm-12 mb-4">
+                <label class="input-group mb-1" for="serviceNote">{{ __('general.Car_Service_Note') }}</label>
+                <textarea type="textarea" name="servicenote" id="serviceNote" class="form-control" aria-label="serviceNote" placeholder="" rows="5">{{ old('servicenote', $carservice->servicenote ?? '') }}</textarea>
             </div>
         </div>
     </div>
-        {!! Form::submit( __('general.Update'), ['class' => 'btn btn-success']) !!}
-        <a href="{{ route('carservice.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-    {!! Form::close() !!}
-    <!-- </form> -->
+        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+        <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+        <a href="{{ route('carservice.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+    </form>
 
 </div>
-@stop
-
-@section('javascript')
-    @parent
-    <script>
-        $('.date').datepicker({
-            autoclose: true,
-            dateFormat: "{{ config('app.date_format') }}"
-        });
-    </script>    
 @stop

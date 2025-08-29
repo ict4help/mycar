@@ -10,28 +10,21 @@
             <b><i class="bi bi-car-front-fill"></i> {{ __('general.Car_Locations')}} | {{ __('general.Create') }}</b>
         </div><hr>
 
-    {!! Form::open(['method' => 'POST', 'route' => ['carlocation.store'], 'files' => true,]) !!}
-    <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carlocation.store') }}">
-        @csrf -->
+    <form enctype="multipart/form-data" method="POST" action="{{ route('carlocation.store') }}">
+        @csrf
 
     <div class="text-start">
         <div class="row">
-            <div class="col-sm-12 mb-4 form-group">
-                {!! Form::label('location_name', __('general.Car_Location_Name'), ['class' => 'control-label']) !!}
-                {!! Form::text('location_name', null, ['class' => 'form-control', 'required' => 'true']) !!}
-                <p class="help-block"></p>
-                @if($errors->has('location_name'))
-                    <p class="help-block">
-                        {{ $errors->first('location_name') }}
-                    </p>
-                @endif
+            <div class="col-sm-12 mb-4">
+                <label class="input-group mb-1" for="locationName">{{ __('general.Car_Location_Name') }}</label>
+                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="locationName" class="form-control" aria-label="locationName" required>
             </div>
         </div>
     </div>
-        {!! Form::submit(__('general.Save'), ['class' => 'btn btn-success']) !!}
-        <a href="{{ route('carlocation.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-    {!! Form::close() !!}
-    <!-- </form> -->
+        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+        <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+        <a href="{{ route('carlocation.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
+    </form>
 
 </div>
 @stop

@@ -16,7 +16,7 @@ class CarService extends Model
     use HasFactory;
 
     protected $table = 'car_services';
-    protected $fillable = ['carid', 'servicename', 'servicedate', 'carodometer', 'carodometertype', 'servicetype', 'currency', 'servicecost', 'servicenote', 'created_by', 'updated_by'];
+    protected $fillable = ['carid', 'shopname', 'servicedate', 'carodometer', 'carodometertype', 'servicetype', 'currency', 'servicecost', 'servicenote', 'created_by', 'updated_by'];
 
     public static function boot()
     {
@@ -32,7 +32,7 @@ class CarService extends Model
 
     public function carShop()
     {
-        return $this->belongsTo(CarShop::class, 'servicename');
+        return $this->belongsTo(CarShop::class, 'shopname');
     }
 
     public function carOdometerType()

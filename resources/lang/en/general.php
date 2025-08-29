@@ -149,7 +149,7 @@ return [
     'Car_Model' => 'Model',
     'Car_Year' => 'Year',
     'Car_VIN' => 'VIN',
-    'Car_Km' => 'Odometer',
+    'Car_Odometer' => 'Odometer',
     'Car_Odometer_Type' => 'Odometer Type',
     'Car_Odometer_Type_Short' => 'Type',
     'Car_Purchased_Date' => 'Purchased Date',

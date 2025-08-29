@@ -4,7 +4,17 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
+use App\Models\CarGarage;
+use App\Models\CarDoc;
 use App\Models\CarService;
+use App\Models\CarServiceType;
+use App\Models\CarExpense;
+use App\Models\CarShop;
+use App\Models\CarExpenseType;
+use App\Models\CarOdometerType;
+use App\Models\CarFuelType;
+use App\Models\CarFuelUnit;
+use App\Models\CarCurrencyType;
 use DB;
 use Auth;
 
@@ -29,14 +39,13 @@ class CarServicesController extends Controller
     public function create()
     {
         //
-        $relations = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations1 = [ 'carid' => DB::table('car_garages')->where('created_by', Auth()->user()->id)->pluck('carname', 'id')];
-        /*$relations1 = [ 'carid' => DB::table('car_garages')->selectRaw('CONCAT (carname, " - ", carmodel) as columns, carname')->orderByRaw("CAST(carname as UNSIGNED) ASC")->pluck('columns', 'carname')];*/
-        $relations2 = [ 'servicetype' => DB::table('car_services_types')->where('created_by', Auth()->user()->id)->pluck('servicestypename', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations4 = [ 'servicename' => DB::table('car_shops')->where('created_by', Auth()->user()->id)->pluck('shop_name', 'id')/*->prepend('Please select', ''),*/ ];
+        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $servicetypes = CarServiceType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-        return view('car/carservice.create', $relations + $relations1 + $relations2 + $relations3 + $relations4);
+        return view('car/carservice.create', compact('carids', 'shopnames', 'carodometertypes', 'servicetypes', 'currencies'));
     }
 
     /**
@@ -48,7 +57,7 @@ class CarServicesController extends Controller
         $request = new CarService;
 
         $request->carid = Request::get('carid');
-        $request->servicename = Request::get('servicename');
+        $request->shopname = Request::get('shopname');
         $request->servicedate = Request::get('servicedate');
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
@@ -82,14 +91,13 @@ class CarServicesController extends Controller
         //
         $carservice = CarService::findOrFail($id);
 
-        $relations = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations1 = [ 'carid' => DB::table('car_garages')->where('created_by', Auth()->user()->id)->pluck('carname', 'id')];
-        /*$relations1 = [ 'carid' => DB::table('car_garages')->selectRaw('CONCAT (carname, " - ", carmodel) as columns, carname')->orderByRaw("CAST(carname as UNSIGNED) ASC")->pluck('columns', 'carname')];*/
-        $relations2 = [ 'servicetype' => DB::table('car_services_types')->where('created_by', Auth()->user()->id)->pluck('servicestypename', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')/*->prepend('Please select', ''),*/ ];
-        $relations4 = [ 'servicename' => DB::table('car_shops')->where('created_by', Auth()->user()->id)->pluck('shop_name', 'id')/*->prepend('Please select', ''),*/ ];
+        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $servicetypes = CarServiceType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-        return view('car/carservice.edit', compact('carservice'),  $relations + $relations1 + $relations2 + $relations3 + $relations4);
+        return view('car/carservice.edit', compact('carservice', 'carids', 'shopnames', 'carodometertypes', 'servicetypes', 'currencies'));
     }
 
     /**
@@ -101,7 +109,7 @@ class CarServicesController extends Controller
         $request = CarService::findOrFail($id);
         
         $request->carid = Request::get('carid');
-        $request->servicename = Request::get('servicename');
+        $request->shopname = Request::get('shopname');
         $request->servicedate = Request::get('servicedate');
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
@@ -136,7 +144,7 @@ class CarServicesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarService::whereIn('id', $request->input('ids'))->get();
+            $entries = CarService::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

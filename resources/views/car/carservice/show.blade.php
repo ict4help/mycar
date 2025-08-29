@@ -12,11 +12,11 @@
 
     <table class="table table-bordered table-striped shadow">
         <tr><th>{{ __('general.Car_Name') }}</th>
-        <td><!-- {{ $carservice->carid }} -->{!! $carservice->carGarage['carname'] ?? ''!!}</td></tr>
+        <td><!-- {{ $carservice->carid }} -->{!! $carservice->carGarage['name'] ?? ''!!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Model') }}</th>
         <td>{!! $carservice->carmodel !!}</td></tr> -->
         <tr><th>{{__('general.Car_Shop_Name') }}</th>
-        <td><!-- {!! $carservice->servicename !!} -->{!! $carservice->carShop['shop_name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carservice->name !!} -->{!! $carservice->carShop['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Date') }}</th>
         <td>{!! $carservice->servicedate !!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Service_Location') }}</th>
@@ -24,11 +24,11 @@
         <tr><th>{{__('general.Car_Km') }}</th>
         <td>{!! $carservice->carodometer !!}</td></tr>
         <tr><th>{{__('general.Car_Km_Type') }}</th>
-        <td><!-- {!! $carservice->carodometertype !!} -->{!! $carservice->carOdometerType['car_odometer_types_name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carservice->carodometertype !!} -->{!! $carservice->carOdometerType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Type_Short') }}</th>
-        <td><!-- {!! $carservice->servicetype !!} -->{!! $carservice->carServiceType['servicestypename'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carservice->servicetype !!} -->{!! $carservice->carServiceType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Currency') }}</th>
-        <td><!-- {!! $carservice->currency !!} -->{!! $carservice->carCurrency['currencyname'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carservice->currency !!} -->{!! $carservice->carCurrency['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Cost') }}</th>
         <td>{!! $carservice->servicecost !!}</td></tr>
         <tr><th>{{__('general.Car_Service_Note') }}</th>
