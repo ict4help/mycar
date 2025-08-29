@@ -55,18 +55,18 @@
                 </div>
             </div>
             <div class="container">
-                <div class="footer p-4"><hr>
+                <div class="footer"><hr>
                     <!-- Policy & Terms Show Status -->
                     <?php  
                         // use App\Models\Setting; // Is already in use above
                         $policytermstatus = Setting::orderBy('id', 'desc')->value('policyterm');
                     ?>
                     @if ($policytermstatus === 'Enabled')        
-                       <div class="float-start">
-                            <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#modalPolicy">{{__('general.Policy')}}</button>
-                            <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#modalTermEN">{{__('general.Term')}}</button>
-                            <a href="https://european-union.europa.eu/cookies_ro" class="btn" target="_blank">{{__('general.Cookies')}}</a>
-                            <a href="mailto:{{ __('general.App_Email') }}" class="btn" target="_blank">{{ __('general.ContactUs') }}</a>
+                        <div class="float-start">
+                            <button type="button" class="btn text-secondary" data-bs-toggle="modal" data-bs-target="#modalPolicy">{{__('general.Policy')}}</button>
+                            <button type="button" class="btn text-secondary" data-bs-toggle="modal" data-bs-target="#modalTermEN">{{__('general.Term')}}</button>
+                            <a href="https://european-union.europa.eu/cookies_ro" class="btn text-secondary" target="_blank">{{__('general.Cookies')}}</a>
+                            <a href="mailto:{{ __('general.App_Email') }}" class="btn text-secondary" target="_blank">{{ __('general.ContactUs') }}</a>
                             @include('policy') @include('term_en')
                         </div>           
                     @else

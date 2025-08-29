@@ -27,116 +27,116 @@
 
 </div>
 
-@if (count($myDefaultCars) > 0)
-@foreach ($myDefaultCars as $cargarage)
-<div class="container p-3 ms-2">
-	<div class="row justify-content-sm-center mb-3 gap-2">
-		<div class="col-md-12">
-		<?php
-		$carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
-		$carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
-		$path = 'myfiles/uploads/Car' .'/' .$carpath .'/' .$carpicture;
-		//dd($path);
-		?>
-		<!-- <div class="card bg-dark" style="width: 27rem;"> -->
-		<!-- <img src="{{$path}}" class="card-img-top p-2 bg-dark" style="height: 13rem;" style="width: 18rem;" alt=""></img> -->
-		<img src="{{$path}}" class="card-img-top p-2" alt="My Favourite Car"></img>
+<div class="container">
+	<div class="row justify-content-sm-center mb-4">
+		<div class="col-md-12 mb-4">
+			@if (count($myDefaultCars) > 0)
+			@foreach ($myDefaultCars as $cargarage)
+					<?php
+					$carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
+					$carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
+					?>
+					<img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="card-img-top rounded" alt="My Favourite Car"></img>
+			@endforeach
+			@else
+			@endif
 		</div>
-	</div>
-</div>
-@endforeach
-@else
-@endif
-
-<div class="container p-3 ms-2">
-	<div class="row justify-content-sm-center mb-3 gap-2">
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				{{ __('general.Car_Name') }}
-			</div>
-			<div class="card-body">	                    
-				<canvas id="myChart"></canvas>
-			</div>
-		</div>&nbsp;
-
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				{{ __('general.Car_Year') }}
-			</div>
-			<div class="card-body">	                    
-				<canvas id="myChart1"></canvas>
-			</div>
-		</div>&nbsp;
-
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				{{ __('general.Car_Km') }}
-			</div>
-			<div class="card-body">	                    
-				<canvas id="myChart2"></canvas>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class="container p-3 ms-2">
-	<div class="row justify-content-sm-center mb-3 gap-2">
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				<div class="float-start">
-					{{ __('general.Services') }}
-				</div><span class="float-end">{{$servicescount}}</span>
-			</div>
-			<div class="card-body text-center">
-				<a href="{{route('carservice.index')}}" class="bi bi-ev-front-fill fs-3"></a>
+	
+		<div class="col-md-4 mb-4">
+			<div class="card">
+				<div class="card-header bg-secondary text-white">
+					{{ __('general.Car_Name') }}
+				</div>
+				<div class="card-body">	                    
+					<canvas id="myChart"></canvas>
+				</div>
 			</div>
 		</div>
 
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				<div class="float-start">
-					{{ __('general.Expenses') }}
-				</div><span class="float-end">{{$expensescount}}</span>
-			</div>
-			<div class="card-body text-center">
-				<a href="{{route('carexpense.index')}}" class="bi bi-basket-fill fs-3"></a>
-			</div>
-		</div>
-
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				<div class="float-start">
-					{{ __('general.Shops') }}
-				</div><span class="float-end">{{$shopscount}}</span>
-			</div>
-			<div class="card-body text-center">
-				<a href="{{route('carshop.index')}}" class="bi bi-shop fs-3"></a>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div class="container p-3 ms-2">
-	<div class="row justify-content-sm-center mb-3 gap-2">
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				<div class="float-start">
-					{{ __('general.Locations') }}
-				</div><span class="float-end">{{$locationscount}}</span>
-			</div>
-			<div class="card-body text-center">
-				<a href="{{route('carlocation.index')}}" class="bi bi-geo-alt-fill fs-3"></a>
+		<div class="col-md-4 mb-4">
+			<div class="card">
+				<div class="card-header bg-secondary text-white">
+					{{ __('general.Car_Year') }}
+				</div>
+				<div class="card-body">	                    
+					<canvas id="myChart1"></canvas>
+				</div>
 			</div>
 		</div>
 
-		<div class="card shadow" style="width: 27rem;">
-			<div class="card-header bg-white">
-				<div class="float-start">
-					{{ __('general.Total_Paid_This_Month') }}
-				</div><span class="float-end">{{$totalpaid}}</span>
+		<div class="col-md-4 mb-4">
+			<div class="card">
+				<div class="card-header bg-secondary text-white">
+					{{ __('general.Car_Km') }}
+				</div>
+				<div class="card-body">	                    
+					<canvas id="myChart2"></canvas>
+				</div>
 			</div>
-			<div class="card-body text-center">
-				<div class="bi bi-wallet-fill fs-3"></div>
+		</div>
+
+		<div class="col-md-4 mb-4">
+			<div class="card shadow">
+				<div class="card-header bg-white">
+					<div class="float-start">
+						{{ __('general.Services') }}
+					</div><span class="float-end">{{$servicescount}}</span>
+				</div>
+				<div class="card-body text-center">
+					<a href="{{route('carservice.index')}}" class="bi bi-ev-front-fill fs-3"></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-4 mb-4">
+			<div class="card shadow">
+				<div class="card-header bg-white">
+					<div class="float-start">
+						{{ __('general.Expenses') }}
+					</div><span class="float-end">{{$expensescount}}</span>
+				</div>
+				<div class="card-body text-center">
+					<a href="{{route('carexpense.index')}}" class="bi bi-basket-fill fs-3"></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-4 mb-4">
+			<div class="card shadow">
+				<div class="card-header bg-white">
+					<div class="float-start">
+						{{ __('general.Shops') }}
+					</div><span class="float-end">{{$shopscount}}</span>
+				</div>
+				<div class="card-body text-center">
+					<a href="{{route('carshop.index')}}" class="bi bi-shop fs-3"></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-6 mb-4">
+			<div class="card shadow">
+				<div class="card-header bg-white">
+					<div class="float-start">
+						{{ __('general.Locations') }}
+					</div><span class="float-end">{{$locationscount}}</span>
+				</div>
+				<div class="card-body text-center">
+					<a href="{{route('carlocation.index')}}" class="bi bi-geo-alt-fill fs-3"></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-6 mb-4">
+			<div class="card shadow">
+				<div class="card-header bg-white">
+					<div class="float-start">
+						{{ __('general.Total_Paid_This_Month') }}
+					</div><span class="float-end">{{$totalpaid}}</span>
+				</div>
+				<div class="card-body text-center">
+					<div class="bi bi-wallet-fill fs-3"></div>
+				</div>
 			</div>
 		</div>
 	</div>

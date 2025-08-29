@@ -17,7 +17,7 @@
         <div class="row">
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carName">{{ __('general.Car_Name') }}</label>
-                <input type="text" name="carname" maxlength="45" value="{{ old('carname') }}" id="carName" class="form-control" aria-label="carName" required>
+                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="carName" class="form-control" aria-label="carName" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -92,36 +92,16 @@
                 <input type="file" name="cardocument" accept=".txt" value="{{ old('cardocument') }}" id="carPicture" class="form-control" aria-label="carPicture" required>
             </div>
 
-            <div class="col-sm-12 mb-4 form-group">
-                {!! Form::label('carnote', __('general.Car_Note'), ['class' => 'control-label']) !!}
-                {!! Form::textarea('carnote', old('carnote'), ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Car_Note_Placeholder'), 'rows' => 6, 'cols' => 1]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('carnote'))
-                    <p class="help-block">
-                        {{ $errors->first('carnote') }}
-                    </p>
-                @endif
-            </div>
             <div class="col-sm-12 mb-4">
-                <label class="input-group mb-1" for="expensesNote">{{ __('general.Note') }}</label>
-                <textarea type="textarea" name="expensesnote" id="expensesNote" class="form-control" aria-label="expensesNote" placeholder="" rows="5"></textarea>
+                <label class="input-group mb-1" for="carNote">{{ __('general.Car_Note') }}</label>
+                <textarea type="textarea" name="carnote" id="carNote" class="form-control" aria-label="carNote" placeholder="" rows="5"></textarea>
             </div>
         </div>
     </div>
-        {!! Form::submit( __('general.Save'), ['class' => 'btn btn-success']) !!}
+        <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+        <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('cargarage.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-    {!! Form::close() !!}
-    <!-- </form> -->
+    </form>
 
 </div>
-@stop
-
-@section('javascript')
-    @parent
-    <script>
-        $('.date').datepicker({
-            autoclose: true,
-            dateFormat: "{{ config('app.date_format_js') }}"
-        });
-    </script>    
 @stop

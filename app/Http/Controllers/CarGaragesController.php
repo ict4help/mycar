@@ -357,13 +357,13 @@ class CarGaragesController extends Controller
 
         // Create a duplicate
         $maxid = Cargarage::orderBy('id', 'desc')->max('id');
-        $carname = $cargarage->carname . '_copied' . $maxid;
+        $carname = $cargarage->name . '_copied' . $maxid;
         $cargarage_code = $cargarage->cargarage_code . '_copied' . $maxid;
         $carvin = $cargarage->carvin . '_copied' . $maxid;
         $created_by = auth()->id();
 
         Cargarage::create([
-            'carname' => $carname,
+            'name' => $carname,
             'cargarage_code' => $cargarage_code,
             'caryear' => $cargarage->caryear,
             'carvin' => $carvin,

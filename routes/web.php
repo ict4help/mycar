@@ -38,14 +38,17 @@ Route::get('/home', [App\Http\Controllers\HomesController::class, 'index'])->nam
 // Route::get('/', [App\Http\Controllers\HomesController::class, 'index'])->name('home');
 
 Route::post('/language-switch', [LanguageController::class, 'languageSwitch'])->name('language.switch');
-Route::get('/getLogo/{file}', 'App\Http\Controllers\FileNoMiddlewaresController@getLogo')->name('getLogo');
-Route::get('/getIcon/{file}', 'App\Http\Controllers\FileNoMiddlewaresController@getIcon')->name('getIcon');
+Route::get('/getLogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('getLogo');
+Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
 
 /*Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');*/
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/getCar/{any}', 'App\Http\Controllers\FilesController@getCar')->where('any', '.*')->name('getCar');
+    // Here $any could be: folder1/file.jpg, folder1/folder2/file.png, justafile.jpeg
     
     Route::get('/description', function () { return view('description');});
     Route::get('/documentation', function () { return view('documentation');});

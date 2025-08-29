@@ -17,12 +17,33 @@ class FilesController extends Controller
             $this->middleware('auth');
         }*/
 
+    public function getCar($any)
+    {
+        $fullPath = base_path("public/myfiles/uploads/Car/{$any}");
+
+        if (!File::exists($fullPath)) {
+            abort(404, 'File not found.');
+        }
+
+        // Adding browser caching will make your images load much faster, since the browser won’t re-download them on every request.
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=604800',
+            'Expires'       => gmdate('D, d M Y H:i:s \G\M\T', time() + 604800),
+        ]);
+    }
+
     public static function getLogo($filename) {
 
         $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
 
-        readfile($path);
+        if (!file_exists($path)) {
+            abort(404, 'Logo not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
 
     }
 
@@ -31,16 +52,28 @@ class FilesController extends Controller
         $path = './public/myfiles/uploads/icons/' .$filename;
         //dd($path);
 
-        readfile($path);
+        if (!file_exists($path)) {
+            abort(404, 'Icon not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
 
     }
 
     public static function getImagesBackground($filename) {
 
-        $path = './public/myfiles/uploads/images/' .$filename;
+        $path = './public/myfiles/uploads/logo/' .$filename;
         //dd($path);
 
-        readfile($path);
+        if (!file_exists($path)) {
+            abort(404, 'Logo not found.');
+        }
+
+        return response()->file($path);
+
+        // readfile($path);
 
     }
 
