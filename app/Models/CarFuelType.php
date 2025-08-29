@@ -10,5 +10,5 @@ class CarFuelType extends Model
     use HasFactory;
 
     protected $table = 'car_fuel_types';
-    protected $fillable = ['fueltypename', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 }

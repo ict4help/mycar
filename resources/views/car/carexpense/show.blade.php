@@ -12,11 +12,11 @@
 
     <table class="table table-bordered table-striped shadow">
         <tr><th>{{ __('general.Car_Name') }}</th>
-        <td><!-- {{ $carexpense->carid }} -->{!! $carexpense->carGarage['carname'] ?? ''!!}</td></tr>
+        <td><!-- {{ $carexpense->carid }} -->{!! $carexpense->carGarage['name'] ?? ''!!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Model') }}</th>
         <td>{!! $carexpense->carmodel !!}</td></tr> -->
         <tr><th>{{__('general.Car_Shop_Name') }}</th>
-        <td><!-- {!! $carexpense->shopname !!} -->{!! $carexpense->carShop['shop_name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carexpense->shopname !!} -->{!! $carexpense->carShop['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Date') }}</th>
         <td>{!! $carexpense->shopdate !!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Expense_Location') }}</th>
@@ -24,11 +24,11 @@
         <tr><th>{{__('general.Car_Km') }}</th>
         <td>{!! $carexpense->carodometer !!}</td></tr>
         <tr><th>{{__('general.Car_Km_Type') }}</th>
-        <td><!-- {!! $carexpense->carodometertype !!} -->{!! $carexpense->carOdometerType['car_odometer_types_name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carexpense->carodometertype !!} -->{!! $carexpense->carOdometerType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Type') }}</th>
-        <td><!-- {!! $carexpense->expensestype !!} -->{!! $carexpense->carExpenseType['expensestypename'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carexpense->expensestype !!} -->{!! $carexpense->carExpenseType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Currency') }}</th>
-        <td><!-- {!! $carexpense->currency !!} -->{!! $carexpense->carCurrency['currencyname'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carexpense->currency !!} -->{!! $carexpense->carCurrency['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Cost') }}</th>
         <td>{!! $carexpense->expensescost !!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Note') }}</th>

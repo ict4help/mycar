@@ -37,23 +37,26 @@
                     @if (count($carexpenses) > 0)
                         @foreach ($carexpenses as $carexpense)
                             <tr data-entry-id="{{ $carexpense->id }}">
-                                <td>{!! $carexpense->carGarage['carname'] ?? ''!!}</td>
+                                <td>{!! $carexpense->carGarage['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->carShop['shop_name'] ?? ''!!}</td>
-                                <td>{!! $carexpense->carExpenseType['expensestypename'] ?? ''!!}</td>
+                                <td>{!! $carexpense->carExpenseType['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->shopdate !!}</td>
                                 <td>{!! $carexpense->carodometer !!}</td>
-                                <td>{!! $carexpense->carOdometerType['car_odometer_types_name'] ?? ''!!}</td>                        
+                                <td>{!! $carexpense->carOdometerType['name'] ?? ''!!}</td>                        
                                 <td>{!! $carexpense->expensescost !!}</td>
-                                <td>{!! $carexpense->carCurrency['currencyname'] ?? ''!!}</td>
-                                <td>{!! $carexpense->expensesnote !!}</td>
-                                <!-- <td>{!! \Illuminate\Support\Str::limit($carexpense->expensesnote, 20) !!}</td> -->
-                                <td>                        
-                                <a href="{{ route('carexpense.show',[$carexpense->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.Car_View') }}</a>
-                                <a href="{{ route('carexpense.edit',[$carexpense->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Car_Edit') }}</a>
-
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carexpense.destroy', $carexpense->id])) !!}
-                                {!! Form::submit(__('general.Car_Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
+                                <td>{!! $carexpense->carCurrency['name'] ?? ''!!}</td>
+                                <!-- <td>{!! $carexpense->expensesnote !!}</td> -->
+                                <td>{!! \Illuminate\Support\Str::limit($carexpense->expensesnote, 20) !!}</td>
+                                <td>
+                                    <div class="input-group">
+                                        <a href="{{ route('carexpense.show',[$carexpense->id]) }}" class="btn btn-sm btn-outline-dark" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.View')}}"><i class="bi bi-binoculars"></i></a>
+                                        <a href="{{ route('carexpense.edit',[$carexpense->id]) }}" class="btn btn-sm btn-outline-success" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Edit')}}"><i class="bi bi-pencil-square"></i></a>
+                                        <form method="POST" action="{{ route('carexpense.destroy',[$carexpense->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                        @csrf
+                                        @method ('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

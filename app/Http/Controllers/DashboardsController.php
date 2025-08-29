@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\CarGarage;
 use App\Models\CarExpense;
 use App\Models\CarService;
+use App\Models\CarShop;
+use App\Models\CarLocation;
 use DB;
 use Auth;
 
@@ -18,12 +20,12 @@ class DashboardsController extends Controller
     {
         //
         // $mycarsall = CarGarage::all();
-        $servicescount = DB::table('car_services')->where('created_by', Auth()->user()->id)->count();
-        $expensescount = DB::table('car_expenses')->where('created_by', Auth()->user()->id)->count();
-        $shopscount = DB::table('car_shops')->where('created_by', Auth()->user()->id)->count();
-        $locationscount = DB::table('car_locations')->where('created_by', Auth()->user()->id)->count();
-        $totalpaidservices = DB::table('car_services')->where('created_by', Auth()->user()->id)->whereYear('servicedate', date('Y'))->whereMonth('servicedate', date('m'))->sum('servicecost');
-        $totalpaidexpenses = DB::table('car_expenses')->where('created_by', Auth()->user()->id)->whereYear('shopdate', date('Y'))->whereMonth('shopdate', date('m'))->sum('expensescost');
+        $servicescount = CarService::where('created_by', Auth()->user()->id)->count();
+        $expensescount = CarExpense::where('created_by', Auth()->user()->id)->count();
+        $shopscount = CarShop::where('created_by', Auth()->user()->id)->count();
+        $locationscount = CarLocation::where('created_by', Auth()->user()->id)->count();
+        $totalpaidservices = CarService::where('created_by', Auth()->user()->id)->whereYear('servicedate', date('Y'))->whereMonth('servicedate', date('m'))->sum('servicecost');
+        $totalpaidexpenses = CarExpense::where('created_by', Auth()->user()->id)->whereYear('shopdate', date('Y'))->whereMonth('shopdate', date('m'))->sum('expensescost');
         $totalpaid = $totalpaidservices + $totalpaidexpenses;
         $mycars = CarGarage::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
         //dd($mycars);
@@ -35,8 +37,8 @@ class DashboardsController extends Controller
                     ->whereYear('created_at', date('Y'))
                     ->groupBy(DB::raw("Month(created_at)"))
                     ->pluck('count', 'month_name');*/
-        //$mycars1 = CarGarage::orderBy('id', 'desc')->count()->pluck('carname', 'carvin');
-        $mycars0 = CarGarage::where('created_by', Auth()->user()->id)->select(DB::raw("COUNT(*) as count"), DB::raw('carname'))->groupBy('carname')->pluck('count', 'carname');
+        //$mycars1 = CarGarage::orderBy('id', 'desc')->count()->pluck('name', 'carvin');
+        $mycars0 = CarGarage::where('created_by', Auth()->user()->id)->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
         $labels = $mycars0->keys();
         $data = $mycars0->values();
 
@@ -51,11 +53,11 @@ class DashboardsController extends Controller
         $myDefaultCars = CarGarage::where('created_by', Auth()->user()->id)->where('make_default', 'YES')->orderBy('id', 'desc')->get();
 
         // Step 1: Get default car garage ID
-        $defaultGarageId = DB::table('car_garages')->where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
-        $latestCarGarageOdometer = DB::table('car_garages')->where('created_by', Auth::user()->id)->where('make_default', 'YES')->max('cargarageodometer');
+        $defaultGarageId = CarGarage::where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
+        $latestCarGarageOdometer = CarGarage::where('created_by', Auth::user()->id)->where('make_default', 'YES')->max('cargarageodometer');
 
         // Step 1: Get default car garage ID
-        // $defaultGarageId = DB::table('car_garages')->where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
+        // $defaultGarageId = CarGarage::where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
         // Step 2: Get max carodometer from car_expenses for that garage/car
         $latestCarServiceOdometer = 0;
         if ($defaultGarageId) {
@@ -63,7 +65,7 @@ class DashboardsController extends Controller
         }
 
         // Step 1: Get default car garage ID
-        // $defaultGarageId = DB::table('car_garages')->where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
+        // $defaultGarageId = CarGarage::where('created_by', Auth::user()->id)->where('make_default', 'YES')->value('id');
         // Step 2: Get max carodometer from car_expenses for that garage/car
         $latestCarExpenseOdometer = 0;
         if ($defaultGarageId) {

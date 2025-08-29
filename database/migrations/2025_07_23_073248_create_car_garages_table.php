@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('car_garages', function (Blueprint $table) {
             $table->id();
-            $table->string('carname');
-            $table->string('carvin');
+            $table->string('name', 45);
+            $table->string('carvin', 45);
             $table->integer('caryear')->unsigned();
-            $table->string('carpurchasedate');
+            $table->string('carpurchasedate', 10);
             $table->integer('cargarageodometer')->unsigned();
-            $table->string('carodometertype');
+            $table->string('carodometertype', 4);
             $table->decimal('carpurchaseprice', 15, 2);
-            $table->string('currency');
-            $table->string('carfueltype');
-            $table->string('carfuelunit');
+            $table->string('currency', 4);
+            $table->string('carfueltype', 4);
+            $table->string('carfuelunit', 4);
             $table->integer('cartankcapacity')->unsigned();
             $table->text('carnote')->nullable();
             $table->string('make_default', 3);

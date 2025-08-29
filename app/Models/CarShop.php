@@ -11,7 +11,7 @@ class CarShop extends Model
     use HasFactory;
 
     protected $table = 'car_shops';
-    protected $fillable = ['shop_name', 'locationname', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'locationname', 'created_by', 'updated_by'];
 
     public static function boot()
     {

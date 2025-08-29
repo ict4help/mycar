@@ -10,14 +10,14 @@ class CarCurrencyType extends Model
 {
     use HasFactory;
 
-    protected $table = 'currencies';
-    protected $fillable = ['currencyname', 'created_by', 'updated_by'];
+    protected $table = 'car_currency_types';
+    protected $fillable = ['symbol', 'name', 'created_by', 'updated_by'];
 
     public static function boot()
     {
         parent::boot();
 
-        CarExpenseType::observe(new \App\Observers\UserActionsObserver);
+        CarCurrencyType::observe(new \App\Observers\UserActionsObserver);
     }
 
 }

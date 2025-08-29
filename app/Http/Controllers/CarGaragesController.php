@@ -11,6 +11,12 @@ use App\Models\CarGarage;
 use App\Models\CarDoc;
 use App\Models\CarService;
 use App\Models\CarExpense;
+use App\Models\CarShop;
+use App\Models\CarExpenseType;
+use App\Models\CarOdometerType;
+use App\Models\CarFuelType;
+use App\Models\CarFuelUnit;
+use App\Models\CarCurrencyType;
 
 use App\Http\Controllers\FilesController;
 use Illuminate\Support\Facades\Storage;
@@ -28,8 +34,7 @@ class CarGaragesController extends Controller
     public function index()
     {
         //
-        $count = DB::table('car_garages')->where('created_by', Auth()->user()->id)->count();
-        $cargarages = CarGarage::all();
+        $count = CarGarage::where('created_by', Auth()->user()->id)->count();
         $cargarages = CarGarage::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
         return view('car/cargarage.index', compact('cargarages', 'count'));
@@ -41,14 +46,6 @@ class CarGaragesController extends Controller
     public function create()
     {
         //
-        /*$carcount = DB::table('car_garages')->where('created_by', Auth::user()->id)->count();
-
-        $relations = [ 'carfueltype' => DB::table('car_fuel_types')->where('created_by', Auth()->user()->id)->pluck('fueltypename', 'id')];
-        $relations1 = [ 'carfuelunit' => DB::table('car_fuel_units')->where('created_by', Auth()->user()->id)->pluck('fuelunitname', 'id')];
-        $relations2 = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'currencyname')];
-
-            return view('car/cargarage.create', $relations + $relations1 + $relations2);*/
-
         $carcount = DB::table('car_garages')->where('created_by', Auth::user()->id)->count();
         if($carcount >= 1 AND Auth::user()->userlicense == NULL){
             return view('messages.carallowed');
@@ -57,12 +54,12 @@ class CarGaragesController extends Controller
         }elseif($carcount >= 8 AND Auth::user()->userstate == 'C' AND Auth::user()->userlicense != NULL){
             return view('messages.carallowed');
         }else{
-            $relations = [ 'carfueltype' => DB::table('car_fuel_types')->where('created_by', Auth()->user()->id)->pluck('fueltypename', 'id')];
-            $relations1 = [ 'carfuelunit' => DB::table('car_fuel_units')->where('created_by', Auth()->user()->id)->pluck('fuelunitname', 'id')];
-            $relations2 = [ 'currency' => DB::table('currencies')->where('created_by', Auth()->user()->id)->pluck('currencyname', 'currencyname')];
-            $relations3 = [ 'carodometertype' => DB::table('car_odometer_types')->where('created_by', Auth()->user()->id)->pluck('car_odometer_types_name', 'id')];
+            $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+            $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+            $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+            $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-            return view('car/cargarage.create', $relations + $relations1 + $relations2 + $relations3);
+            return view('car/cargarage.create', compact('carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
         }
     }
 

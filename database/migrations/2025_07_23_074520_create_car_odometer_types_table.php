@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('car_odometer_types', function (Blueprint $table) {
             $table->id();
-            $table->string('car_odometer_types_name');
+            $table->string('name');
             $table->string('created_by', 4);
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();

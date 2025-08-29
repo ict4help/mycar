@@ -74,6 +74,9 @@ return [
     'Copy' => "Copy",
     'Copy_Confirm' => "Copy Confirm",
 
+    //General
+    'Note' => 'Note',
+
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',
 
@@ -126,7 +129,7 @@ return [
     'User_Role' => "User Role",
     'User_Role_Admin' => "Admin",
     'User_Role_User' => "User",
-    'Selection' => "Select an option...",
+    'Select' => "Select an option...",
     'Email' => "Email",
     'Password' => "Password",
     'Remember_Me' => "Remember Me",

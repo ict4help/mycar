@@ -75,6 +75,9 @@ return [
     'Copy' => "Copiaza",
     'Copy_Confirm' => "Confirma copierea",
 
+    //General
+    'Note' => 'Nota',
+
     //Menu
     'Settings' => 'Setari',
     'Forbiden_Page_Access_User' => 'Accesul interzis pe pagina. Contactati Admin.',
@@ -127,7 +130,7 @@ return [
     'User_Role' => "Rol utilizator",
     'User_Role_Admin' => "Admin",
     'User_Role_User' => "Utilizator",
-    'Selection' => "Selecteaza...",
+    'Select' => "Selecteaza...",
     'Email' => "Email",
     'Password' => "Parola",
     'Remember_Me' => "Tine-ma minte",

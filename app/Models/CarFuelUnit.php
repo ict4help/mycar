@@ -10,5 +10,5 @@ class CarFuelUnit extends Model
     use HasFactory;
 
     protected $table = 'car_fuel_units';
-    protected $fillable = ['fuelunitname', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'created_by', 'updated_by'];
 }

@@ -14,7 +14,7 @@ class CarGarage extends Model
     use HasFactory;
 
     protected $table = 'car_garages';
-    protected $fillable = ['carname', 'carvin', 'caryear', 'carpurchasedate', 'cargarageodometer', 'carodometertype', 'carpurchaseprice', 'currency', 'carfueltype', 'carfuelunit', 'cartankcapacity', 'carnote', 'make_default', 'created_by', 'updated_by'];
+    protected $fillable = ['name', 'carvin', 'caryear', 'carpurchasedate', 'cargarageodometer', 'carodometertype', 'carpurchaseprice', 'currency', 'carfueltype', 'carfuelunit', 'cartankcapacity', 'carnote', 'make_default', 'created_by', 'updated_by'];
 
     public static function boot()
     {
