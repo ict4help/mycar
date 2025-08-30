@@ -11,19 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('services', function (Blueprint $table) {
+        Schema::create('car_expenses', function (Blueprint $table) {
             $table->id();
             $table->string('carid', 4);
-            $table->string('shopname', 45);
-            $table->string('servicedate', 10);
+            $table->string('shopname', 4);
+            $table->string('shopdate', 10);
             $table->integer('carodometer')->unsigned();
             $table->string('carodometertype', 4);
-            $table->string('servicetype', 4);
+            $table->string('expensestype', 4);
             $table->string('currency', 4);
-            $table->decimal('servicecost', 15, 2);
-            $table->text('servicenote')->nullable();
+            $table->decimal('expensescost', 15, 2);
+            $table->text('expensesnote')->nullable();
             $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable(); 
+            $table->string('updated_by', 4)->nullable();            
             $table->timestamps();
         });
     }
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('services');
+        Schema::dropIfExists('car_expenses');
     }
 };

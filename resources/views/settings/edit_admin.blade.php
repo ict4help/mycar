@@ -112,6 +112,10 @@
 			<!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
 
 		</form>
+
+		<div class="mt-4">
+			@include('settings.accordion')
+		</div>
 		
 		<div class="row">
 			<div class="col-md-12 mt-4">

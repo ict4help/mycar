@@ -77,6 +77,8 @@ return [
 
     //General
     'Note' => 'Note',
+    'YES' => 'YES',
+    'NO' => 'NO',
 
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',
@@ -230,7 +232,9 @@ return [
     'Types' => 'Types',
 
     //Settings
+    'Setting' => "Setting",
     'Settings' => "Settings",
+    'Application' => "Application",
     'Settings_Create' => "Settings | Create",
     'Settings_Edit' => "Settings | Edit",
     'User' => 'User',
@@ -260,5 +264,32 @@ return [
     'Doc_Status' => 'Show Documentation',
     'Description' => 'Description',
     'Documentation' => 'Documentation',
+    'Timezone' => 'Timezone',
+    'Site_Logo' => 'Site Logo',
+    'Site_Logo_Info' => 'To replace the company logo paste the new <logo.png> file to: path_to_folder\serviceauto\public\myfiles\uploads\logo (keep the name and extension logo.png)',
+    'Show_Site_Logo' => 'Show Site Logo In Invoice',
+    'Site_Favicon' => 'Site Favicon',
+    'Site_Favicon_Info' => 'To replace the site favicon paste the new <favicon.ico> file to: path_to_folder\serviceauto\public (keep the name and extension favicon.ico)',
+    'Server_Path' => 'Server License Path',
+    'Check_License' => 'Check License',
+    'CronJob' => 'Cron Job',
+    'Run_Cron_Job_Artisan_Command' => 'Artisan Commands',
+    'Run_Cron_Job_Artisan_Command_Info' => 'Run Cron Job for the above Artisan Commands. Before selection <YES> you have to create a Cron Job in cPanel or Windows Task Scheduler to run on a specific time (like 12 AM daily)',
+    'Run_Cron_Job_Artisan_Command_Windows_Info' => 'Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB',
+    'Run_Cron_Job_Update_Clear_Windows_Info' => 'Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB',
+    'Update_Information' => "Every Update leave a log in the System and can be seen here. Use the Cron Job to Clear the Updates Logs Automatically every a period of time",
+    'Run_Cron_Job_Update_Clear' => 'Update Clear',
+    'App_Version' => 'App Version',
+    'Cleanup_Confirm' => "Are you sure you want to run cleanup?",
+    'Run_Update_Logs_Cleanup' => "Run all Cron Jobs",
+    'New_Update_Available' => 'New Update Available',
+    'Download_Update_ZIP' => 'Download Update ZIP',
+    'Upload_ZIP' => 'Upload ZIP file',
+    'Import' => 'Import',
+    'Upload_Confirm' => "Upload Confirm",
+    'Update' => "Update",
+    'Updates' => "Updates",
+    'Logs' => "Logs",
+    'Registration_Information' => "Show the Registration button",
 
 ];

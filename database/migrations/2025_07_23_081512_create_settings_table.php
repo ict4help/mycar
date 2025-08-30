@@ -23,6 +23,11 @@ return new class extends Migration
             $table->string('docstatus', 8);
             $table->string('googleanalytic')->nullable();
             $table->string('googleanalyticstatus', 8);
+            $table->string('timezone', 45);
+            $table->string('licenseserverpath', 100);
+            $table->string('license', 45);
+            $table->string('cronjobartisancommand', 3);
+            $table->string('appversion', 45);
             $table->string('created_by', 4)->nullable();
             $table->string('updated_by', 4)->nullable();
             $table->timestamps();
@@ -42,6 +47,11 @@ return new class extends Migration
                 'docstatus' => 'Enabled',
                 'googleanalytic' => '',
                 'googleanalyticstatus' => 'Disabled',
+                'timezone' => 'UTC',
+                'licenseserverpath' => 'https://pms.allinsidemarket.eu',
+                'license' => '0',
+                'cronjobartisancommand' => 'NO',
+                'appversion' => '2.1.0',
                 'created_by' => '1',
                 'updated_by' => '1',
                 ],
