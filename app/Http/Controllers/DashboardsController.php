@@ -29,15 +29,7 @@ class DashboardsController extends Controller
         $totalpaid = $totalpaidservices + $totalpaidexpenses;
         $mycars = CarGarage::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
         //dd($mycars);
-        $pathregister = './logo/car_register_small.png';
-        $pathservice = './logo/car_service_icon_small.png';
-        $pathexpenses = './logo/euro_small.png';
 
-        /*$mycars1 = CarGarage::select(DB::raw("COUNT(*) as count"), DB::raw("MONTHNAME(created_at) as month_name"))
-                    ->whereYear('created_at', date('Y'))
-                    ->groupBy(DB::raw("Month(created_at)"))
-                    ->pluck('count', 'month_name');*/
-        //$mycars1 = CarGarage::orderBy('id', 'desc')->count()->pluck('name', 'carvin');
         $mycars0 = CarGarage::where('created_by', Auth()->user()->id)->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
         $labels = $mycars0->keys();
         $data = $mycars0->values();
@@ -74,8 +66,7 @@ class DashboardsController extends Controller
 
         //dd($latestCarExpenseOdometer);
 
-
-        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaid', 'pathregister', 'pathservice', 'pathexpenses', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars'), ['odometerGarage' => $latestCarGarageOdometer ?? 0, 'odometerService' => $latestCarServiceOdometer ?? 0, 'odometerExpense' => $latestCarExpenseOdometer ?? 0,]);
+        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaid', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars'), ['odometerGarage' => $latestCarGarageOdometer ?? 0, 'odometerService' => $latestCarServiceOdometer ?? 0, 'odometerExpense' => $latestCarExpenseOdometer ?? 0,]);
     }
 
     /**
