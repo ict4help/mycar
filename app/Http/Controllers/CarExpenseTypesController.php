@@ -17,10 +17,9 @@ class CarExpenseTypesController extends Controller
     {
         //
         $count = DB::table('car_expenses_types')->count();
-        $carexpensetypes = CarExpenseType::all();
         $carexpensetypes = CarExpenseType::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
-        return view('car/carexpensetype.index', compact('carexpensetypes', 'count'));
+        return view('car/carexpensetype.index', compact('count', 'carexpensetypes'));
     }
 
     /**
@@ -40,7 +39,7 @@ class CarExpenseTypesController extends Controller
         //
         $request = new CarExpenseType;
 
-        $request->expensestypename = Request::get('expensestypename');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -54,9 +53,9 @@ class CarExpenseTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carexpensetypes = CarExpenseType::findOrFail($id);
+        $carexpensetype = CarExpenseType::findOrFail($id);
 
-        return view('car/carexpensetype.show', compact('carexpensetypes'));
+        return view('car/carexpensetype.show', compact('carexpensetype'));
     }
 
     /**
@@ -65,9 +64,9 @@ class CarExpenseTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carexpensetypes = CarExpenseType::findOrFail($id);
+        $carexpensetype = CarExpenseType::findOrFail($id);
 
-        return view('car/carexpensetype.edit', compact('carexpensetypes'));
+        return view('car/carexpensetype.edit', compact('carexpensetype'));
     }
 
     /**
@@ -78,7 +77,7 @@ class CarExpenseTypesController extends Controller
         //
         $request = CarExpenseType::findOrFail($id);
         
-        $request->expensestypename = Request::get('expensestypename');
+        $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
@@ -92,8 +91,8 @@ class CarExpenseTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carexpensetypes = CarExpenseType::findOrFail($id);
-        $carexpensetypes->delete();
+        $carexpensetype = CarExpenseType::findOrFail($id);
+        $carexpensetype->delete();
 
         /*return redirect()->route('carexpensetype.index');*/
         return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
@@ -107,7 +106,7 @@ class CarExpenseTypesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarExpenseType::whereIn('id', $request->input('ids'))->get();
+            $entries = CarExpenseType::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

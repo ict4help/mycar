@@ -67,7 +67,7 @@
 		<div class="col-md-4 mb-4">
 			<div class="card">
 				<div class="card-header bg-secondary text-white">
-					{{ __('general.Car_Km') }}
+					{{ __('general.Car_Odometer') }}
 				</div>
 				<div class="card-body">	                    
 					<canvas id="myChart2"></canvas>

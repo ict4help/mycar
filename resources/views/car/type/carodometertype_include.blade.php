@@ -1,25 +1,19 @@
-<div class="p-2" style="width: 26rem;">
+<div class="col-md-4 p-2">
     <div class="card shadow text-bg-light mb-3">
-        <div class="card-header bg-success text-light">
+        <div class="card-header bg-secondary text-light">
             {{ __('general.Car_Odometer_Type') }}
         </div>
         <div class="card-body">
 
-            {!! Form::open(['method' => 'POST', 'route' => ['carodometertype.store'], 'files' => true,]) !!}
-            <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carodometertype.store') }}" style="display: inline;">
-            @csrf -->
+            <form enctype="multipart/form-data" method="POST" action="{{ route('carodometertype.store') }}" style="display: inline;">
+            @csrf
             <div class="mb-1 form-group">
-                {!! Form::text('car_odometer_types_name', null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.New_Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('car_odometer_types_name'))
-                    <p class="help-block">
-                        {{ $errors->first('car_odometer_types_name') }}
-                    </p>
-                @endif
+                <div class="mb-1 form-group">
+                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                </div>
+                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             </div>
-            {!! Form::submit('Save', ['class' => 'btn btn-sm btn-success']) !!}
-            {!! Form::close() !!}
-            <!-- </form> -->
+            </form>
             <hr>
             
             <table id="carodometertype" class="table table-bordered table-hover table-condensed table-responsive text-start {{ count($carodometertypes) > 0 ? 'datatable' : '' }} dt-select">
@@ -34,7 +28,7 @@
                     @if (count($carodometertypes) > 0)
                         @foreach ($carodometertypes as $carodometertype)
                             <tr data-entry-id="{{ $carodometertype->id }}">
-                                <td>{!! $carodometertype->car_odometer_types_name !!}</td>
+                                <td>{!! $carodometertype->name !!}</td>
                                 <td>                        
                                 <!-- <a href="{{ route('carodometertype.show',[$carodometertype->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.View') }}</a> -->
                                 <!-- <a href="{{ route('carodometertype.edit',[$carodometertype->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Edit') }}</a> -->
@@ -55,30 +49,25 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <div class="mb-1 form-group">
-                                                        {!! Form::label('car_odometer_types_name', __('general.Car_Odometer_Type'), ['class' => 'control-label']) !!}
-                                                        {!! Form::text('car_odometer_types_name', old('car_odometer_types_name', $carodometertype->car_odometer_types_name), ['class' => 'form-control', 'required' => 'true']) !!}
-                                                        <p class="help-block"></p>
-                                                        @if($errors->has('car_odometer_types_name'))
-                                                            <p class="help-block">
-                                                                {{ $errors->first('car_odometer_types_name') }}
-                                                            </p>
-                                                        @endif
+                                                        <label class="input-group mb-1" for="carodometertypesName">{{ __('general.Car_Odometer_Type') }}</label>
+                                                        <input type="text" name="name" maxlength="45" value="{{ old('name', $carodometertype->name ?? '') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.New_Placeholder') }}" required>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
-                                                    {!! Form::submit( __('general.Update'), ['class' => 'btn btn-success']) !!}
-                                                        <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
-                                                        <a href="{{ route('type.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-                                                    </form>
+                                                    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+                                                    <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+                                                    <a href="{{ route('carodometertype.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </form>
 
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carodometertype.destroy', $carodometertype->id])) !!}
-                                {!! Form::submit(__('general.Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
+                                <form method="POST" action="{{ route('carodometertype.destroy',[$carodometertype->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                </form>
                                 </td>
                             </tr>
                         @endforeach

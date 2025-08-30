@@ -17,10 +17,9 @@ class CarServiceTypesController extends Controller
     {
         //
         $count = DB::table('car_services_types')->count();
-        $carservicetypes = CarServiceType::all();
         $carservicetypes = CarServiceType::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
-        return view('car/carservicetype.index', compact('carservicetypes', 'count'));
+        return view('car/carservicetype.index', compact('count', 'carservicetypes'));
     }
 
     /**
@@ -40,7 +39,7 @@ class CarServiceTypesController extends Controller
         //
         $request = new CarServiceType;
 
-        $request->servicestypename = Request::get('servicestypename');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -54,9 +53,9 @@ class CarServiceTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carservicetypes = CarServiceType::findOrFail($id);
+        $carservicetype = CarServiceType::findOrFail($id);
 
-        return view('car/carservicetype.show', compact('carservicetypes'));
+        return view('car/carservicetype.show', compact('carservicetype'));
     }
 
     /**
@@ -65,9 +64,9 @@ class CarServiceTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carservicetypes = CarServiceType::findOrFail($id);
+        $carservicetype = CarServiceType::findOrFail($id);
 
-        return view('car/carservicetype.edit', compact('carservicetypes'));
+        return view('car/carservicetype.edit', compact('carservicetype'));
     }
 
     /**
@@ -78,7 +77,7 @@ class CarServiceTypesController extends Controller
         //
         $request = CarServiceType::findOrFail($id);
         
-        $request->servicestypename = Request::get('servicestypename');
+        $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
@@ -92,8 +91,8 @@ class CarServiceTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carservicetypes = CarServiceType::findOrFail($id);
-        $carservicetypes->delete();
+        $carservicetype = CarServiceType::findOrFail($id);
+        $carservicetype->delete();
 
         /*return redirect()->route('carservicetype.index');*/
         return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
@@ -107,7 +106,7 @@ class CarServiceTypesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarServiceType::whereIn('id', $request->input('ids'))->get();
+            $entries = CarServiceType::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

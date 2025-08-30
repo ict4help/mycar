@@ -1,14 +1,19 @@
-<div class="p-2" style="width: 26rem;">
+<div class="col-md-4 p-2">
     <div class="card shadow text-bg-light mb-3">
-        <div class="card-header bg-success text-light">
+        <div class="card-header bg-secondary text-light">
             {{ __('general.Currency') }}
         </div>
         <div class="card-body">
             
             <form enctype="multipart/form-data" method="POST" action="{{ route('carcurrencytype.store') }}" style="display: inline;">
             @csrf
-                <div class="mb-1 form-group">
-                    <input type="text" name="currencyname" maxlength="45" value="{{ old('currencyname') }}" id="currencyName" class="form-control" aria-label="currencyName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                <div class="row">
+                    <div class="col-md-6 mb-1">
+                        <input type="text" name="symbol" value="{{ old('symbol') }}" id="currencySymbol" class="form-control" aria-label="currencySymbol" placeholder="{{ __('$...') }}" required>
+                    </div>
+                    <div class="col-md-6 mb-1">
+                        <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('USD...') }}" required>
+                    </div>
                 </div>
                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             </form>
@@ -17,6 +22,7 @@
             <table id="carcurrencytype" class="table table-bordered table-hover table-condensed table-responsive text-start {{ count($carcurrencytypes) > 0 ? 'datatable' : '' }} dt-select">
                 <thead>
                     <tr>
+                        <th>{{ __('general.Symbol') }}</th>
                         <th>{{ __('general.Name') }}</th>
                         <th>{{__('general.Options') }}</th>
                     </tr>
@@ -26,7 +32,8 @@
                     @if (count($carcurrencytypes) > 0)
                         @foreach ($carcurrencytypes as $carcurrencytype)
                             <tr data-entry-id="{{ $carcurrencytype->id }}">
-                                <td>{!! $carcurrencytype->currencyname !!}</td>
+                                <td>{!! $carcurrencytype->symbol !!}</td>
+                                <td>{!! $carcurrencytype->name !!}</td>
                                 <td>
                                 <!-- <a href="{{ route('carcurrencytype.show',[$carcurrencytype->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.View') }}</a> -->
                                 <!-- <a href="{{ route('carcurrencytype.edit',[$carcurrencytype->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Edit') }}</a> -->
@@ -47,11 +54,14 @@
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
-                                                <div class="mb-1 form-group">
-                                                    <label class="input-group mb-1" for="currencyName">{{ __('general.Currency') }}</label>
-                                                    <input type="text" name="currencyname" maxlength="45" value="{{ old('currencyname', $carcurrencytype->currencyname ?? '') }}" id="currencyName" class="form-control" aria-label="currencyName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-1">
+                                                        <input type="text" name="symbol" value="{{ old('symbol', $carcurrencytype->symbol ?? '') }}" id="currencySymbol" class="form-control" aria-label="currencySymbol" placeholder="{{ __('$...') }}" required>
+                                                    </div>
+                                                    <div class="col-md-6 mb-1">
+                                                        <input type="text" name="name" maxlength="45" value="{{ old('name', $carcurrencytype->name ?? '') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('USD...') }}" required>
+                                                    </div>
                                                 </div>
-                                                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
                                             </div>
                                             <div class="modal-footer">
                                                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">

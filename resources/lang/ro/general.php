@@ -65,6 +65,7 @@ return [
     'Car_Delete_Confirm' => 'Sunteti sigur(a) ca vreti sa stergeti? Aveti grija, toate inregistrarile (Servicii, Cheltuieli...) legate de aceasta masina vor fi sterse!',
     'Options' => 'Optiuni',
     'Car_Options' => 'Optiuni',
+    'Symbol' => 'Simbol',
     'Currency' => 'Moneda',
     'Car_Registration' => 'Adaugare',
     'Car_Service' => 'Servicii',

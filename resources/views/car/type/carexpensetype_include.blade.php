@@ -1,6 +1,6 @@
-<div class="p-2" style="width: 26rem;">
+<div class="col-md-4 p-2">
     <div class="card shadow text-bg-light mb-3">
-        <div class="card-header bg-success text-light">
+        <div class="card-header bg-secondary text-light">
             {{ __('general.Car_Expense_Type') }}
         </div>
         <div class="card-body">
@@ -8,7 +8,7 @@
             <form enctype="multipart/form-data" method="POST" action="{{ route('carexpensetype.store') }}" style="display: inline;">
             @csrf
                 <div class="mb-1 form-group">
-                    <input type="text" name="expensestypename" maxlength="45" value="{{ old('expensestypename') }}" id="expensestypeName" class="form-control" aria-label="expensestypeName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
                 </div>
                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             </form>
@@ -26,7 +26,7 @@
                     @if (count($carexpensetypes) > 0)
                         @foreach ($carexpensetypes as $carexpensetype)
                             <tr data-entry-id="{{ $carexpensetype->id }}">
-                                <td>{!! $carexpensetype->expensestypename !!}</td>
+                                <td>{!! $carexpensetype->name !!}</td>
                                 <td>                        
                                 <!-- <a href="{{ route('carexpensetype.show',[$carexpensetype->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.View') }}</a> -->
                                 <!-- <a href="{{ route('carexpensetype.edit',[$carexpensetype->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Edit') }}</a> -->
@@ -48,10 +48,9 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <div class="mb-1 form-group">
-                                                        <label class="input-group mb-1" for="expensestypeName">{{ __('general.Car_Expense_Type') }}</label>
-                                                        <input type="text" name="expensestypename" maxlength="45" value="{{ old('expensestypename', $carexpensetype->expensestypename ?? '') }}" id="expensestypeName" class="form-control" aria-label="expensestypeName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                                                        <label class="input-group mb-1" for="name">{{ __('general.Car_Expense_Type') }}</label>
+                                                        <input type="text" name="name" maxlength="45" value="{{ old('name', $carexpensetype->name ?? '') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
                                                     </div>
-                                                    <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
                                                 </div>
                                                 <div class="modal-footer">
                                                     <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">

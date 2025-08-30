@@ -17,10 +17,9 @@ class CarCurrencyTypesController extends Controller
     {
         //
         $count = DB::table('currencies')->count();
-        $carcurrencytypes = CarCurrencyType::all();
         $carcurrencytypes = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
-        return view('car/carcurrencytype.index', compact('carcurrencytypes', 'count'));
+        return view('car/carcurrencytype.index', compact('count', 'carcurrencytypes'));
     }
 
     /**
@@ -40,7 +39,8 @@ class CarCurrencyTypesController extends Controller
         //
         $request = new CarCurrencyType;
 
-        $request->currencyname = Request::get('currencyname');
+        $request->symbol = Request::get('symbol');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -54,9 +54,9 @@ class CarCurrencyTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carcurrencytypes = CarCurrencyType::findOrFail($id);
+        $carcurrencytype = CarCurrencyType::findOrFail($id);
 
-        return view('car/carcurrencytype.show', compact('carcurrencytypes'));
+        return view('car/carcurrencytype.show', compact('carcurrencytype'));
     }
 
     /**
@@ -65,9 +65,9 @@ class CarCurrencyTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carcurrencytypes = CarCurrencyType::findOrFail($id);
+        $carcurrencytype = CarCurrencyType::findOrFail($id);
 
-        return view('car/carcurrencytype.edit', compact('carcurrencytypes'));
+        return view('car/carcurrencytype.edit', compact('carcurrencytype'));
     }
 
     /**
@@ -78,7 +78,8 @@ class CarCurrencyTypesController extends Controller
         //
         $request = CarCurrencyType::findOrFail($id);
         
-        $request->currencyname = Request::get('currencyname');
+        $request->symbol = Request::get('symbol');
+        $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
@@ -92,8 +93,8 @@ class CarCurrencyTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carcurrencytypes = CarCurrencyType::findOrFail($id);
-        $carcurrencytypes->delete();
+        $carcurrencytype = CarCurrencyType::findOrFail($id);
+        $carcurrencytype->delete();
 
         /*return redirect()->route('carcurrencytype.index');*/
         return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
@@ -107,7 +108,7 @@ class CarCurrencyTypesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarCurrencyType::whereIn('id', $request->input('ids'))->get();
+            $entries = CarCurrencyType::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

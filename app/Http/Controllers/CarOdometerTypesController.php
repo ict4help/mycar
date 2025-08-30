@@ -17,10 +17,9 @@ class CarOdometerTypesController extends Controller
     {
         //
         $count = DB::table('car_odometer_types')->count();
-        $carodometertypes = CarOdometerType::all();
         $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
 
-        return view('car/carodometertype.index', compact('carodometertypes', 'count'));
+        return view('car/carodometertype.index', compact('count', 'carodometertypes'));
     }
 
     /**
@@ -40,7 +39,7 @@ class CarOdometerTypesController extends Controller
         //
         $request = new CarOdometerType;
 
-        $request->car_odometer_types_name = Request::get('car_odometer_types_name');
+        $request->name = Request::get('name');
         $request->created_by = Auth::user()->id;
 
         $request->save();
@@ -54,9 +53,9 @@ class CarOdometerTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carodometertypes = CarOdometerType::findOrFail($id);
+        $carodometertype = CarOdometerType::findOrFail($id);
 
-        return view('car/carodometertype.show', compact('carodometertypes'));
+        return view('car/carodometertype.show', compact('carodometertype'));
     }
 
     /**
@@ -65,9 +64,9 @@ class CarOdometerTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carodometertypes = CarOdometerType::findOrFail($id);
+        $carodometertype = CarOdometerType::findOrFail($id);
 
-        return view('car/carodometertype.edit', compact('carodometertypes'));
+        return view('car/carodometertype.edit', compact('carodometertype'));
     }
 
     /**
@@ -78,7 +77,7 @@ class CarOdometerTypesController extends Controller
         //
         $request = CarOdometerType::findOrFail($id);
         
-        $request->car_odometer_types_name = Request::get('car_odometer_types_name');
+        $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
 
         $request->save();
@@ -92,8 +91,8 @@ class CarOdometerTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carodometertypes = CarOdometerType::findOrFail($id);
-        $carodometertypes->delete();
+        $carodometertype = CarOdometerType::findOrFail($id);
+        $carodometertype->delete();
 
         /*return redirect()->route('carodometertype.index');*/
         return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
@@ -107,7 +106,7 @@ class CarOdometerTypesController extends Controller
     public function massDestroy(Request $request)
     {
         if (Request::get('ids')) {
-            $entries = CarOdometerType::whereIn('id', $request->input('ids'))->get();
+            $entries = CarOdometerType::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();

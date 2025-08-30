@@ -1,25 +1,17 @@
-<div class="p-2" style="width: 26rem;">
+<div class="col-md-4 p-2">
     <div class="card shadow text-bg-light mb-3">
-        <div class="card-header bg-success text-light">
+        <div class="card-header bg-secondary text-light">
             {{ __('general.Car_Fuel_Type') }}
         </div>
         <div class="card-body">
             
-            {!! Form::open(['method' => 'POST', 'route' => ['carfueltype.store'], 'files' => true,]) !!}
-            <!-- <form enctype="multipart/form-data" method="POST" action="{{ route('carfueltype.store') }}" style="display: inline;">
-            @csrf -->
-            <div class="mb-1 form-group">
-                {!! Form::text('fueltypename', null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.New_Placeholder')]) !!}
-                <p class="help-block"></p>
-                @if($errors->has('fueltypename'))
-                    <p class="help-block">
-                        {{ $errors->first('fueltypename') }}
-                    </p>
-                @endif
-            </div>
-            {!! Form::submit('Save', ['class' => 'btn btn-sm btn-success']) !!}
-            {!! Form::close() !!}
-            <!-- </form> -->
+            <form enctype="multipart/form-data" method="POST" action="{{ route('carfueltype.store') }}" style="display: inline;">
+            @csrf
+                <div class="mb-1 form-group">
+                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
+                </div>
+                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+            </form>
             <hr>
 
             <table id="carfueltype" class="table table-bordered table-hover table-condensed table-responsive text-start {{ count($carfueltypes) > 0 ? 'datatable' : '' }} dt-select">
@@ -34,7 +26,7 @@
                     @if (count($carfueltypes) > 0)
                         @foreach ($carfueltypes as $carfueltype)
                             <tr data-entry-id="{{ $carfueltype->id }}">
-                                <td>{!! $carfueltype->fueltypename !!}</td>
+                                <td>{!! $carfueltype->name !!}</td>
                                 <td>
                                 <!-- <a href="{{ route('carfueltype.show',[$carfueltype->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.View') }}</a> -->
                                 <!-- <a href="{{ route('carfueltype.edit',[$carfueltype->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Edit') }}</a> -->
@@ -56,30 +48,25 @@
                                             </div>
                                             <div class="modal-body">
                                                 <div class="mb-1 form-group">
-                                                    {!! Form::label('fueltypename', __('general.Car_Fuel_Type'), ['class' => 'control-label']) !!}
-                                                    {!! Form::text('fueltypename', old('fueltypename', $carfueltype->fueltypename), ['class' => 'form-control', 'required' => 'true']) !!}
-                                                    <p class="help-block"></p>
-                                                    @if($errors->has('fueltypename'))
-                                                        <p class="help-block">
-                                                            {{ $errors->first('fueltypename') }}
-                                                        </p>
-                                                    @endif
+                                                    <label class="input-group mb-1" for="name">{{ __('general.Car_Fuel_Type') }}</label>
+                                                    <input type="text" name="name" maxlength="45" value="{{ old('name', $carfueltype->name ?? '') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                {!! Form::submit( __('general.Update'), ['class' => 'btn btn-success']) !!}
-                                                    <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
-                                                    <a href="{{ route('type.index') }}" class="btn btn-danger">{{ __('general.Cancel') }}</a>
-                                                </form>
+                                                <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+                                                    <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+                                                <a href="{{ route('carfueltype.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 </form>                          
 
-                                {!! Form::open(array('style' => 'display: inline;', 'method' => 'DELETE', 'onsubmit' => "return confirm('".trans(__('general.Delete_Confirm'))."');", 'route' => ['carfueltype.destroy', $carfueltype->id])) !!}
-                                {!! Form::submit(__('general.Delete'), array('class' => 'btn btn-sm btn-outline-danger')) !!}
-                                {!! Form::close() !!}
+                                <form method="POST" action="{{ route('carfueltype.destroy',[$carfueltype->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');">
+                                    @csrf
+                                    @method ('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('general.Delete')}}"><i class="bi bi-trash3-fill"></i></button>
+                                </form>
                                 </td>
                             </tr>
                         @endforeach

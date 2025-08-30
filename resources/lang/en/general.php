@@ -64,6 +64,7 @@ return [
     'Car_Delete_Confirm' => 'Are you sure? Be aware, all records (Expenses, Services...) related to this car will be deleted too!',
     'Options' => 'Options',
     'Car_Options' => 'Options',
+    'Symbol' => 'Symbol',
     'Currency' => 'Currency',
     'Car_Registration' => 'Register',
     'Car_Service' => 'Services',
