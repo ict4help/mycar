@@ -24,8 +24,8 @@
                         <th>{{ __('general.Car_Shop_Name') }}</th>
                         <th>{{ __('general.Car_Expense_Type_Short') }}</th>
                         <th>{{ __('general.Car_Expense_Date') }}</th>
-                        <th>{{ __('general.Car_Km') }}</th>
-                        <th>{{ __('general.Car_Km_Type_Short') }}</th>                
+                        <th>{{ __('general.Car_Odometer') }}</th>
+                        <th>{{ __('general.Car_Odometer_Type_Short') }}</th>                
                         <th>{{ __('general.Car_Expense_Cost') }}</th>
                         <th>{{ __('general.Currency') }}</th>
                         <th>{{ __('general.Car_Expense_Note') }}</th>
@@ -38,7 +38,7 @@
                         @foreach ($carexpenses as $carexpense)
                             <tr data-entry-id="{{ $carexpense->id }}">
                                 <td>{!! $carexpense->carGarage['name'] ?? ''!!}</td>
-                                <td>{!! $carexpense->carShop['shop_name'] ?? ''!!}</td>
+                                <td>{!! $carexpense->carShop['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->carExpenseType['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->shopdate !!}</td>
                                 <td>{!! $carexpense->carodometer !!}</td>

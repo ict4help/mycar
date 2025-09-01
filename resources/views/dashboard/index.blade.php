@@ -2,12 +2,15 @@
 
 @section('content')
 
-<?php use App\Models\CarDoc; ?>
+@php 
+use App\Models\CarDoc;
+@endphp
 
 <title>{{ __('general.Dashboard') }}</title>
 
-<h2 style="margin-left: 90px;"><i class="bi bi-house-door-fill"></i> {{ __('general.Dashboard') }}</h2><hr>
+<div class="text-left fs-5" style="margin-left: 90px;"><i class="bi bi-house-door-fill"></i> {{ __('general.Dashboard') }}</h2><div class="float-end">{{ date('Y-m-d')}}</div></div><hr>
 
+@if(Auth::user()->role != 'Admin')
 <div class="container p-3 ms-2">
 
 	<div class="row justify-content-sm-center mb-3 text-center">
@@ -24,8 +27,8 @@
 			<div id="odometerExpense" class="odometer odometer-wrapper">000000</div>
 		</div>      
 	</div>
-
 </div>
+
 
 <div class="container">
 	<div class="row justify-content-sm-center mb-4">
@@ -41,6 +44,40 @@
 			@else
 			@endif
 		</div>
+
+		<div class="col-md-6 mb-4">
+        <div class="card shadow-lg rounded-3">
+            <div class="card-header bg-dark text-white">
+                <span>{{ __('general.Odometer_Last_Six_Months') }}</span>   
+                <button id="downloadOdometerPngChart" class="btn btn-xs btn-outline-light float-end">
+                    <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                </button>
+                <button id="downloadOdometerPdfChart" class="btn btn-xs btn-outline-light float-end">
+                  <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+              </button>
+            </div>
+            <div class="card-body">
+                <canvas id="odometerChart" style="height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-lg rounded-3">
+            <div class="card-header bg-dark text-white">
+                <span>{{ __('general.Expenses_Last_Six_Months') }}</span>   
+                <button id="downloadExpensesPngChart" class="btn btn-xs btn-outline-light float-end">
+                    <i class="bi bi-download"></i> {{ __('general.Download_PNG') }}
+                </button>
+                <button id="downloadExpensesPdfChart" class="btn btn-xs btn-outline-light float-end">
+                  <i class="bi bi-file-earmark-pdf"></i> {{ __('general.Download_PDF') }}
+              </button>
+            </div>
+            <div class="card-body">
+                <canvas id="expensesChart" style="height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
 	
 		<div class="col-md-4 mb-4">
 			<div class="card">
@@ -74,7 +111,13 @@
 				</div>
 			</div>
 		</div>
+	</div>
+</div>
+@else
+@endif
 
+<div class="container">
+	<div class="row justify-content-sm-center mb-4">
 		<div class="col-md-4 mb-4">
 			<div class="card shadow">
 				<div class="card-header bg-white">
@@ -141,7 +184,6 @@
 		</div>
 	</div>
 </div>
-
 
 @endsection
 
@@ -280,5 +322,10 @@ h2 {
 	document.getElementById('odometerExpense').innerText = {{ $odometerExpense }};
 });
 </script>
+
+@section('javascripts')
+    @include('dashboard.expenses_last_months')
+    @include('dashboard.odometer_last_months')
+@endsection
 
 @endsection

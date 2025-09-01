@@ -40,6 +40,8 @@ return [
     'Save' => "Save",
     'Saved' => "Saved",
     'Update' => "Update",
+    'Created_By' => 'Created_By',
+    'Updated_By' => 'Updated_By',
     'Created_Successfully' => 'The Record was created with success!',
     'Updated_Successfully' => 'The Record was updated with success!',
     'Deleted_Successfully' => 'The Record was deleted with success!',
@@ -103,6 +105,10 @@ return [
     'You_Bought_At' => 'You Bought At',
     'Last_Service_At' => 'Last Service At',
     'Last_Expense_At' => 'Last Expense At',
+    'Expenses_Last_Six_Months' => 'Expenses last 6 months',
+    'Odometer_Last_Six_Months' => 'Odometer last 6 months',
+    'Download_PNG' => 'Download PNG',
+    'Download_PDF' => 'Download PDF',
 
     //Profile
     'Profile' => 'Profile',

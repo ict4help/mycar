@@ -18,7 +18,7 @@
             <div class="row">
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carID">{{ __('general.Car_Name') }}</label>
-                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                    <select class="form-select" name="carid" id="carID" aria-label="carID" required>
                         @foreach($carids as $carid)
                             <option value="{{ $carid->id }}"
                                 @if($carid->id == $carexpense->carGarage['id']) selected @endif>
@@ -29,8 +29,8 @@
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carID">{{ __('general.Car_Shop_Name') }}</label>
-                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                    <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
+                    <select class="form-select" name="name" id="shopName" aria-label="shopName" required>
                         @foreach($shopnames as $shopname)
                             <option value="{{ $shopname->id }}"
                                 @if($shopname->id == $carexpense->carShop['id']) selected @endif>
@@ -46,13 +46,13 @@
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Km') }}</label>
+                    <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Odometer') }}</label>
                     <input type="number" name="carodometer" min="0" max="9999999999" value="{{ old('carodometer', $carexpense->carodometer ?? '') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carID">{{ __('general.Car_Odometer_Type') }}</label>
-                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                    <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
+                    <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
                         @foreach($carodometertypes as $carodometertype)
                             <option value="{{ $carodometertype->id }}"
                                 @if($carodometertype->id == $carexpense->carOdometerType['id']) selected @endif>
@@ -64,12 +64,12 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="expensesCost">{{ __('general.Car_Expense_Cost') }}</label>
-                    <input type="number" name="expensescost" min="0" max="9999999999" value="{{ old('expensescost', $carexpense->expensescost ?? '') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
+                    <input type="number" name="expensescost" step="0.00" min="0" max="9999999999" value="{{ old('expensescost', $carexpense->expensescost ?? '') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="expensesType">{{ __('general.Car_Expense_Type') }}</label>
-                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                    <select class="form-select" name="expensestype" id="expensesType" aria-label="expensesType" required>
                         @foreach($expensestypes as $expensestype)
                             <option value="{{ $expensestype->id }}"
                                 @if($expensestype->id == $carexpense->carExpenseType['id']) selected @endif>
@@ -81,7 +81,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carCurrency">{{ __('general.Currency') }}</label>
-                    <select class="form-select" name="company_id" id="companyId" aria-label="companyId" required>
+                    <select class="form-select" name="currency" id="carCurrency" aria-label="carCurrency" required>
                         @foreach($currencies as $currency)
                             <option value="{{ $currency->id }}"
                                 @if($currency->id == $carexpense->carCurrency['id']) selected @endif>

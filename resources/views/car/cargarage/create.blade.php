@@ -36,7 +36,7 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="cargarageOdometer">{{ __('general.Car_Km') }}</label>
+                <label class="input-group mb-1" for="cargarageOdometer">{{ __('general.Car_Odometer') }}</label>
                 <input type="number" name="cargarageodometer" min="0" max="999999999" value="{{ old('cargarageodometer') }}" id="cargarageOdometer" class="form-control" aria-label="cargarageOdometer" required>
             </div>
 

@@ -23,7 +23,7 @@
         <td>{!! $cargarage->caryear !!}</td></tr>
         <tr><th>{{__('general.Car_VIN') }}</th>
         <td>{!! $cargarage->carvin !!}</td></tr>
-        <tr><th>{{__('general.Car_Km') }}</th>
+        <tr><th>{{__('general.Car_Odometer') }}</th>
         <td>{!! $cargarage->cargarageodometer !!}</td></tr>
         <tr><th>{{__('general.Car_Purchased_Date') }}</th>
         <td>{!! $cargarage->carpurchasedate !!}</td></tr>
@@ -84,6 +84,10 @@
         </tr>
         <tr><th>{{__('general.Car_Note_Short') }}</th>
         <td>{!! $cargarage->carnote !!}</td></tr>
+        <tr><th>{{__('general.Created_By') }}</th>
+        <td>{!! $cargarage->carGarageUserName['name'] ?? ''!!}</td></tr>
+        <tr><th>{{__('general.Updated_By') }}</th>
+        <td>{!! $cargarage->carGarageUpdatedUserName['name'] ?? ''!!}</td></tr>
 
     </table>
 

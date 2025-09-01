@@ -21,9 +21,9 @@
         <td>{!! $carservice->servicedate !!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Service_Location') }}</th>
         <td>{!! $carservice->servicelocation !!}</td></tr> -->
-        <tr><th>{{__('general.Car_Km') }}</th>
+        <tr><th>{{__('general.Car_Odometer') }}</th>
         <td>{!! $carservice->carodometer !!}</td></tr>
-        <tr><th>{{__('general.Car_Km_Type') }}</th>
+        <tr><th>{{__('general.Car_Odometer_Type') }}</th>
         <td><!-- {!! $carservice->carodometertype !!} -->{!! $carservice->carOdometerType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Type_Short') }}</th>
         <td><!-- {!! $carservice->servicetype !!} -->{!! $carservice->carServiceType['name'] ?? ''!!}</td></tr>
@@ -33,6 +33,10 @@
         <td>{!! $carservice->servicecost !!}</td></tr>
         <tr><th>{{__('general.Car_Service_Note') }}</th>
         <td>{!! $carservice->servicenote !!}</td></tr>
+        <tr><th>{{__('general.Created_By') }}</th>
+        <td>{!! $carservice->carServiceUserName['name'] ?? ''!!}</td></tr>
+        <tr><th>{{__('general.Updated_By') }}</th>
+        <td>{!! $carservice->carServiceUpdatedUserName['name'] ?? ''!!}</td></tr>
 
     </table>
 

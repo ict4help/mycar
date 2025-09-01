@@ -49,4 +49,14 @@ class CarGarage extends Model
     {
         return $this->hasMany(CarDoc::class, 'carid');
     }
+
+    public function carGarageUserName()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function carGarageUpdatedUserName()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
 }

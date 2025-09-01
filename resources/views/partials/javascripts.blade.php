@@ -66,6 +66,8 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstra
     responsive: true,
     //order: [[0, 'desc']] // Ensure this matches the intended column (0 is the first column, 'desc' for descending)
     //columnDefs: [{ width: '20%', targets: 0 }] //the width of an column (e.g. 0 is first one)
+    // { responsivePriority: 1, targets: 0 }, // Keep first column
+    // { responsivePriority: 2, targets: -1 } // Keep last column (actions)
 
 });
 </script>

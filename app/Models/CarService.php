@@ -49,4 +49,14 @@ class CarService extends Model
     {
         return $this->belongsTo(CarCurrencyType::class, 'currency');
     }
+
+    public function carServiceUserName()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function carServiceUpdatedUserName()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
 }

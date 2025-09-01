@@ -21,9 +21,9 @@
         <td>{!! $carexpense->shopdate !!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Expense_Location') }}</th>
         <td>{!! $carexpense->shoplocation !!}</td></tr> -->
-        <tr><th>{{__('general.Car_Km') }}</th>
+        <tr><th>{{__('general.Car_Odometer') }}</th>
         <td>{!! $carexpense->carodometer !!}</td></tr>
-        <tr><th>{{__('general.Car_Km_Type') }}</th>
+        <tr><th>{{__('general.Car_Odometer_Type') }}</th>
         <td><!-- {!! $carexpense->carodometertype !!} -->{!! $carexpense->carOdometerType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Type') }}</th>
         <td><!-- {!! $carexpense->expensestype !!} -->{!! $carexpense->carExpenseType['name'] ?? ''!!}</td></tr>
@@ -33,6 +33,10 @@
         <td>{!! $carexpense->expensescost !!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Note') }}</th>
         <td>{!! $carexpense->expensesnote !!}</td></tr>
+        <tr><th>{{__('general.Created_By') }}</th>
+        <td>{!! $carexpense->carExpenseUserName['name'] ?? ''!!}</td></tr>
+        <tr><th>{{__('general.Updated_By') }}</th>
+        <td>{!! $carexpense->carExpenseUpdatedUserName['name'] ?? ''!!}</td></tr>
 
     </table>
 

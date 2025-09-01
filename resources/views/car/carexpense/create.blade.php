@@ -24,8 +24,8 @@
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carID">{{ __('general.Car_Shop_Name') }}</label>
-                    <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
+                    <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
+                    <select class="form-select" name="name" id="shopName" aria-label="shopName" required>
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($shopnames as $shopname) <option value="{{ $shopname->id }}">{{ $shopname->name }}</option>@endforeach
                     </select>
@@ -37,13 +37,13 @@
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Km') }}</label>
+                    <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Odometer') }}</label>
                     <input type="number" name="carodometer" min="0" max="9999999999" value="{{ old('carodometer') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="carID">{{ __('general.Car_Odometer_Type') }}</label>
-                    <select class="form-select" name="carodometertype" id="shopName" aria-label="shopName" required>
+                    <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
+                    <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
                     </select>
@@ -51,7 +51,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="expensesCost">{{ __('general.Car_Expense_Cost') }}</label>
-                    <input type="number" name="expensescost" min="0" max="9999999999" value="{{ old('expensescost') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
+                    <input type="number" name="expensescost" step="0.01" min="0" max="9999999999" value="{{ old('expensescost') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
@@ -64,7 +64,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carCurrency">{{ __('general.Currency') }}</label>
-                    <select class="form-select" name="currencies" id="carCurrency" aria-label="carCurrency" required>
+                    <select class="form-select" name="currency" id="carCurrency" aria-label="carCurrency" required>
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($currencies as $currency) <option value="{{ $currency->id }}">{{ $currency->name }}</option>@endforeach
                     </select>

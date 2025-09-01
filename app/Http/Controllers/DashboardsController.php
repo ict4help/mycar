@@ -8,6 +8,8 @@ use App\Models\CarExpense;
 use App\Models\CarService;
 use App\Models\CarShop;
 use App\Models\CarLocation;
+use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use DB;
 use Auth;
 
@@ -28,7 +30,7 @@ class DashboardsController extends Controller
         $totalpaidexpenses = CarExpense::where('created_by', Auth()->user()->id)->whereYear('shopdate', date('Y'))->whereMonth('shopdate', date('m'))->sum('expensescost');
         $totalpaid = $totalpaidservices + $totalpaidexpenses;
         $mycars = CarGarage::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
-        //dd($mycars);
+        // dd($totalpaidservices);
 
         $mycars0 = CarGarage::where('created_by', Auth()->user()->id)->select(DB::raw("COUNT(*) as count"), DB::raw('name'))->groupBy('name')->pluck('count', 'name');
         $labels = $mycars0->keys();
@@ -64,9 +66,57 @@ class DashboardsController extends Controller
             $latestCarExpenseOdometer = CarExpense::where('carid', $defaultGarageId)->max('carodometer');
         }
 
-        //dd($latestCarExpenseOdometer);
+        // Generate last 6 months keys for Expenses
+        $months = collect();
+        $current = Carbon::now()->startOfMonth();
+        for ($i = 5; $i >= 0; $i--) {
+            $months->push($current->copy()->subMonthsNoOverflow($i)->format('Y-m'));
+        }
 
-        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaid', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars'), ['odometerGarage' => $latestCarGarageOdometer ?? 0, 'odometerService' => $latestCarServiceOdometer ?? 0, 'odometerExpense' => $latestCarExpenseOdometer ?? 0,]);
+        // 1. Get real data from DB for Expenses
+        $rawExpenses = CarExpense::selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, SUM(expensescost) as expensescost")
+            ->whereBetween('shopdate', [$months->first() . '-01', $months->last() . '-31'])
+            // ->where('status', 'Paid')
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get()
+            ->pluck('expensescost', 'month');
+
+        // Fill in missing months with 0 totals
+        $expenseslastsixmonths = $months->map(function ($month) use ($rawExpenses) {
+            return [
+                'month' => $month,
+                'expensescost' => (float) ($rawExpenses[$month] ?? 0),
+            ];
+        });
+
+        // Generate last 6 months keys for Odometer
+        $months = collect();
+        $current = Carbon::now()->startOfMonth();
+        for ($i = 5; $i >= 0; $i--) {
+            $months->push($current->copy()->subMonthsNoOverflow($i)->format('Y-m'));
+        }
+
+        // 1. Get real data from DB for Expenses
+        $rawOdometer = CarExpense::selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, MAX(carodometer) as carodometer")
+            ->whereBetween('shopdate', [$months->first() . '-01', $months->last() . '-31'])
+            // ->where('status', 'Paid')
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get()
+            ->pluck('carodometer', 'month');
+
+        // Fill in missing months with 0 totals
+        $odometerlastsixmonths = $months->map(function ($month) use ($rawOdometer) {
+            return [
+                'month' => $month,
+                'carodometer' => (float) ($rawOdometer[$month] ?? 0),
+            ];
+        });
+
+        // dd($expenseslastsixmonths);
+
+        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaid', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars', 'expenseslastsixmonths', 'odometerlastsixmonths'), ['odometerGarage' => $latestCarGarageOdometer ?? 0, 'odometerService' => $latestCarServiceOdometer ?? 0, 'odometerExpense' => $latestCarExpenseOdometer ?? 0,]);
     }
 
     /**

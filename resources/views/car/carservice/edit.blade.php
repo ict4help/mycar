@@ -76,7 +76,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="serviceCost">{{ __('general.Car_Service_Cost') }}</label>
-                <input type="number" name="servicecost" min="0" max="999999999" value="{{ old('servicecost', $carservice->servicecost ?? '') }}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
+                <input type="number" name="servicecost" step="0.00" min="0" max="999999999" value="{{ old('servicecost', $carservice->servicecost ?? '') }}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
             </div>
 
             <div class="col-sm-6 mb-4">

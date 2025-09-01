@@ -41,6 +41,8 @@ return [
     'Save' => "Salveaza",
     'Saved' => "Salvat",
     'Update' => "Actualizeaza",
+    'Created_By' => 'Creat de',
+    'Updated_By' => 'Actualizat de',
     'Created_Successfully' => 'Inregistrarea s-a creat cu succes!',
     'Updated_Successfully' => 'Inregistrarea s-a editat cu succes!',
     'Deleted_Successfully' => 'Inregistrarea s-a sters cu succes!',
@@ -105,6 +107,10 @@ return [
     'You_Bought_At' => 'Ai cumparat-o la',
     'Last_Service_At' => 'Ultimul service la',
     'Last_Expense_At' => 'Ultima cheltuiala la',
+    'Expenses_Last_Six_Months' => 'Cheltuieli ultimele 6 luni',
+    'Odometer_Last_Six_Months' => 'Kilometraj ultimele 6 luni',
+    'Download_PNG' => 'Descarca PNG',
+    'Download_PDF' => 'Descarca PDF',
 
     //Profile
     'Profile' => 'Profilul meu',
