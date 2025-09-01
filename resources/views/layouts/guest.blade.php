@@ -7,20 +7,6 @@
 
         <title>{{ config('app.name', '') }}</title>
 
-        <!-- Google Analytic Scripts -->
-        <?php  
-            use App\Models\Setting;
-            $googleanalyticstatus1 = Setting::orderBy('id', 'desc')->value('googleanalyticstatus');
-            $googleAnalytic = Setting::orderBy('id', 'desc')->value('googleanalytic');
-        ?>
-
-        @if ($googleanalyticstatus1 == 'Enabled')
-        
-           <?php echo($googleAnalytic); ?>
-           
-        @else
-        @endif
-
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />

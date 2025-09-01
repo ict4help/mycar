@@ -100,36 +100,10 @@ class SettingsController extends Controller
         return view('settings.edit', compact('setting', 'users', 'timezones', 'updatelogs', 'logs', 'appversion'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    /*public function update(Request $request, string $id)
-    {
-        //
-        $request = Setting::findOrFail($id);
-
-        $request->app_name = Request::get('app_name');
-        $request->app_email = Request::get('app_email');
-        $request->app_link = Request::get('app_link');
-        $request->paypaldonation = Request::get('paypaldonation');
-        $request->policyterm = Request::get('policyterm');
-        $request->registrationstatus = Request::get('registrationstatus');
-        $request->descstatus = Request::get('descstatus');
-        $request->docstatus = Request::get('docstatus');
-        $request->googleanalytic = Request::get('googleanalytic');
-        $request->googleanalyticstatus = Request::get('googleanalyticstatus');
-
-        $request->updated_by = Auth::user()->id;
-
-        $request->save();
-
-        return redirect()->back()->with('success', __('general.Updated_Successfully'));
-    }*/
-
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request::only(['app_name', 'app_email', 'app_link', 'paypaldonation', 'policyterm', 'registrationstatus', 'descstatus', 'docstatus', 'googleanalytic', 'googleanalyticstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand']);
+        $data = $request::only(['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand']);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {

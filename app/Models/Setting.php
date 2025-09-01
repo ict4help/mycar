@@ -10,5 +10,5 @@ class Setting extends Model
     use HasFactory;
 
     protected $table = 'settings';
-    protected $fillable = ['app_name', 'app_email', 'app_link', 'paypaldonation', 'policyterm', 'registrationstatus', 'descstatus', 'docstatus', 'googleanalytic', 'googleanalyticstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
+    protected $fillable = ['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
 }

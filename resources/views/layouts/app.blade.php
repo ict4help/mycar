@@ -14,20 +14,26 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
-    <!-- Google Analytic Scripts -->
-    <?php  
-        use App\Models\Setting;
-        $googleanalyticstatus1 = Setting::orderBy('id', 'desc')->value('googleanalyticstatus');
-        $googleAnalytic = Setting::orderBy('id', 'desc')->value('googleanalytic');
+    @php
+        use Illuminate\Support\Facades\Schema;
+        use Illuminate\Support\Facades\DB;
 
-    ?>
+        $appname = null;
+        $policytermstatus = null;
 
-    @if ($googleanalyticstatus1 == 'Enabled')
-    
-       <?php echo($googleAnalytic); ?>
-       
-    @else
-    @endif
+        // Check if the app is installed before touching the DB
+        if (file_exists(storage_path('installed.lock'))) {
+            try {
+                if (Schema::hasTable('settings')) {
+                    $appname = DB::table('settings')->orderBy('id', 'desc')->value('app_name');
+                    $policytermstatus = DB::table('settings')->orderBy('id', 'desc')->value('policyterm');
+                }
+            } catch (\Exception $e) {
+                // Optional: log the error or handle silently
+                $appname = null;
+            }
+        }
+    @endphp
 
     @include('partials.stylesheets')
     
@@ -56,22 +62,7 @@
             </div>
             <div class="container">
                 <div class="footer"><hr>
-                    <!-- Policy & Terms Show Status -->
-                    <?php  
-                        // use App\Models\Setting; // Is already in use above
-                        $policytermstatus = Setting::orderBy('id', 'desc')->value('policyterm');
-                    ?>
-                    @if ($policytermstatus === 'Enabled')        
-                        <div class="float-start">
-                            <button type="button" class="btn text-secondary" data-bs-toggle="modal" data-bs-target="#modalPolicy">{{__('general.Policy')}}</button>
-                            <button type="button" class="btn text-secondary" data-bs-toggle="modal" data-bs-target="#modalTermEN">{{__('general.Term')}}</button>
-                            <a href="https://european-union.europa.eu/cookies_ro" class="btn text-secondary" target="_blank">{{__('general.Cookies')}}</a>
-                            <a href="mailto:{{ __('general.App_Email') }}" class="btn text-secondary" target="_blank">{{ __('general.ContactUs') }}</a>
-                            @include('policy') @include('term_en')
-                        </div>           
-                    @else
-                    @endif                    
-                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ __('general.App_Name') }}. {{ __('general.AllRightReserver') }}</a>
+                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ $appname }}. {{ __('general.AllRightReserver') }}</a>
                 </div>
             </div>
         </main>

@@ -13,11 +13,23 @@
 	
 @endif
 
-@if(session('error'))
+<!-- @if(session('error'))
 	<div class="alert alert-danger">
 		{{session('error')}}
 	</div>
 	
+@endif -->
+
+@if (session('error'))
+    <!-- https://cdn.jsdelivr.net/npm/sweetalert2@11 -->
+	<script src="{{ url('public/quickadmin/js') }}/sweetalert2_11.js"></script> <!-- For error message popup -->
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: "{{ session('error') }}"
+        });
+    </script>
 @endif
 
 @if(session('errorhigh'))

@@ -1,7 +1,6 @@
 <!-- <nav class="shadow-lg navbar border-bottom border-body rounded" data-bs-theme="dark" style="height: 2.3rem;"> -->
 <nav class="navbar" style="height: 2.8rem;">
   <div class="container-fluid text-dark">
-    <!-- <a class="navbar-brand position-absolute top-0 start-0 p-1 top-0" href="{{ route('dashboard.index') }}">{{ __('general.App_Name') }}</a> -->
 
     <div class="switch position-absolute top-1 start-50">
         @include('components.language-switch')

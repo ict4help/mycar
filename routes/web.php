@@ -41,6 +41,16 @@ Route::post('/language-switch', [LanguageController::class, 'languageSwitch'])->
 Route::get('/getLogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->name('getLogo');
 Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
 
+Route::prefix('install')->group(function() {
+    Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [App\Http\Controllers\InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [App\Http\Controllers\InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [App\Http\Controllers\InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [App\Http\Controllers\InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/done', [App\Http\Controllers\InstallationsController::class, 'step3'])->name('install.step3');
+});
+
 /*Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');*/
@@ -163,11 +173,7 @@ Route::middleware('auth')->group(function () {
     })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
         if (Auth::user()->role == 'Admin') {
-            system('composer dump-autoload');
-            exec('composer dump-autoload');
-            passthru('composer dump-autoload');
             shell_exec('php artisan dump-autoload');
-            shell_exec('composer dump-autoload');
             return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
             return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));

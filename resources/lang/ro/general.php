@@ -1,19 +1,24 @@
 <?php
-use App\Models\Setting;
-
-$appname = Setting::orderBy('id', 'desc')->value('app_name');
-//$appemail = Setting::orderBy('id', 'desc')->value('app_email');
-//$applink = Setting::orderBy('id', 'desc')->value('app_link');
-//echo $appnamedb1;
-
-/*return [
-    'appnamedb' => $appnamedb1
-];*/
 
 return [
 
+    //Install
+    'INSTALLATION_ALREADY_COMPLETE' => "Instalarea a fost deja efectuata",
+    'INSTALLATION_ALREADY_COMPLETE_TEXT' => "Aceasta aplicatie a fost deja instalata. Daca trebuie sa o reinstalati, va rugam sa stergeti fisierul <code>storage/installed.lock</code>.",
+    'WELCOME_INSTALLATION' => "Bun venit la procesul de instalare!",
+    'START_INSTALLATION' => "INCEPE INSTALAREA",
+    'RUN_MIGRATIONS' => "RULEAZA INSTALAREA BAZEI DE DATE",
+    'INSTALLATION_COMPLETE' => "INSTALARE COMPLETA",
+    'INSTALLATION_COMPLETE_TEXT' => "Baza ta de date este acum configurata.",
+    'DB_HOST' => "DB HOST",
+    'DB_NAME' => "DB NAME",
+    'DB_USERNAME' => "DB USERNAME",
+    'DB_PASSWORD' => "DB PASSWORD",
+    'Continue' => "Continua",
+
     //Welcome
     'Home' => 'Home',
+    'Go_to_home' => "Du-te la pagina principala",
     'Be_Part' => "Fii parte din calatoria noastra",
     'Policy' => "Confidentialitate",
     'Term' => "Termeni",
@@ -21,9 +26,7 @@ return [
     'App_Name_Form' => 'Numele aplicatiei',
     'App_Email_Form' => 'Email contact',
     'App_Link_Form' => 'URL aplicatie',
-    'App_Name' => $appname,
-    //'App_Email' => $appemail,
-    //'App_Link' => $applink,
+    'App_Name' => 'Numele aplicatiei',
     'AllRightReserver' => 'Toate drepturile rezervate',
     'ContactUs' => 'Contacteaza-ne',
 

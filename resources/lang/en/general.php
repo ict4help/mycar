@@ -1,18 +1,24 @@
 <?php
-use App\Models\Setting;
-
-$appname = Setting::orderBy('id', 'desc')->value('app_name');
-//$appemail = Setting::orderBy('id', 'desc')->value('app_email');
-//$applink = Setting::orderBy('id', 'desc')->value('app_link');
-//echo $appnamedb1;
-/*return [
-    'appnamedb' => $appnamedb1
-];*/
 
 return [
 
+    //Install
+    'INSTALLATION_ALREADY_COMPLETE' => "Installation Already Completed",
+    'INSTALLATION_ALREADY_COMPLETE_TEXT' => "This application has already been installed. If you need to reinstall, please delete the <code>storage/installed.lock</code> file.",
+    'WELCOME_INSTALLATION' => "Welcome to the Installer",
+    'START_INSTALLATION' => "START INSTALLATION",
+    'RUN_MIGRATIONS' => "RUN MIGRATIONS",
+    'INSTALLATION_COMPLETE' => "INSTALLATION COMPLETE",
+    'INSTALLATION_COMPLETE_TEXT' => "Your database is now set up and ready.",
+    'DB_HOST' => "DB HOST",
+    'DB_NAME' => "DB NAME",
+    'DB_USERNAME' => "DB USERNAME",
+    'DB_PASSWORD' => "DB PASSWORD",
+    'Continue' => "Continue",
+
     //Welcome
     'Home' => 'Home',
+    'Go_to_home' => "Go to Home",
     'Be_Part' => "Be part of our jurney",
     'Policy' => "Policy",
     'Term' => "Terms",
@@ -20,9 +26,7 @@ return [
     'App_Name_Form' => 'Application Name',
     'App_Email_Form' => 'Email contact',
     'App_Link_Form' => 'Application Link',
-    'App_Name' => $appname,
-    //'App_Email' => $appemail,
-    //'App_Link' => $applink,
+    'App_Name' => 'Application Name',
     'AllRightReserver' => 'All rights reserved',
     'ContactUs' => 'Contact us',
 

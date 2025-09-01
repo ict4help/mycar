@@ -13,6 +13,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         // $schedule->command('inspire')->hourly();
+        // * * * * * php /path/to/your/project/artisan schedule:run >> /dev/null 2>&1
+        // Schedule the cleanup command daily
+        $schedule->command('run:updatecleanup')->daily();
     }
 
     /**

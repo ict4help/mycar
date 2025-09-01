@@ -21,6 +21,7 @@ class Kernel extends HttpKernel
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
         \App\Http\Middleware\TrimStrings::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
+        \App\Http\Middleware\InstallLockMiddleware::class,
     ];
 
     /**
@@ -38,6 +39,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             /*This added from https://dev.to/rachidma/language-switching-in-laravel-a-step-by-step-guide-to-multilingual-websites-50eb*/
             \App\Http\Middleware\LanguageMiddleware::class,
+            \App\Http\Middleware\InstallLockMiddleware::class,
         ],
 
         'api' => [
@@ -66,5 +68,7 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'install.lock' => \App\Http\Middleware\InstallLockMiddleware::class,
+        'check.registration' => \App\Http\Middleware\CheckRegistrationStatus::class,
     ];
 }
