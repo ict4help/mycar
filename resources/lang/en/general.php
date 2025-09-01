@@ -83,6 +83,7 @@ return [
     'NO' => 'NO',
     'Completed_With_Success' => 'Completed With Success!',
     'This_Command_Is_Prohibited' => 'This command is prohibited',
+    'Edit_Admin_Account_Not_Allowed' => 'Editing the main Admin or User accounts is not allowed.',
 
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',

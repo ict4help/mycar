@@ -84,6 +84,7 @@ return [
     'NO' => 'NU',
     'Completed_With_Success' => 'Executat cu succes!',
     'This_Command_Is_Prohibited' => 'Comanda este interzisa!',
+    'Edit_Admin_Account_Not_Allowed' => 'Editarea contului Admin sau User este interzisa',
 
     //Menu
     'Settings' => 'Setari',

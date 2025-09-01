@@ -32,30 +32,6 @@
         window._token = '{{ csrf_token() }}';
         window.route_mass_crud_entries_destroy = '{{ route('user.mass_destroy') }}';
     </script>
-
-    <!-- <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.edit-user-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const email = btn.dataset.email;
-                    const url = btn.dataset.url;
-
-                    // We avoid deleting the default accounts
-                    if (email === 'admin@admin.com' || email === 'user@admin.com') {
-                        alert('Editing the main admin account is not allowed.');
-                        return;
-                    }
-
-                    fetch(url)
-                        .then(res => res.text())
-                        .then(html => {
-                            document.getElementById('userModalContent').innerHTML = html;
-                            new bootstrap.Modal(document.getElementById('userModalTable')).show();
-                        });
-                });
-            });
-        });
-    </script> -->
     
     <!-- When your buttons (Edit / View / Delete) are hidden inside that child row, any directly bound JavaScript click event (like $('.edit-btn').click(...)) will not fire because those elements don’t exist in the DOM at page load — they’re dynamically created by DataTables. -->
     <script>
@@ -69,7 +45,7 @@
 
                     // Prevent editing the default accounts
                     if (email === 'admin@admin.com' || email === 'user@admin.com') {
-                        alert('Editing the main admin account is not allowed.');
+                        alert("{{ __('general.Edit_Admin_Account_Not_Allowed') }}");
                         return;
                     }
 
