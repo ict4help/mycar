@@ -139,26 +139,26 @@ Route::middleware('auth')->group(function () {
     Route::post('cacheclear', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('cache:clear');
-            return redirect()->back()->with('success', __('Completed_With_Success'));
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->name('cacheclear');
     Route::post('configclear', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('config:clear');
             Artisan::call('cache:forget available_locales');
-            return redirect()->back()->with('success', __('Completed_With_Success'));
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('configclear');
     Route::post('viewclear', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('view:clear');
-            return redirect()->back()->with('success', __('Completed_With_Success'));
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('viewclear');
     Route::post('composer-dump-autoload', function () {
@@ -168,17 +168,17 @@ Route::middleware('auth')->group(function () {
             passthru('composer dump-autoload');
             shell_exec('php artisan dump-autoload');
             shell_exec('composer dump-autoload');
-            return redirect()->back()->with('success', __('Completed_With_Success'));
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('composer-dump-autoload');
     Route::post('routeclear', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('route:clear');
-            return redirect()->back()->with('success', __('Completed_With_Success'));
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('routeclear');
     Route::post('keygenerate', function () {
@@ -187,7 +187,7 @@ Route::middleware('auth')->group(function () {
             Auth::guard('web')->logout();
             return redirect('/');
         }else{
-            return redirect()->back()->with('error', __('This_ommand_Is_Prohibited'));
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
         }
     })->middleware(['auth', 'verified'])->name('keygenerate');
 

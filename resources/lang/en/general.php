@@ -81,6 +81,8 @@ return [
     'Note' => 'Note',
     'YES' => 'YES',
     'NO' => 'NO',
+    'Completed_With_Success' => 'Completed With Success!',
+    'This_Command_Is_Prohibited' => 'This command is prohibited',
 
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',

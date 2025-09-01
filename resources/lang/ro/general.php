@@ -82,6 +82,8 @@ return [
     'Note' => 'Nota',
     'YES' => 'DA',
     'NO' => 'NU',
+    'Completed_With_Success' => 'Executat cu succes!',
+    'This_Command_Is_Prohibited' => 'Comanda este interzisa!',
 
     //Menu
     'Settings' => 'Setari',
