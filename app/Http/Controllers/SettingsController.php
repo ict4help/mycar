@@ -415,7 +415,7 @@ class SettingsController extends Controller
         $licenseServerPath = rtrim($licenseServerPath, '/');
 
         // This should point to the ZIP file, e.g., /updates/update_v1.2.3.zip
-        $zipUrl = $licenseServerPath . "/public/releases/serviceauto/update_mycar_{$version['latest_version']}.zip";
+        $zipUrl = $licenseServerPath . "/public/releases/mycar/update_mycar_{$version['latest_version']}.zip";
 
         try {
             $response = Http::timeout(15)->get($zipUrl);
