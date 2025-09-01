@@ -82,6 +82,9 @@ class InstallationsController extends Controller
         File::put($envPath, $envContent);
 
         Artisan::call('config:clear');
+        Artisan::call('cache:clear');
+        Artisan::call('view:clear');
+        Artisan::call('route:clear');
 
         try {
             \DB::purge();

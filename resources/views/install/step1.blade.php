@@ -9,19 +9,19 @@
                 <div class="row p-4">
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="dbHost">{{ __('general.DB_HOST') }}</label>
-                        <input type="text" name="db_host" id="dbHost" class="form-control" aria-label="dbHost" placeholder="127.0.0.1" required>
+                        <input type="text" name="db_host" value="{{ old('db_host') }}" id="dbHost" class="form-control" aria-label="dbHost" placeholder="127.0.0.1" required>
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="dbDatabase">{{ __('general.DB_NAME') }}</label>
-                        <input type="text" name="db_database" id="dbDatabase" class="form-control" aria-label="dbDatabase" required>
+                        <input type="text" name="db_database" value="{{ old('db_database') }}" id="dbDatabase" class="form-control" aria-label="dbDatabase" required>
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="dbUsername">{{ __('general.DB_USERNAME') }}</label>
-                        <input type="text" name="db_username" id="dbUsername" class="form-control" aria-label="dbUsername" required>
+                        <input type="text" name="db_username" value="{{ old('db_username') }}" id="dbUsername" class="form-control" aria-label="dbUsername" required>
                     </div>
                     <div class="col-sm-12 mb-4">
                         <label class="input-group mb-1" for="dbPassword">{{ __('general.DB_PASSWORD') }}</label>
-                        <input type="text" name="db_password" id="dbPassword" class="form-control" aria-label="dbPassword" required>
+                        <input type="text" name="db_password" value="{{ old('db_password') }}" id="dbPassword" class="form-control" aria-label="dbPassword" required>
                     </div>
                     <div class="col-sm-12 mb-4">
                         <button type="submit" class="btn btn-sm btn-outline-success" style="width: 100%">{{ __('general.Continue') }}</button>

@@ -20,6 +20,8 @@
 
         $appname = null;
         $policytermstatus = null;
+        $descstatus = null;
+        $docstatus = null;
 
         // Check if the app is installed before touching the DB
         if (file_exists(storage_path('installed.lock'))) {
@@ -27,10 +29,15 @@
                 if (Schema::hasTable('settings')) {
                     $appname = DB::table('settings')->orderBy('id', 'desc')->value('app_name');
                     $policytermstatus = DB::table('settings')->orderBy('id', 'desc')->value('policyterm');
+                    $descstatus = Setting::orderBy('id', 'desc')->value('descstatus');
+                    $docstatus = Setting::orderBy('id', 'desc')->value('docstatus');
                 }
             } catch (\Exception $e) {
                 // Optional: log the error or handle silently
                 $appname = null;
+                $policytermstatus = null;
+                $descstatus = null;
+                $docstatus = null;
             }
         }
     @endphp
