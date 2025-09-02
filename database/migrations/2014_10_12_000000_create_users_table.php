@@ -41,6 +41,9 @@ return new class extends Migration
                 'language' => 'en',
                 'password' => Hash::make('admin123456'),
                 'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
                 [
                 'name' => 'User',
@@ -52,6 +55,9 @@ return new class extends Migration
                 'language' => 'en',
                 'password' => Hash::make('user123456'),
                 'created_by' => '1',
+                'updated_by' => '1',
+                'created_at' => Now(),
+                'updated_at' => Now(),
                 ],
             )
         );

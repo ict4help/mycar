@@ -18,27 +18,19 @@
         use Illuminate\Support\Facades\Schema;
         use Illuminate\Support\Facades\DB;
 
-        $appname = null;
-        $policytermstatus = null;
-        $descstatus = null;
-        $docstatus = null;
-
         // Check if the app is installed before touching the DB
         if (file_exists(storage_path('installed.lock'))) {
-            try {
-                if (Schema::hasTable('settings')) {
-                    $appname = DB::table('settings')->orderBy('id', 'desc')->value('app_name');
-                    $policytermstatus = DB::table('settings')->orderBy('id', 'desc')->value('policyterm');
-                    $descstatus = Setting::orderBy('id', 'desc')->value('descstatus');
-                    $docstatus = Setting::orderBy('id', 'desc')->value('docstatus');
-                }
-            } catch (\Exception $e) {
-                // Optional: log the error or handle silently
-                $appname = null;
-                $policytermstatus = null;
-                $descstatus = null;
-                $docstatus = null;
+
+            if (Schema::hasTable('settings')) {
+                $appname = DB::table('settings')->orderBy('id', 'desc')->value('app_name');
+                $descstatus = DB::table('settings')->orderBy('id', 'desc')->value('descstatus');
+                $docstatus = DB::table('settings')->orderBy('id', 'desc')->value('docstatus');
             }
+        }else{
+            $appname = null;
+            $policytermstatus = null;
+            $descstatus = null;
+            $docstatus = null;
         }
     @endphp
 
@@ -69,7 +61,7 @@
             </div>
             <div class="container">
                 <div class="footer"><hr>
-                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ $appname }}. {{ __('general.AllRightReserver') }}</a>
+                    <a class="float-end" href="{{ url('/') }}">© {{date('Y')}} {{ $appname }}. {{ __('general.AllRightReserved') }}</a>
                 </div>
             </div>
         </main>

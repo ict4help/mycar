@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 use App\Models\CarDoc;
 use App\Models\CarGarage;
@@ -30,41 +31,62 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', ['user' => $request->user()]);
+        $profile = User::findOrFail(Auth::user()->id);
+
+        // Avoid autofill the password in the input - autocomplete="new-password" gets ignored on modal
+        if (Request::filled('password')) {
+            $profile->password = Hash::make($request->input('password'));
+        }
+
+        return view('profile.edit', compact('profile'));
     }
 
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(Request $request)
     {
+        //
+        $passwordcheck = Request::get('password');
+        $passwordconfirmcheck = Request::get('password_confirmation');
+        //dd($passwordcheck);
 
-        $request->user()->fill($request->validated());
-
-        if ($request->user()->isDirty('name') AND $request->user()->isDirty('email')) {
-
-            $request->user()->name = $request->name;
-            $request->user()->email_verified_at = Now();
-
-        }elseif ($request->user()->isDirty('name')) {
-
-            $request->user()->name = $request->name;
-
-        }elseif ($request->user()->isDirty('email')) {
-
-            $request->user()->email_verified_at = Now();
-
+        if (!$passwordcheck AND !$passwordconfirmcheck) {
+            Request::validate([
+                'email' => ['string', 'lowercase', 'email', 'max:45'],
+            ]);            
+            $profile = User::where('id', Auth::user()->id)->update([
+                'role' => Request::get('role'),
+                'name' => Request::get('name'),
+                'userstate' => Request::get('userstate'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'userlicense' => Request::get('userlicense'),
+                'language' => Request::get('language'),
+                'updated_by' => Auth::user()->id,
+            ]);
+        }elseif(!$passwordcheck OR !$passwordconfirmcheck) {
+            return redirect()->back()->with('error', __('general.Password_And_Confirm_Required'));
+        }elseif($passwordcheck !== $passwordconfirmcheck) {
+            return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
+        }else{
+            Request::validate([
+                'password' => ['required', Rules\Password::defaults()],
+            ]);
+            $profile = User::where('id', Auth::user()->id)->update([
+                'role' => Request::get('role'),
+                'name' => Request::get('name'),
+                'userstate' => Request::get('userstate'),
+                'email' => Request::get('email'),
+                'status' => Request::get('status'),
+                'userlicense' => Request::get('userlicense'),
+                'language' => Request::get('language'),
+                'password' => Hash::make(Request::get('password')),
+                'updated_by' => Auth::user()->id,
+            ]);
         }
 
-        $request->user()->save();
-
-            return Redirect::route('profile.edit')->with('status', 'profile-updated');
-
-
-
-        return redirect()->back()->with('error', __('general.Update_Denied'));
-
-        
+        return redirect()->back()->with('success', __('general.Updated_Successfully'));
     }
 
     /**

@@ -74,7 +74,7 @@ Route::middleware('auth')->group(function () {
     Route::post('user_mass_destroy', [UsersController::class, 'massDestroy'])->name('user.mass_destroy');
 
     //User Profile
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 

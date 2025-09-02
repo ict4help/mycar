@@ -1,7 +1,7 @@
 <div class="card shadow">
     <div class="card-body">
 
-        <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $user->id) }}">
+        <form enctype="multipart/form-data" method="POST" action="{{ route('user.update', $user->id) }}" class="no-change-detection">
         @csrf
         @method('PUT')
 
@@ -65,12 +65,12 @@
 
                 <div class="col-sm-12 mb-4">
                     <label class="form-label mb-1" for="userPassword">{{ __('general.Password') }}</label>
-                    <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" title="{{ __('general.No_Space') }}" id="userPassword" class="form-control" aria-label="userPassword" placeholder="{{ __('general.No_Space') }}">
+                    <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" title="{{ __('general.No_Space') }}" id="userPassword" class="form-control" aria-label="userPassword" autocomplete="new-password" placeholder="{{ __('general.No_Space') }}">
                 </div>
 
                 <div class="col-sm-12 mb-4 form-group">
                     <label class="form-label mb-1" for="passwordConfirm">{{ __('general.Confirm_Password') }}</label>
-                    <input id="passwordConfirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" autocomplete="new-password">
+                    <input id="passwordConfirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" autocomplete="new-password" placeholder="{{ __('general.No_Space') }}">
                 </div>
 
             </div>

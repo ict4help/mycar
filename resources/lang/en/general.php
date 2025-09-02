@@ -27,7 +27,7 @@ return [
     'App_Email_Form' => 'Email contact',
     'App_Link_Form' => 'Application Link',
     'App_Name' => 'Application Name',
-    'AllRightReserver' => 'All rights reserved',
+    'AllRightReserved' => 'All rights reserved',
     'ContactUs' => 'Contact us',
 
     //Register
@@ -38,6 +38,7 @@ return [
     'Language' => 'Language',
     'One_Word' => 'Please enter only one word!',
     'No_Space' => 'No space between words!',
+    'Leave_Blank' => 'If no change, leave blank...',
 
     //Index Page View
     'No_Entries_in_Table' => 'No entries in table',
@@ -136,6 +137,10 @@ return [
     'Delete_Account_Password_Text' => "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.",
     'Delete_Account_Ask_Text' => "Are you sure you want to delete your account? Be aware, all records related to this account will be deleted too!",
     'Cancel' => "Cancel",
+    'Confirm_Password' => "Confirm Password",
+    'Password_Does_Not_Match' => "Password Does Not Match",
+    'Password__Required' => "Password Required",
+    'Password_And_Confirm_Required' => "Password And Password Confirm Are Required",
 
     //Registration and Login
     'Name' => "Name",

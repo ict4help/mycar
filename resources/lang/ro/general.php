@@ -27,7 +27,7 @@ return [
     'App_Email_Form' => 'Email contact',
     'App_Link_Form' => 'URL aplicatie',
     'App_Name' => 'Numele aplicatiei',
-    'AllRightReserver' => 'Toate drepturile rezervate',
+    'AllRightReserved' => 'Toate drepturile rezervate',
     'ContactUs' => 'Contacteaza-ne',
 
     //Register
@@ -38,6 +38,7 @@ return [
     'Language' => 'Limba',
     'One_Word' => 'Un cuvant, fara spatii!',
     'No_Space' => 'Fara spatii intre cuvinte!',
+    'Leave_Blank' => 'Daca nu modifici, lasa gol...',
 
     //Index Page View
     'No_Entries_in_Table' => 'Nu sunt inregistrari in tabel',
@@ -136,6 +137,10 @@ return [
     'Delete_Account_Password_Text' => "Odata ce contul dvs. este sters, toate resursele si datele acestuia vor fi sterse definitiv. Va rugam sa introduceti parola pentru a confirma ca doriti sa va stergeti definitiv contul.",
     'Delete_Account_Ask_Text' => "Sigur doriti sa va stergeti contul?",
     'Cancel' => "Anuleaza",
+    'Confirm_Password' => "Confirma parola",
+    'Password_Does_Not_Match' => "Parola nu se potriveste!",
+    'Password__Required' => "Parola este obligatorie!",
+    'Password_And_Confirm_Required' => "Parola si confirmarea ei sunt obligatorii!",
 
     //Registration and Login
     'Name' => "Nume",
