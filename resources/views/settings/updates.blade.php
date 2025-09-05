@@ -1,6 +1,6 @@
 <div id="setting-updates" class="settings-panel">
     <div class="card">
-        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Logs') }}
+        <div class="card-header">{{ __('general.Updates') }} | {{ __('general.Settings') }}
             <label class="form-label float-end">
                 {{ __('general.App_Version') }}: {{ $appversion }}
             </label><hr>
