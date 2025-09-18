@@ -366,12 +366,7 @@ class SettingsController extends Controller
     public function runCleanup(Request $request)
     {
         Artisan::call('run:updatecleanup');
-        Artisan::call('cache:clear');
-        Artisan::call('cache:forget available_locales');
-        Artisan::call('config:clear');
-        Artisan::call('view:clear');
-        shell_exec('composer dump-autoload');
-        Artisan::call('route:clear');
+        Artisan::call('run:artisancommands');
 
         return back()->with('success', '✅ Cleanup completed successfully.');
     }

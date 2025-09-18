@@ -25,7 +25,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
-                    <select class="form-select" name="name" id="shopName" aria-label="shopName" required>
+                    <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($shopnames as $shopname) <option value="{{ $shopname->id }}">{{ $shopname->name }}</option>@endforeach
                     </select>
