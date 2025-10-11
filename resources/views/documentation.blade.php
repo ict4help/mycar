@@ -59,16 +59,10 @@
           The license code will be provided by Us if you don't buy the app or the seller if you bought it. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
         </ul>
         <h4 id="list-item-5">License</h4>
-        <ul>There are two types of licenses available:
-          <li><strong>Regular License:</strong></li>
-          <li>For use in a single end product where end user (one client (Non Conpany or Company)) is charged for the chosen license (L1, L4 or L8)*.</li>
+        <ul>There is only one type of licenses available:
           <li><strong>Support License:</strong></li>
-          <li>For use in a single end product where end user (one client (Non Conpany or Company)) is charged for an yearly renewal support.
+          <li>For use in a single end product where end user is charged for an yearly renewal support and application update.
           </li>
-          <li><strong><div class="warning custom-block"><p class="custom-block-title">Warning</strong></div>
-            One license is valid for one client (Non Company or Company). If you intend to use it for multiple clients and/or unlimited cars, you must purchase the application and install it on Premise Server. For any help, please do not hesitate to contact us <a href="https://helpdesk.allinsidemarket.eu" target="_blank">HelpDesk</a>
-          </li>
-          * L1 - Non Company or Company & No License (1 car), L4 - Non Company & License (4 cars), L8 - Company & License  (8 cars)
         </ul>
         <h4 id="list-item-6">Site & DB & Email Configuration</h4>
         <ul>Update the .env file with the App name, Timezone data
