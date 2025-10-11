@@ -15,7 +15,6 @@
                 <tr>
                     <th>ID</th>
                     <th>{{ __('general.Name') }}</th>
-                    <th>{{ __('general.License') }}</th>
                     <th>{{ __('general.Email') }}</th>
                     <th>{{ __('general.Role') }}</th>                    
                     <th>{{ __('general.Status') }}</th>
@@ -29,7 +28,6 @@
                         <tr data-entry-id="{{ $user->id }}">
                             <td>{!! $user->id !!}</td>
                             <td>{!! $user->name !!}</td>
-                            <td>{!! $user->userlicense !!}</td>
                             <td>{!! $user->email !!}</td>
                             <td>{!! $user->role !!}</td>                                                        
                             <td>{!! $user->status !!}</td>

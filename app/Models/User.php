@@ -22,7 +22,6 @@ class User extends Authenticatable
         'role',
         'status',
         'email',
-        'userlicense',
         'language',
         'password',
         'created_by',

@@ -67,7 +67,6 @@ class UsersController extends Controller
         $user->email       = Request::get('email');
         $user->status   = Request::get('status');
         $user->role        = Request::get('role');
-        $user->userlicense = Request::get('userlicense');
         $user->language    = Request::get('language');
         $user->password    = Hash::make(Request::get('password'));
         $user->created_by  = Auth::user()->id;
@@ -129,7 +128,6 @@ class UsersController extends Controller
                 'name' => Request::get('name'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
-                'userlicense' => Request::get('userlicense'),
                 'language' => Request::get('language'),
                 'updated_by' => Auth::user()->id,
             ]);
@@ -149,7 +147,6 @@ class UsersController extends Controller
                 'name' => Request::get('name'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
-                'userlicense' => Request::get('userlicense'),
                 'language' => Request::get('language'),
                 'password' => Hash::make(Request::get('password')),
                 'updated_by' => Auth::user()->id,

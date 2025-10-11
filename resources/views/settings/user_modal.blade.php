@@ -42,11 +42,6 @@
                 </div>
 
                 <div class="col-sm-12 mb-4">
-                    <label class="input-group mb-1" for="userLicense">{{ __('general.License') }}</label>
-                    <input type="text" name="userlicense" minlength="0" maxlength="10" value="{{ old('userlicense', $user->userlicense ?? '') }}" id="userLicense" class="form-control" aria-label="userLicense" required>
-                </div>
-
-                <div class="col-sm-12 mb-4">
                     <label class="input-group mb-1" for="userLanguage">{{ __('general.Language') }}</label>
                     <input type="text" name="language" minlength="0" maxlength="10" value="{{ old('language', $user->language ?? '') }}" id="userLanguage" class="form-control" aria-label="userLanguage" placeholder="{{ __('en, ro...') }}" required>
                 </div>

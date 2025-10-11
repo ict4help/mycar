@@ -18,7 +18,6 @@ return new class extends Migration
             $table->string('status', 8);
             $table->string('email', 45)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('userlicense', 10);
             $table->string('language', 4);
             $table->string('password', 100);
             $table->string('created_by', 4);
@@ -35,7 +34,6 @@ return new class extends Migration
                 'role' => 'Admin',
                 'status' => 'Enabled',
                 'email' => 'admin@admin.com',
-                'userlicense' => '0',
                 'language' => 'en',
                 'password' => Hash::make('admin123456'),
                 'created_by' => '1',
@@ -48,7 +46,6 @@ return new class extends Migration
                 'role' => 'User',
                 'status' => 'Enabled',
                 'email' => 'user@admin.com',
-                'userlicense' => '0',
                 'language' => 'en',
                 'password' => Hash::make('user123456'),
                 'created_by' => '1',

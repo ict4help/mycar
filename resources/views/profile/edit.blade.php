@@ -49,11 +49,6 @@
                             <option value="{{ $status1 }}" {{ $profile->status === $status1 ? 'selected' : '' }}>{{ __('general.' . $status1) }}</option>
                         @endforeach            
                     </select>
-                </div>                
-
-                <div class="col-sm-4 mb-4">
-                    <label class="input-group mb-1" for="userLicense">{{ __('general.License') }}</label>
-                    <input type="text" name="userlicense" minlength="0" maxlength="10" value="{{ old('userlicense', $profile->userlicense ?? '') }}" id="userLicense" class="form-control" aria-label="userLicense" required>
                 </div>
 
                 <div class="col-sm-4 mb-4">

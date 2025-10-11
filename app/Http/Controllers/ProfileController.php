@@ -60,7 +60,6 @@ class ProfileController extends Controller
                 'name' => Request::get('name'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
-                'userlicense' => Request::get('userlicense'),
                 'language' => Request::get('language'),
                 'updated_by' => Auth::user()->id,
             ]);
@@ -77,7 +76,6 @@ class ProfileController extends Controller
                 'name' => Request::get('name'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
-                'userlicense' => Request::get('userlicense'),
                 'language' => Request::get('language'),
                 'password' => Hash::make(Request::get('password')),
                 'updated_by' => Auth::user()->id,
