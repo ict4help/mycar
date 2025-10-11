@@ -39,6 +39,15 @@ class LoginRequest extends FormRequest
      */
     public function authenticate(): void
     {
+        // Check if the user exists first
+        $user = \App\Models\User::where('email', $this->email)->first();
+
+        if ($user && $user->status == 'Disabled') {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'email' => __('general.Account_Disabled'),
+            ]);
+        }
+
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {

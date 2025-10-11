@@ -20,14 +20,14 @@
 	
 @endif -->
 
-@if (session('error'))
+@if (session('erroroops'))
     <!-- https://cdn.jsdelivr.net/npm/sweetalert2@11 -->
 	<script src="{{ url('public/quickadmin/js') }}/sweetalert2_11.js"></script> <!-- For error message popup -->
     <script>
         Swal.fire({
             icon: 'error',
             title: 'Oops...',
-            text: "{{ session('error') }}"
+            text: "{{ session('erroroops') }}"
         });
     </script>
 @endif

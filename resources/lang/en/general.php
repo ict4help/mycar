@@ -34,6 +34,9 @@ return [
     'One_Lower_Word_Only' => 'One lowercase word only',
     'Only_Letters_Allowed' => 'Only letters allowed',
 
+    //Login
+    'Account_Disabled' => 'Your account has been disabled. Please contact the administrator!',
+
     //User
     'Language' => 'Language',
     'One_Word' => 'Please enter only one word!',

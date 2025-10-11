@@ -34,6 +34,9 @@ return [
     'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
     'Only_Letters_Allowed' => 'Numai caractere',
 
+    //Login
+    'Account_Disabled' => 'Contul dumneavoastra a fost dezactivat. Va rugam sa contactați administratorul!',
+
     //User
     'Language' => 'Limba',
     'One_Word' => 'Un cuvant, fara spatii!',
