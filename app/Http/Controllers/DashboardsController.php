@@ -74,7 +74,7 @@ class DashboardsController extends Controller
         }
 
         // 1. Get real data from DB for Expenses
-        $rawExpenses = CarExpense::selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, SUM(expensescost) as expensescost")
+        $rawExpenses = CarExpense::where('created_by', Auth()->user()->id)->selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, SUM(expensescost) as expensescost")
             ->whereBetween('shopdate', [$months->first() . '-01', $months->last() . '-31'])
             // ->where('status', 'Paid')
             ->groupBy('month')
@@ -98,7 +98,7 @@ class DashboardsController extends Controller
         }
 
         // 1. Get real data from DB for Expenses
-        $rawOdometer = CarExpense::selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, MAX(carodometer) as carodometer")
+        $rawOdometer = CarExpense::where('created_by', Auth()->user()->id)->selectRaw("DATE_FORMAT(shopdate, '%Y-%m') as month, MAX(carodometer) as carodometer")
             ->whereBetween('shopdate', [$months->first() . '-01', $months->last() . '-31'])
             // ->where('status', 'Paid')
             ->groupBy('month')

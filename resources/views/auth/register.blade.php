@@ -28,25 +28,11 @@
                             </div>
                         </div>
 
-                        <!-- State -->
-                        <div class="row mb-3">
-                            <label for="userstate" class="col-md-4 col-form-label text-md-end">{{ __('general.User_State') }}</label>
-
-                            <div class="col-md-8">
-                                {!! Form::select('userstate', ['NC' => __('general.User_State_NC'), 'C' => __('general.User_State_C')], null, ['class' => 'form-control', 'required' => 'true', 'placeholder' => __('general.Selection')]) !!}
-                                @error('name')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
                         <div class="row mb-3">
                             <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('general.Email') }}</label>
 
                             <div class="col-md-8">
-                                <input id="email" type="email" minlength="6" maxlength="55" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+                                <input id="email" type="email" minlength="6" maxlength="55" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('One Lower Word Only') }}">
 
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">

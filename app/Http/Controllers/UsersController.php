@@ -65,7 +65,6 @@ class UsersController extends Controller
 
         $user->name        = Request::get('name');
         $user->email       = Request::get('email');
-        $user->userstate   = Request::get('userstate');
         $user->status   = Request::get('status');
         $user->role        = Request::get('role');
         $user->userlicense = Request::get('userlicense');
@@ -128,7 +127,6 @@ class UsersController extends Controller
             $request = User::where('id', $id)->update([
                 'role' => Request::get('role'),
                 'name' => Request::get('name'),
-                'userstate' => Request::get('userstate'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
                 'userlicense' => Request::get('userlicense'),
@@ -149,7 +147,6 @@ class UsersController extends Controller
             $request = User::where('id', $id)->update([
                 'role' => Request::get('role'),
                 'name' => Request::get('name'),
-                'userstate' => Request::get('userstate'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
                 'userlicense' => Request::get('userlicense'),

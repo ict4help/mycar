@@ -40,17 +40,14 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'min:6', 'max:55'],
-            'userstate' => ['required'],
             'email' => ['required', 'string', 'lowercase', 'email', 'min:6', 'max:55', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],            
         ]);
-        
-        //$test = $request->userstate;
+
         //dd($test);
         $user = User::create([
             'name' => $request->name,
             'role' => 'User',
-            'userstate' => $request->userstate,
             'status' => 'Disabled',
             'userlicense' => '0',
             'language' => 'en',

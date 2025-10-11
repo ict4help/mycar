@@ -47,20 +47,12 @@ class CarGaragesController extends Controller
     {
         //
         $carcount = DB::table('car_garages')->where('created_by', Auth::user()->id)->count();
-        if($carcount >= 1 AND Auth::user()->userlicense == NULL){
-            return view('messages.carallowed');
-        }elseif($carcount >= 4 AND Auth::user()->userstate == 'NC' AND Auth::user()->userlicense != NULL){
-            return view('messages.carallowed');
-        }elseif($carcount >= 8 AND Auth::user()->userstate == 'C' AND Auth::user()->userlicense != NULL){
-            return view('messages.carallowed');
-        }else{
-            $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-            $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-            $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-            $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
-            return view('car/cargarage.create', compact('carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
-        }
+        return view('car/cargarage.create', compact('carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
     }
 
     /**

@@ -40,18 +40,6 @@
                 </div>
 
                 <div class="col-sm-4 mb-4">
-                    <label class="input-group mb-1" for="profileState">{{ __('general.User_State') }}</label>
-                    <select class="form-select" name="userstate" id="profileState" aria-label="profileState" required>
-                        @php
-                            $profilestate2 = ['NC', 'C'];
-                        @endphp
-                        @foreach ($profilestate2 as $profilestate1)
-                            <option value="{{ $profilestate1 }}" {{ $profile->profilestate === $profilestate1 ? 'selected' : '' }}>{{ __($profilestate1) }}</option>
-                        @endforeach            
-                    </select>
-                </div>
-
-                <div class="col-sm-4 mb-4">
                     <label class="input-group mb-1" for="profileStatus">{{ __('general.Status') }}</label>
                     <select class="form-select" name="status" id="profileStatus" aria-label="profileStatus" disabled>
                         @php

@@ -58,7 +58,6 @@ class ProfileController extends Controller
             $profile = User::where('id', Auth::user()->id)->update([
                 'role' => Request::get('role'),
                 'name' => Request::get('name'),
-                'userstate' => Request::get('userstate'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
                 'userlicense' => Request::get('userlicense'),
@@ -76,7 +75,6 @@ class ProfileController extends Controller
             $profile = User::where('id', Auth::user()->id)->update([
                 'role' => Request::get('role'),
                 'name' => Request::get('name'),
-                'userstate' => Request::get('userstate'),
                 'email' => Request::get('email'),
                 'status' => Request::get('status'),
                 'userlicense' => Request::get('userlicense'),

@@ -10,14 +10,6 @@
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-        <!-- State -->
-        <div class="mt-4">
-            <x-input-label for="userstate" :value="__('general.User_State')" />
-            <!-- <x-text-input id="userstate" class="block mt-1 w-full" type="text" name="userstate" :value="old('userstate')" required autofocus autocomplete="userstate" /> -->
-            {!! Form::select('userstate', ['NC' => __('general.User_State_NC'), 'C' => __('general.User_State_C')], null, ['class' => 'form-control', 'placeholder' => __('general.Selection')]) !!}
-            <x-input-error :messages="$errors->get('userstate')" class="mt-2" />
-        </div>
-
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />

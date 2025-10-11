@@ -29,14 +29,6 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="userState">{{ __('general.User_State') }}</label>
-                <select class="form-select" name="userstate" value="{{ old('userstate') }}" id="userState" aria-label="userState" required="true">
-                    <option value="NC">{{ __('general.User_State_NC') }}</option>
-                    <option value="C">{{ __('general.User_State_C') }}</option>
-                </select>
-            </div>
-
-            <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
                 <select class="form-select" name="status" value="{{ old('status') }}" id="userStatus" aria-label="userStatus" required="true">
                     <option value="Enabled">{{ __('general.Enabled') }}</option>

@@ -25,18 +25,6 @@
                 </div>
 
                 <div class="col-sm-12 mb-4">
-                    <label class="input-group mb-1" for="userState">{{ __('general.User_State') }}</label>
-                    <select class="form-select" name="userstate" id="userState" aria-label="userState" required>
-                        @php
-                            $userstate2 = ['NC', 'C'];
-                        @endphp
-                        @foreach ($userstate2 as $userstate1)
-                            <option value="{{ $userstate1 }}" {{ $user->userstate === $userstate1 ? 'selected' : '' }}>{{ __($userstate1) }}</option>
-                        @endforeach            
-                    </select>
-                </div>
-
-                <div class="col-sm-12 mb-4">
                     <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
                     <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
                         @php

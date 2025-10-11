@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('name', 45)->unique();
             $table->string('role', 10);
-            $table->string('userstate', 4);
             $table->string('status', 8);
             $table->string('email', 45)->unique();
             $table->timestamp('email_verified_at')->nullable();
@@ -34,7 +33,6 @@ return new class extends Migration
                 [
                 'name' => 'Admin',
                 'role' => 'Admin',
-                'userstate' => 'C',
                 'status' => 'Enabled',
                 'email' => 'admin@admin.com',
                 'userlicense' => '0',
@@ -48,7 +46,6 @@ return new class extends Migration
                 [
                 'name' => 'User',
                 'role' => 'User',
-                'userstate' => 'NC',
                 'status' => 'Enabled',
                 'email' => 'user@admin.com',
                 'userlicense' => '0',
