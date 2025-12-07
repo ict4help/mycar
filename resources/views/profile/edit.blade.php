@@ -19,7 +19,7 @@
             <div class="row">
                 <div class="col-sm-4 mb-4">
                     <label class="input-group mb-1" for="profileName">{{ __('general.Name') }}</label>
-                    <input type="text" name="name" maxlength="45" value="{{ old('name', $profile->name ?? '') }}" id="profileName" class="form-control" aria-label="profileName" required>
+                    <input type="text" name="name" maxlength="45" value="{{ old('name', $profile->name ?? '') }}" id="profileName" class="form-control" aria-label="profileName" pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
                 </div>
 
                 <div class="col-sm-4 mb-4">
@@ -79,7 +79,7 @@
 
 @section('javascripts')
 <script>
-  ['profileName', 'profileEmail', 'profilePassword', 'passwordConfirm'].forEach(function(id) {
+  ['profileEmail', 'profilePassword', 'passwordConfirm'].forEach(function(id) {
     document.getElementById(id).addEventListener('keypress', function(e) {
       if (e.key === ' ') {
         e.preventDefault();

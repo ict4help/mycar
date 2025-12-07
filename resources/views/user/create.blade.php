@@ -17,7 +17,7 @@
         <div class="row">
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="userName">{{ __('general.Name') }}</label>
-                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="userName" class="form-control" aria-label="userName" required>
+                <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="userName" class="form-control" aria-label="userName" pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" required>
             </div>
 
             <div class="col-sm-6 mb-4">
