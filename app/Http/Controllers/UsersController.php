@@ -98,6 +98,19 @@ class UsersController extends Controller
             abort(403, 'You cannot edit the main admin account.');
         }
         
+        return view('user.edit', compact('user'));
+    }
+
+    public function editModal(string $id)
+    {
+        //
+        $user = User::findOrFail($id);
+
+        // We avoid deleting the default accounts
+        if ($user->email === 'admin@admin.com' || $user->email === 'user@admin.com') {
+            abort(403, 'You cannot edit the main admin account.');
+        }
+        
         return view('settings.user_modal', compact('user'));
     }
 

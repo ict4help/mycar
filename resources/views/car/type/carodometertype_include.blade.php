@@ -9,7 +9,7 @@
             @csrf
             <div class="mb-1 form-group">
                 <div class="mb-1 form-group">
-                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.Car_Odometer_Type_Placeholder') }}" required>
                 </div>
                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             </div>
@@ -50,7 +50,7 @@
                                                 <div class="modal-body">
                                                     <div class="mb-1 form-group">
                                                         <label class="input-group mb-1" for="carodometertypesName">{{ __('general.Car_Odometer_Type') }}</label>
-                                                        <input type="text" name="name" maxlength="45" value="{{ old('name', $carodometertype->name ?? '') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.New_Placeholder') }}" required>
+                                                        <input type="text" name="name" maxlength="45" value="{{ old('name', $carodometertype->name ?? '') }}" id="carodometertypesName" class="form-control" aria-label="carodometertypesName" placeholder="{{ __('general.Car_Odometer_Type_Placeholder') }}" required>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">

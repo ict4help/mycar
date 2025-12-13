@@ -78,7 +78,7 @@ class CarServicesController extends Controller
     public function show(string $id)
     {
         //
-        $carservice = CarService::findOrFail($id);
+        $carservice = CarService::mine()->findOrFail($id);
 
         return view('car/carservice.show', compact('carservice'));
     }
@@ -89,7 +89,7 @@ class CarServicesController extends Controller
     public function edit(string $id)
     {
         //
-        $carservice = CarService::findOrFail($id);
+        $carservice = CarService::mine()->findOrFail($id);
 
         $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
         $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
@@ -106,7 +106,7 @@ class CarServicesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarService::findOrFail($id);
+        $request = CarService::mine()->findOrFail($id);
         
         $request->carid = Request::get('carid');
         $request->shopname = Request::get('shopname');
@@ -130,7 +130,7 @@ class CarServicesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carservice = CarService::findOrFail($id);
+        $carservice = CarService::mine()->findOrFail($id);
         $carservice->delete();
 
         return redirect()->route('carservice.index');

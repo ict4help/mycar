@@ -11,4 +11,16 @@ class Setting extends Model
 
     protected $table = 'settings';
     protected $fillable = ['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
+
+    public static function boot()
+    {
+        parent::boot();
+
+        Setting::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
 }

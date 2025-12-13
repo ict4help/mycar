@@ -17,6 +17,7 @@ use App\Http\Controllers\TypesController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\FilesController;
+use App\Http\Controllers\EmailLogsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,6 +73,7 @@ Route::middleware('auth')->group(function () {
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
     Route::post('user_mass_destroy', [UsersController::class, 'massDestroy'])->name('user.mass_destroy');
+    Route::get('user-modal/{id}', [UsersController::class, 'editModal'])->name('user.editModal');
 
     //User Profile
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -145,7 +147,29 @@ Route::middleware('auth')->group(function () {
     Route::get('/carDoc/{file}', 'App\Http\Controllers\FilesController@getCarDoc')->name('getCarDoc');
     //Route::get('/carDoc/{file}', 'App\Http\Controllers\CarGaragesController@getCarDoc')->name('getCarDoc');
 
+    //Email Log
+    Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
+    Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
+
+    // Con Jobs
+    Route::get('cronjoball', function () {
+        if (Auth::user()->role == 'Admin') {
+            Artisan::call('run:cron-job-all');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('cronjoball');
+
     //Setting-Commands
+    Route::get('artisancommands', function () {
+        if (Auth::user()->role == 'Admin') {
+            Artisan::call('run:artisancommands');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('artisancommands');
     Route::post('cacheclear', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('cache:clear');

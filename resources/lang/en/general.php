@@ -35,9 +35,10 @@ return [
     'Only_Letters_Allowed' => 'Only letters allowed',
 
     //Login
-    'Account_Disabled' => 'Your account has been disabled. Please contact the administrator!',
+    'Account_Disabled' => 'Your account is Disabled. Please contact the administrator!',
 
     //User
+    'User' => 'User',
     'Language' => 'Language',
     'One_Word' => 'Please enter only one word!',
     'No_Space' => 'No space between words!',
@@ -84,8 +85,12 @@ return [
     'Record_Copied' => "Record Copied!",
     'Copy' => "Copy",
     'Copy_Confirm' => "Copy Confirm",
+    'Delete_All' => "Delete All",
 
     //General
+    'BACK' => 'BACK',
+    'Admin' => 'Admin',
+    'ID' => 'ID',
     'Note' => 'Note',
     'YES' => 'YES',
     'NO' => 'NO',
@@ -120,6 +125,15 @@ return [
     'Odometer_Last_Six_Months' => 'Odometer last 6 months',
     'Download_PNG' => 'Download PNG',
     'Download_PDF' => 'Download PDF',
+    'Last_Fuel_Consume_Price' => 'Last Fuel Consume Price',
+    'Last_Fuel_Consume_QTY' => 'Last Fuel Consume QTY',
+    'Last_Fuel_Consume_Percent' => 'Last Fuel Consume /100',
+    'Last_Full_Tank' => 'Last Full Tank',
+    'Previous_Full_Tank' => 'Previous Full Tank',
+    'QTY_Fuel_Used' => 'QTY Fuel Used',
+    'Distance' => 'Distance',
+    'No_Fuel_Record' => 'No records to calculate fuel consumption.',
+    'No_Fuel_Record_Small' => 'Add at least two entries on Expenses and select TankFull = DA.',
 
     //Profile
     'Profile' => 'Profile',
@@ -201,13 +215,15 @@ return [
     'Car_Expense_Date' => 'Receipt Date',
     'Car_Expense_Location' => 'Shop Location',
     'Car_Expense_Type' => 'Expense Type',
+    'Car_Expense_Type_Placeholder' => 'Gas, Tax, Insurance, Spare Parts, Wash, Other...',
     'Car_Expense_Type_Short' => 'Exp. Type',
-    'Car_Expense_Type_Placeholder' => 'Please select an expenses type...',
+    'Car_Expense_QTY' => 'QTY',
     'Car_Expense_Cost' => 'Expense Cost',
-    //'Car_Expense_Type_Placeholder' => 'Spare Parts, Taxes, Insurance, Other...',
     'Car_Expense_Note' => 'Expenses Note',
     'Car_Expense_Register_Successfully' => 'The Expenses were successfully registered!',
     'Car_Expense_Updated_Successfully' => 'The Expenses were successfully updated!',
+    'Car_Expense_TankFull' => 'Is Tank Full?',
+    'Car_Expense_TankFull_Short' => 'Tank Full',
 
     //Car Service
     'Services' => 'Services',
@@ -215,9 +231,9 @@ return [
     'Car_Service_Date' => 'Receipt Date',
     'Car_Service_Location' => 'Location',
     'Car_Service_Type' => 'Service Type',
+    'Car_Service_Type_Placeholder' => 'MOT, Oil change, Other...',
     'Car_Service_Type_Short' => 'Type',
     'Car_Service_Cost' => 'Cost',
-    'Car_Service_Type_Placeholder' => 'Spare Parts, Taxes, Insurance...',
     'Car_Service_Note' => 'Note',
     'Car_Service_Register_Successfully' => 'The Service was successfully registered!',
     'Car_Service_Updated_Successfully' => 'The Service was successfully updated!',
@@ -242,12 +258,19 @@ return [
 
     //Odometer
     'Car_Odometer_Type' => 'Odometer Type',
+    'Car_Odometer_Type_Placeholder' => 'Mile, Km, Other...',
 
     //FuelType
     'Car_Fuel_Type' => 'Fuel Type',
+    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Gasolin, LPG, Other...',
+    'Delete_Fuel_Default_CarGarage' => 'Delete is not allowed since one of your cars has under Fuel Type option this name. Please, change it then delete it.',
 
     //FuelUnit
     'Car_Fuel_Unit' => 'Fuel Unit',
+    'Car_Fuel_Unit_Placeholder' => 'Liter, Gallon, Other...',
+
+    //ExpenseTypes
+    'Delete_Fuel_Default_CarGarage_ExpenseTypes' => 'Delete is not allowed since one of your cars has under Fuel Type option this name as default and was added automatically here when you seletcted the fuel type default. Please, change it then use Fuel Type table to delete it.',
 
     //Type
     'Types' => 'Types',
@@ -298,10 +321,12 @@ return [
     'Run_Cron_Job_Artisan_Command_Info' => 'Run Cron Job for the above Artisan Commands. Before selection <YES> you have to create a Cron Job in cPanel or Windows Task Scheduler to run on a specific time (like 12 AM daily)',
     'Run_Cron_Job_Artisan_Command_Windows_Info' => 'Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB',
     'Run_Cron_Job_Update_Clear_Windows_Info' => 'Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB',
+    'Run_Cron_Job_All_Windows_Info' => 'Create a .bat file and paste the hereunder command inside. The file will be used in the Task Scheduler Action TAB',
     'Update_Information' => "Every Update leave a log in the System and can be seen here. Use the Cron Job to Clear the Updates Logs Automatically every a period of time",
     'Run_Cron_Job_Update_Clear' => 'Update Clear',
     'App_Version' => 'App Version',
     'Cleanup_Confirm' => "Are you sure you want to run cleanup?",
+    'Run_All_Cron_Jobs' => "Run all Cron Jobs",
     'Run_Update_Logs_Cleanup' => "Run all Cron Jobs",
     'New_Update_Available' => 'New Update Available',
     'Download_Update_ZIP' => 'Download Update ZIP',
@@ -312,5 +337,16 @@ return [
     'Updates' => "Updates",
     'Logs' => "Logs",
     'Registration_Information' => "Show the Registration button",
+    'Run' => 'Run',
+    'Run_All' => 'Run All',
+
+    //Email Logs
+    'Email_Logs' => 'Email Logs',
+    'Email_To' => 'Email To',
+    'Subject' => 'Subject',
+    'Sent_At' => 'Sent At',
+    'Run_Manually' => 'Run Cron Job Manually',
+    'Important' => 'Important',
+    'View_Item' => 'View Item',
 
 ];

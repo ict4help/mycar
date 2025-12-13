@@ -34,8 +34,8 @@ class CarGaragesController extends Controller
     public function index()
     {
         //
-        $count = CarGarage::where('created_by', Auth()->user()->id)->count();
-        $cargarages = CarGarage::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
+        $count = CarGarage::mine()->count();
+        $cargarages = CarGarage::mine()->orderBy('id', 'desc')->get();
 
         return view('car/cargarage.index', compact('cargarages', 'count'));
     }
@@ -47,10 +47,10 @@ class CarGaragesController extends Controller
     {
         //
         $carcount = DB::table('car_garages')->where('created_by', Auth::user()->id)->count();
-        $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carfueltypes = CarFuelType::mine()->orderBy('name', 'asc')->get();
+        $carfuelunits = CarFuelUnit::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
 
         return view('car/cargarage.create', compact('carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
     }
@@ -142,6 +142,21 @@ class CarGaragesController extends Controller
 
         $request->save();
 
+        // We create automatically a record in ExpensesType to be used on comsum calculation in Dashboard
+        $carfueltypename = CarFuelType::where('id', $request->carfueltype)->value('name');
+        $carexpensestypename = CarExpenseType::where('name', $carfueltypename)->where('created_by', Auth::user()->id)->value('name');
+        // dd($carexpensestypename);
+
+        if ($carexpensestypename) {
+            // We don't add record since already exist
+        }else{
+            CarExpenseType::create([
+                'fueltypecode' => $request->carfueltype,
+                'name' => $carfueltypename,
+                'created_by' => Auth::user()->id,
+            ]);
+        }
+
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Register_Successfully'));
         //return redirect()->back()->with('success', 'The Car was successfully registered!');
     }
@@ -152,7 +167,7 @@ class CarGaragesController extends Controller
     public function show(string $id)
     {
         //
-        $cargarage = CarGarage::findOrFail($id);
+        $cargarage = CarGarage::mine()->findOrFail($id);
 
         $mycarpath = CarDoc::where('carid', $id)->orderBy('id', 'desc')->value('carpath');
         $carpicture = CarDoc::where('carid', $id)->where('car_selection', 1)->orderBy('id', 'desc')->value('carpicture');
@@ -167,11 +182,11 @@ class CarGaragesController extends Controller
     public function edit(string $id)
     {
         //
-        $cargarage = CarGarage::findOrFail($id);
-        $carfueltypes = CarFuelType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carfuelunits = CarFuelUnit::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $cargarage = CarGarage::mine()->findOrFail($id);
+        $carfueltypes = CarFuelType::mine()->orderBy('name', 'asc')->get();
+        $carfuelunits = CarFuelUnit::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
 
         return view('car/cargarage.edit', compact('cargarage', 'carfueltypes', 'carfuelunits', 'currencies', 'carodometertypes'));
     }
@@ -182,7 +197,7 @@ class CarGaragesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarGarage::findOrFail($id);
+        $request = CarGarage::mine()->findOrFail($id);
 
         $request->name = Request::get('name');
         $request->carvin = Request::get('carvin');
@@ -264,6 +279,21 @@ class CarGaragesController extends Controller
                 DB::insert('INSERT INTO car_docs (carid, carpath, cardocument, created_by) VALUES (?, ?, ?, ?)', array($id, $foldername, $cardocument1, $created_by));
             }else{}
 
+        // We create automatically a record in ExpensesType to be used on comsum calculation in Dashboard
+        $carfueltypename = CarFuelType::where('id', $request->carfueltype)->value('name');
+        $carexpensestypename = CarExpenseType::where('name', $carfueltypename)->where('created_by', Auth::user()->id)->value('name');
+        // dd($carexpensestypename);
+
+        if ($carexpensestypename) {
+            // We don't add record since already exist
+        }else{
+            CarExpenseType::create([
+                'fueltypecode' => $request->carfueltype,
+                'name' => $carfueltypename,
+                'created_by' => Auth::user()->id,
+            ]);
+        }
+
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Updated_Successfully'));
         //return redirect()->back()->with('success', "The Car was updated with success.");
     }
@@ -275,7 +305,7 @@ class CarGaragesController extends Controller
     {
         $userId = auth()->id();
 
-        $cargarage = CarGarage::findOrFail($id);
+        $cargarage = CarGarage::mine()->findOrFail($id);
 
         // Check ownership
         if ((int)$cargarage->created_by !== (int)$userId) {
@@ -324,7 +354,7 @@ class CarGaragesController extends Controller
     public function copyCar($id)
     {
         // Find the cargarage
-        $cargarage = CarGarage::findOrFail($id);
+        $cargarage = CarGarage::mine()->findOrFail($id);
         //dd($cargarage->cargarage_name);
 
         // Create a duplicate
@@ -368,7 +398,7 @@ class CarGaragesController extends Controller
     public function destroy(string $id)
     {
         //
-        $request = CarGarage::findOrFail($id);
+        $request = CarGarage::mine()->findOrFail($id);
         $cardoc = CarDoc::where('carid', $id)->first();
 
         if ($cardoc) {

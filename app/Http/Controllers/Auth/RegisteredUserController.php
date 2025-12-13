@@ -10,9 +10,11 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 use App\Models\Setting;
+use App\Models\EmailLog;
 
 class RegisteredUserController extends Controller
 {
@@ -39,8 +41,8 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'min:6', 'max:55'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'min:6', 'max:55', 'unique:'.User::class],
+            'name' => ['required', 'string', 'min:6', 'max:45'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'min:6', 'max:45', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],            
         ]);
 
@@ -48,7 +50,7 @@ class RegisteredUserController extends Controller
         $user = User::create([
             'name' => $request->name,
             'role' => 'User',
-            'status' => 'Enabled',
+            'status' => 'Disabled',
             'language' => 'en',
             'email' => $request->email,
             'password' => Hash::make($request->password),
@@ -59,6 +61,21 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+
+        $app_email1 = Setting::orderBy('id', 'desc')->value('app_email');
+        $lastid = User::max('id');
+        EmailLog::create([
+            'to_email' => $app_email1,
+            'subject' => 'MyCar - User Registration',
+            'status' => 'sent',
+            'sent_at' => now(),
+        ]);
+
+        \Log::debug('-------------------------------------');
+        \Log::debug(now() . 'MyCar - New User Registration');
+        \Log::debug('-------------------------------------');
+
+        Mail::html("<h3>MyCar - New User Registration</h3><p>A new User (<a href='" . route('user.edit', $lastid) . "' target='_blank'>{$request->name}</a>) has been Registered at <strong>" . now() . "</strong>.</p><p>This is an automated message.</p>", function ($message) use ($app_email1) {$message->to($app_email1)->subject('MyCar - New User Registration');});
 
         return redirect(RouteServiceProvider::HOME);
     }

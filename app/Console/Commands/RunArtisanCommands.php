@@ -3,7 +3,9 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
 use App\Models\Setting;
+use App\Models\EmailLog;
 
 class RunArtisanCommands extends Command
 {
@@ -28,6 +30,8 @@ class RunArtisanCommands extends Command
     {
         //
         $cronjobstatus = Setting::orderBy('id', 'desc')->value('cronjobartisancommand');
+        $cron_email1 = Setting::orderBy('id', 'desc')->value('app_email');
+        // dd($cron_email1);
 
         if ($cronjobstatus === 'YES') {
 
@@ -41,9 +45,27 @@ class RunArtisanCommands extends Command
             // \Artisan::call('key:generate');
 
             $this->info('Cron executed...');
+            \Log::debug('Cron executed...');
 
         }else{
             $this->info('Cron not executed...');
+            \Log::debug('Cron not executed...');
         }
+
+        EmailLog::create([
+            'to_email' => $cron_email1,
+            'subject' => 'MyCar - CronJob Artisan Commands executed',
+            'status' => 'sent',
+            'sent_at' => now(),
+        ]);
+
+        $this->info('-------------------------------------');
+        $this->info(now() . ' - MyCar - CronJob Artisan Commands executed.');
+        $this->info('-------------------------------------');
+        \Log::debug('-------------------------------------');
+        \Log::debug(now() . ' - MyCar - CronJob Artisan Commands executed.');
+        \Log::debug('-------------------------------------');
+
+        Mail::html("<h3>Cronjob Completed</h3><p>Your CronJob Artisan Commands executed successfully at <strong>" . now() . "</strong>.</p><p>This is an automated message.</p>", function ($message) use ($cron_email1) {$message->to($cron_email1)->subject('MyCar - CronJob Artisan Commands executed');});
     }
 }

@@ -20,12 +20,15 @@
             <table id="example" class="table table-striped table-bordered table-hover table-condensed table-responsive text-start {{ count($carexpenses) > 0 ? 'datatable' : '' }} dt-select" style="width: 100%">
                 <thead>
                     <tr>
+                        <th>{{ __('general.ID') }}</th>
                         <th>{{ __('general.Car_Name') }}</th>
                         <th>{{ __('general.Car_Shop_Name') }}</th>
                         <th>{{ __('general.Car_Expense_Type_Short') }}</th>
+                        <th>{{ __('general.Car_Expense_QTY') }}</th>
                         <th>{{ __('general.Car_Expense_Date') }}</th>
                         <th>{{ __('general.Car_Odometer') }}</th>
-                        <th>{{ __('general.Car_Odometer_Type_Short') }}</th>                
+                        <th>{{ __('general.Car_Odometer_Type_Short') }}</th>
+                        <th>{{ __('general.Car_Expense_TankFull_Short') }}</th>               
                         <th>{{ __('general.Car_Expense_Cost') }}</th>
                         <th>{{ __('general.Currency') }}</th>
                         <th>{{ __('general.Car_Expense_Note') }}</th>
@@ -37,12 +40,15 @@
                     @if (count($carexpenses) > 0)
                         @foreach ($carexpenses as $carexpense)
                             <tr data-entry-id="{{ $carexpense->id }}">
+                                <td>{!! $carexpense->id !!}</td>
                                 <td>{!! $carexpense->carGarage['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->carShop['name'] ?? ''!!}</td>
                                 <td>{!! $carexpense->carExpenseType['name'] ?? ''!!}</td>
+                                <td>{!! $carexpense->expensesqty !!}</td>
                                 <td>{!! $carexpense->shopdate !!}</td>
                                 <td>{!! $carexpense->carodometer !!}</td>
-                                <td>{!! $carexpense->carOdometerType['name'] ?? ''!!}</td>                        
+                                <td>{!! $carexpense->carOdometerType['name'] ?? ''!!}</td> 
+                                <td>{!! $carexpense->tankfull !!}</td>                       
                                 <td>{!! $carexpense->expensescost !!}</td>
                                 <td>{!! $carexpense->carCurrency['name'] ?? ''!!}</td>
                                 <!-- <td>{!! $carexpense->expensesnote !!}</td> -->

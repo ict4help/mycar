@@ -33,7 +33,7 @@
                             <td>{!! $user->status !!}</td>
                             <td>
                                 <button
-                                  type="button" class="btn btn-sm btn-outline-success edit-user-btn" data-url="{{ route('user.edit', $user->id) }}" data-email="{{ $user->email }}">
+                                  type="button" class="btn btn-sm btn-outline-success edit-user-btn" data-url="{{ route('user.editModal', $user->id) }}" data-email="{{ $user->email }}">
                                   Edit
                                 </button>
                                 <form method="POST" action="{{ route('user.destroy',[$user->id]) }}" style="display: inline;" onclick="return confirm('{{__('general.Delete_Confirm')}}');" class="no-change-detection">

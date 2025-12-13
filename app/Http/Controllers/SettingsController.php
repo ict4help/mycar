@@ -60,7 +60,7 @@ class SettingsController extends Controller
     public function edit(string $id)
     {
         //
-        $setting = Setting::findOrFail($id);
+        $setting = Setting::mine()->findOrFail($id);
         $users = User::orderBy('id', 'asc')->get();
 
         $timezones = Timezone::all();

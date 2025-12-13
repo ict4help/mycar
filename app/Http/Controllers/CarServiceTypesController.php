@@ -53,7 +53,7 @@ class CarServiceTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carservicetype = CarServiceType::findOrFail($id);
+        $carservicetype = CarServiceType::mine()->findOrFail($id);
 
         return view('car/carservicetype.show', compact('carservicetype'));
     }
@@ -64,7 +64,7 @@ class CarServiceTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carservicetype = CarServiceType::findOrFail($id);
+        $carservicetype = CarServiceType::mine()->findOrFail($id);
 
         return view('car/carservicetype.edit', compact('carservicetype'));
     }
@@ -75,7 +75,7 @@ class CarServiceTypesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarServiceType::findOrFail($id);
+        $request = CarServiceType::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -91,7 +91,7 @@ class CarServiceTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carservicetype = CarServiceType::findOrFail($id);
+        $carservicetype = CarServiceType::mine()->findOrFail($id);
         $carservicetype->delete();
 
         /*return redirect()->route('carservicetype.index');*/

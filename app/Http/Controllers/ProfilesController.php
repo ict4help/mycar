@@ -34,7 +34,7 @@ class ProfilesController extends Controller
         //
         $passwordcheck = Request::get('password');
         $passwordconfirmcheck = Request::get('password_confirm');
-        //dd($passwordcheck);
+        dd(Request::get('role'));
 
         if (!$passwordcheck AND !$passwordconfirmcheck) {
             $request = User::where('id', Auth::user()->id)->update([

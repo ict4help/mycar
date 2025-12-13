@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('car_shops', function (Blueprint $table) {
             $table->id();
             $table->string('name', 45);
-            $table->string('locationname', 4);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable(); 
+            $table->unsignedInteger('locationname');
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable(); 
             $table->timestamps();
         });
     }

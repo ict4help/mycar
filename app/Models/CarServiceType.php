@@ -19,4 +19,9 @@ class CarServiceType extends Model
         CarServiceType::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
 }

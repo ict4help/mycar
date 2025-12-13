@@ -54,7 +54,7 @@ class CarCurrencyTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carcurrencytype = CarCurrencyType::findOrFail($id);
+        $carcurrencytype = CarCurrencyType::mine()->findOrFail($id);
 
         return view('car/carcurrencytype.show', compact('carcurrencytype'));
     }
@@ -65,7 +65,7 @@ class CarCurrencyTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carcurrencytype = CarCurrencyType::findOrFail($id);
+        $carcurrencytype = CarCurrencyType::mine()->findOrFail($id);
 
         return view('car/carcurrencytype.edit', compact('carcurrencytype'));
     }
@@ -76,7 +76,7 @@ class CarCurrencyTypesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarCurrencyType::findOrFail($id);
+        $request = CarCurrencyType::mine()->findOrFail($id);
         
         $request->symbol = Request::get('symbol');
         $request->name = Request::get('name');
@@ -93,7 +93,7 @@ class CarCurrencyTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carcurrencytype = CarCurrencyType::findOrFail($id);
+        $carcurrencytype = CarCurrencyType::mine()->findOrFail($id);
         $carcurrencytype->delete();
 
         /*return redirect()->route('carcurrencytype.index');*/

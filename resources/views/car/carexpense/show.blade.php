@@ -24,9 +24,13 @@
         <tr><th>{{__('general.Car_Odometer') }}</th>
         <td>{!! $carexpense->carodometer !!}</td></tr>
         <tr><th>{{__('general.Car_Odometer_Type') }}</th>
-        <td><!-- {!! $carexpense->carodometertype !!} -->{!! $carexpense->carOdometerType['name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carexpense->carodometertype !!} -->{!! $carexpense->carOdometerType['name'] ?? ''!!}</td></tr>  
         <tr><th>{{__('general.Car_Expense_Type') }}</th>
         <td><!-- {!! $carexpense->expensestype !!} -->{!! $carexpense->carExpenseType['name'] ?? ''!!}</td></tr>
+        <tr><th>{{__('general.Car_Expense_TankFull_Short') }}</th>
+        <td>{!! $carexpense->tankfull !!}</td></tr>
+        <tr><th>{{__('general.Currency') }}</th>
+        <td>{!! $carexpense->expensesqty !!}</td></tr>
         <tr><th>{{__('general.Currency') }}</th>
         <td><!-- {!! $carexpense->currency !!} -->{!! $carexpense->carCurrency['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Expense_Cost') }}</th>

@@ -1,10 +1,10 @@
 <div id="site-cronjob" class="settings-panel">
     <div class="card">
         <div class="card-header">{{ __('general.CronJob') }} | {{ __('general.Setting') }}
-            <form action="{{ route('update.cleanup') }}" method="POST" style="display: inline;" class="no-change-detection" onsubmit="return confirm('Are you sure you want to run cleanup?');">
+            <form action="{{ route('cronjoball') }}" method="GET" style="display: inline;" class="no-change-detection" onsubmit="return confirm('Are you sure you want to run All Cron Jobs?');">
                 @csrf
                 <button type="submit" class="btn btn-sm btn-danger float-end">
-                    🧹 {{ __('general.Run_Update_Logs_Cleanup') }}
+                    🧹 {{ __('general.Run_All_Cron_Jobs') }}
                 </button>
             </form>
         </div>
@@ -44,6 +44,16 @@
                             <input type="text" class="form-control mb-4" name="cronForLinux" value="{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\mycar\artisan run:updatecleanup >> C:\wamp64\www\mycar\storage\logs\cron.log 2>&1' }}" disabled>
                             <label class="form-label" for="runCronJobArtisanCommand">{{ __('Linux - cPanel') }}</label>
                             <input type="text" class="form-control" name="cronForLinux" value="{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:updatecleanup >> /tmp/cronUpdateLogs.log 2>&1' }}" disabled>
+                        </div>
+
+                        <hr>
+
+                        <div class="bg-warning p-2 text-dark bg-opacity-25 p-4">
+                            <label class="form-label" for="runCronJobAll">{{ __('general.Run_All_Cron_Jobs') }}</label><br>
+                            <label class="form-label" for="runCronJobAll">{{ __('Windows - Task Scheduler') }}</label><span><i class="btn bi bi-exclamation-circle" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="{{ __('general.Run_Cron_Job_All_Windows_Info') }}"></i></span>
+                            <textarea class="form-control" name="cronForLinux" row="2" disabled>{{ 'C:\wamp64\bin\php\your_php_version\php.exe C:\wamp64\www\mycar\artisan run:cron-job-all >> C:\wamp64\www\mycar\storage\logs\cron.log 2>&1' }}</textarea>
+                            <label class="form-label" for="runCronJobAll">{{ __('Linux - cPanel') }}</label>
+                            <textarea class="form-control" name="cronForLinux" row="2" disabled>{{ 'cd /home2/yourdomain/yoursiteaddress && /usr/local/bin/ea-php82(or your_php_version) artisan run:cron-job-all >> /tmp/cronJobsAllLogs.log 2>&1' }}</textarea>
                         </div>
                     </div>         
                 </div>                

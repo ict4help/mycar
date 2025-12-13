@@ -18,7 +18,7 @@
                             <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('general.Name') }}</label>
 
                             <div class="col-md-8">
-                                <input id="name" type="text" minlength="6" maxlength="55" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" placeholder="{{ __('general.Only_Letters_Allowed') }}">
+                                <input id="name" type="text" minlength="6" maxlength="45" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus pattern="^[a-zA-Z\s]+$" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" placeholder="{{ __('general.Only_Letters_Allowed') }}">
 
                                 @error('name')
                                     <span class="invalid-feedback" role="alert">
@@ -32,7 +32,7 @@
                             <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('general.Email') }}</label>
 
                             <div class="col-md-8">
-                                <input id="email" type="email" minlength="6" maxlength="55" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('One Lower Word Only') }}">
+                                <input id="email" type="email" minlength="6" maxlength="45" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('One Lower Word Only') }}">
 
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">

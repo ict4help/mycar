@@ -21,8 +21,8 @@ class CarExpensesController extends Controller
     public function index()
     {
         //
-        $count = CarExpense::where('created_by', Auth()->user()->id)->count();
-        $carexpenses = CarExpense::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->get();
+        $count = CarExpense::mine()->count();
+        $carexpenses = CarExpense::mine()->orderBy('id', 'desc')->get();
 
         return view('car/carexpense.index', compact('count', 'carexpenses'));
     }
@@ -33,11 +33,11 @@ class CarExpensesController extends Controller
     public function create()
     {
         //        
-        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $expensestypes = CarExpenseType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $expensestypes = CarExpenseType::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
         return view('car/carexpense.create', compact('carids', 'shopnames', 'carodometertypes', 'expensestypes', 'currencies'));
     }
@@ -56,6 +56,8 @@ class CarExpensesController extends Controller
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
         $request->expensestype = Request::get('expensestype');
+        $request->expensesqty = Request::get('expensesqty');
+        $request->tankfull = Request::get('tankfull');
         $request->currency = Request::get('currency');
         $request->expensescost = Request::get('expensescost');
         $request->expensesnote = Request::get('expensesnote');
@@ -72,7 +74,7 @@ class CarExpensesController extends Controller
     public function show(string $id)
     {
         //
-        $carexpense = CarExpense::findOrFail($id);
+        $carexpense = CarExpense::mine()->mine()->findOrFail($id);
 
         return view('car/carexpense.show', compact('carexpense'));
     }
@@ -83,12 +85,12 @@ class CarExpensesController extends Controller
     public function edit(string $id)
     {
         //
-        $carexpense = CarExpense::findOrFail($id);
-        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $expensestypes = CarExpenseType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carexpense = CarExpense::mine()->mine()->findOrFail($id);
+        $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $expensestypes = CarExpenseType::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
         return view('car/carexpense.edit', compact('carexpense', 'carids', 'shopnames', 'carodometertypes', 'expensestypes', 'currencies'));
     }
@@ -99,7 +101,7 @@ class CarExpensesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarExpense::findOrFail($id);
+        $request = CarExpense::mine()->findOrFail($id);
         
         $request->carid = Request::get('carid');
         $request->shopname = Request::get('shopname');
@@ -107,6 +109,8 @@ class CarExpensesController extends Controller
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
         $request->expensestype = Request::get('expensestype');
+        $request->expensesqty = Request::get('expensesqty');
+        $request->tankfull = Request::get('tankfull');
         $request->currency = Request::get('currency');
         $request->expensescost = Request::get('expensescost');
         $request->expensesnote = Request::get('expensesnote');
@@ -123,10 +127,10 @@ class CarExpensesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carexpense = CarExpense::findOrFail($id);
+        $carexpense = CarExpense::mine()->findOrFail($id);
         $carexpense->delete();
 
-        return redirect()->route('carexpense.index');
+        return redirect()->route('carexpense.index')->with('success', __('general.Deleted_Successfully'));
     }
 
     /**

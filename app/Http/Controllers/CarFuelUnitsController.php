@@ -64,7 +64,7 @@ class CarFuelUnitsController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarFuelUnit::findOrFail($id);
+        $request = CarFuelUnit::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -80,7 +80,7 @@ class CarFuelUnitsController extends Controller
     public function destroy(string $id)
     {
         //
-        $carfuelunit = CarFuelUnit::findOrFail($id);
+        $carfuelunit = CarFuelUnit::mine()->findOrFail($id);
         $carfuelunit->delete();
 
         return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type

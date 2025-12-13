@@ -25,6 +25,16 @@ class CarGarage extends Model
         CarGarage::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeDefault($query)
+    {
+        return $query->where('make_default', 'YES');
+    }
+
     public function carFuelType()
     {
         return $this->belongsTo(CarFuelType::class, 'carfueltype');

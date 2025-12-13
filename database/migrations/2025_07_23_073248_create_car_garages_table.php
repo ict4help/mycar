@@ -18,16 +18,16 @@ return new class extends Migration
             $table->integer('caryear')->unsigned();
             $table->string('carpurchasedate', 10);
             $table->integer('cargarageodometer')->unsigned();
-            $table->string('carodometertype', 4);
+            $table->unsignedInteger('carodometertype');
             $table->decimal('carpurchaseprice', 15, 2);
-            $table->string('currency', 4);
-            $table->string('carfueltype', 4);
-            $table->string('carfuelunit', 4);
+            $table->unsignedInteger('currency');
+            $table->unsignedInteger('carfueltype');
+            $table->unsignedInteger('carfuelunit');
             $table->integer('cartankcapacity')->unsigned();
             $table->text('carnote')->nullable();
             $table->string('make_default', 3);
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable();
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

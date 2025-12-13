@@ -56,7 +56,7 @@ class CarLocationsController extends Controller
     public function show(string $id)
     {
         //
-        $carlocation = CarLocation::findOrFail($id);
+        $carlocation = CarLocation::mine()->findOrFail($id);
 
         return view('car/carlocation.show', compact('carlocation'));
     }
@@ -67,7 +67,7 @@ class CarLocationsController extends Controller
     public function edit(string $id)
     {
         //
-        $carlocation = CarLocation::findOrFail($id);
+        $carlocation = CarLocation::mine()->findOrFail($id);
 
         return view('car/carlocation.edit', compact('carlocation'));
     }
@@ -78,7 +78,7 @@ class CarLocationsController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarLocation::findOrFail($id);
+        $request = CarLocation::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -94,7 +94,7 @@ class CarLocationsController extends Controller
     public function destroy(string $id)
     {
         //
-        $carlocation = CarLocation::findOrFail($id);
+        $carlocation = CarLocation::mine()->findOrFail($id);
         $carlocation->delete();
 
         return redirect()->route('carlocation.index');

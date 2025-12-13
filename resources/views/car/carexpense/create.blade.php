@@ -38,7 +38,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Odometer') }}</label>
-                    <input type="number" name="carodometer" min="0" max="9999999999" value="{{ old('carodometer') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
+                    <input type="number" name="carodometer" min="0" value="{{ old('carodometer') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
@@ -50,17 +50,31 @@
                 </div>
 
                 <div class="col-sm-6 mb-4">
-                    <label class="input-group mb-1" for="expensesCost">{{ __('general.Car_Expense_Cost') }}</label>
-                    <input type="number" name="expensescost" step="0.01" min="0" max="9999999999" value="{{ old('expensescost') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
-                </div>
-
-                <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="expensesType">{{ __('general.Car_Expense_Type') }}</label>
                     <select class="form-select" name="expensestype" id="expensesType" aria-label="expensesType" required>
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($expensestypes as $expensestype) <option value="{{ $expensestype->id }}">{{ $expensestype->name }}</option>@endforeach
                     </select>
                 </div>
+
+                <div class="col-sm-6 mb-4">
+                    <label class="input-group mb-1" for="expensesTypeQTY">{{ __('general.Car_Expense_QTY') }}</label>
+                    <input type="number" name="expensesqty" step="0.01" min="0" value="{{ old('expensesqty') }}" id="expensesTypeQTY" class="form-control" aria-label="expensesTypeQTY" required>
+                </div>
+
+                <div class="col-sm-6 mb-4">
+                    <label class="input-group mb-1" for="tankFull">{{ __('general.Car_Expense_TankFull') }}</label>
+                    <select class="form-select" name="tankfull" value="{{ old('tankfull') }}" id="tankFull" aria-label="tankFull" required>
+                        <option value="" disabled selected>{{ __('Select an option...') }}</option>
+                        <option value="YES">{{ __('general.YES') }}</option>
+                        <option value="NO">{{ __('general.NO') }}</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-6 mb-4">
+                    <label class="input-group mb-1" for="expensesCost">{{ __('general.Car_Expense_Cost') }}</label>
+                    <input type="number" name="expensescost" step="0.01" min="0" value="{{ old('expensescost') }}" id="expensesCost" class="form-control" aria-label="expensesCost" required>
+                </div>                
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carCurrency">{{ __('general.Currency') }}</label>

@@ -13,12 +13,12 @@
 	
 @endif
 
-<!-- @if(session('error'))
+@if(session('error'))
 	<div class="alert alert-danger">
 		{{session('error')}}
 	</div>
 	
-@endif -->
+@endif
 
 @if (session('erroroops'))
     <!-- https://cdn.jsdelivr.net/npm/sweetalert2@11 -->

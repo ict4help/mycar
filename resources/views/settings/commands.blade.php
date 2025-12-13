@@ -1,5 +1,11 @@
-<div class="card shadow p-4 mb-4 border-left-success">
-    <div class="h4 p-2 text-success text-center border-bottom border-danger">Artisan Commands</div>
+<div class="card shadow p-4 mb-4 border-left-success">    
+    <form action="{{ route('artisancommands') }}" method="GET" style="display: inline;" class="no-change-detection mb-3" onsubmit="return confirm('Are you sure you want to run the artisan commands?');">
+        @csrf
+        <span class="h4 p-2 text-success border-bottom border-danger">Artisan Commands
+        <button type="submit" class="btn btn-sm btn-danger">
+            {{ __('general.Run_All') }}
+        </button></span>
+    </form>
     <div class="row">
         <div class="col-md-12 mb-2">
             <form action="{{ route('cacheclear') }}" method="post" enctype="multipart/form-data" class="no-change-detection">

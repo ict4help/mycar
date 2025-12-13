@@ -75,7 +75,7 @@
                 <select class="form-select" name="carfueltype" id="fuelType" aria-label="fuelType" required>
                     @foreach($carfueltypes as $carfueltype)
                         <option value="{{ $carfueltype->id }}"
-                            @if($carfueltype->id == $cargarage->carCurrencyType['id']) selected @endif>
+                            @if($carfueltype->id == $cargarage->carFuelType['id']) selected @endif>
                             {{ $carfueltype->name }}
                         </option>
                     @endforeach

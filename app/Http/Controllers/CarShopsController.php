@@ -59,7 +59,7 @@ class CarShopsController extends Controller
     public function show(string $id)
     {
         //
-        $carshop = CarShop::findOrFail($id);
+        $carshop = CarShop::mine()->findOrFail($id);
 
         return view('car/carshop.show', compact('carshop'));
     }
@@ -70,7 +70,7 @@ class CarShopsController extends Controller
     public function edit(string $id)
     {
         //
-        $carshop = CarShop::findOrFail($id);
+        $carshop = CarShop::mine()->findOrFail($id);
         $locationnames = CarLocation::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
 
         return view('car/carshop.edit', compact('carshop', 'locationnames'));
@@ -82,7 +82,7 @@ class CarShopsController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarShop::findOrFail($id);
+        $request = CarShop::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->locationname = Request::get('locationname');
@@ -99,7 +99,7 @@ class CarShopsController extends Controller
     public function destroy(string $id)
     {
         //
-        $carshop = CarShop::findOrFail($id);
+        $carshop = CarShop::mine()->findOrFail($id);
         $carshop->delete();
 
         return redirect()->route('carshop.index');

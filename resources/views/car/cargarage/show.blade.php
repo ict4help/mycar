@@ -37,7 +37,7 @@
         <td>{!! $cargarage->CarFuelUnit['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Tank_Capacity') }}</th>
         <td>{!! $cargarage->cartankcapacity !!}</td></tr>
-        <tr><th>{{__('general.Car_Image_Path') }}<p>{{__('general.Drag_Car_Text') }}</p></th>
+        <tr><th>{{__('general.Car_Image_Path') }}<p class="text-danger"><i>{{__('general.Drag_Car_Text') }}</i></p></th>
             <td>
                 <div class="d-flex flex-wrap gap-2 car-gallery" data-carid="{{ $cargarage->id }}">
                     @foreach($cardocpics as $cardocpic)

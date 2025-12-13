@@ -53,7 +53,7 @@ class CarOdometerTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carodometertype = CarOdometerType::findOrFail($id);
+        $carodometertype = CarOdometerType::mine()->findOrFail($id);
 
         return view('car/carodometertype.show', compact('carodometertype'));
     }
@@ -64,7 +64,7 @@ class CarOdometerTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carodometertype = CarOdometerType::findOrFail($id);
+        $carodometertype = CarOdometerType::mine()->findOrFail($id);
 
         return view('car/carodometertype.edit', compact('carodometertype'));
     }
@@ -75,7 +75,7 @@ class CarOdometerTypesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarOdometerType::findOrFail($id);
+        $request = CarOdometerType::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -91,7 +91,7 @@ class CarOdometerTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carodometertype = CarOdometerType::findOrFail($id);
+        $carodometertype = CarOdometerType::mine()->findOrFail($id);
         $carodometertype->delete();
 
         /*return redirect()->route('carodometertype.index');*/

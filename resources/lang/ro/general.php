@@ -35,9 +35,10 @@ return [
     'Only_Letters_Allowed' => 'Numai caractere',
 
     //Login
-    'Account_Disabled' => 'Contul dumneavoastra a fost dezactivat. Va rugam sa contactați administratorul!',
+    'Account_Disabled' => 'Contul dumneavoastra este Dezactivat. Va rugam sa contactați administratorul!',
 
     //User
+    'User' => 'User',
     'Language' => 'Limba',
     'One_Word' => 'Un cuvant, fara spatii!',
     'No_Space' => 'Fara spatii intre cuvinte!',
@@ -84,8 +85,12 @@ return [
     'Record_Copied' => "Inregistrarea a fost copiata!",
     'Copy' => "Copiaza",
     'Copy_Confirm' => "Confirma copierea",
+    'Delete_All' => "Sterge toate inregistrarile",
 
     //General
+    'BACK' => 'Inapoi',
+    'Admin' => 'Admin',
+    'ID' => 'ID',
     'Note' => 'Nota',
     'YES' => 'DA',
     'NO' => 'NU',
@@ -121,6 +126,15 @@ return [
     'Odometer_Last_Six_Months' => 'Kilometraj ultimele 6 luni',
     'Download_PNG' => 'Descarca PNG',
     'Download_PDF' => 'Descarca PDF',
+    'Last_Fuel_Consume_Price' => 'Consum Pret',
+    'Last_Fuel_Consume_QTY' => 'Consum Cantitate',
+    'Last_Fuel_Consume_Percent' => 'Consum /100',
+    'Last_Full_Tank' => 'Ultimul Rezervor Plin',
+    'Previous_Full_Tank' => 'Penultimul Rezervor Plin',
+    'QTY_Fuel_Used' => 'Carburant Consumat Cantitate',
+    'Distance' => 'Distanta Parcursa',
+    'No_Fuel_Record' => 'Nu exista inregistrari pentru a calcula consumul.',
+    'No_Fuel_Record_Small' => 'Adauga cel putin 2 inregistrari la Cheltuieli si selectati Este Rezervor Plin = YES.',
 
     //Profile
     'Profile' => 'Profilul meu',
@@ -202,14 +216,15 @@ return [
     'Car_Expense_Date' => 'Data',
     'Car_Expense_Location' => 'Locatie',
     'Car_Expense_Type' => 'Tipul cheltuielii',
-    'Car_Expense_Type_Placeholder' => 'Alege un tip de cheltuieli...',
-    'Car_Expense_Type' => 'Tipul cheltuielii',
+    'Car_Expense_Type_Placeholder' => 'Benzina, Taxe, Impozite, Asigurare, Altele...',
+    'Car_Expense_QTY' => 'Cantitate',
     'Car_Expense_Type_Short' => 'Tip chelt.',
     'Car_Expense_Cost' => 'Total cost',
-    //'Car_Expense_Type_Placeholder' => 'Piese de schimb, Taxe si Impozite, Asigurare, Altele...',
     'Car_Expense_Note' => 'Alte detalii',
     'Car_Expense_Register_Successfully' => 'Cheltuielile au fost inregistrate cu succes!',
     'Car_Expense_Updated_Successfully' => 'Cheltuielile au fost actualizate cu succes!',
+    'Car_Expense_TankFull' => 'Este rezervorul plin?',
+    'Car_Expense_TankFull_Short' => 'Rezervor plin',
 
     //Car Service
     'Services' => 'Servicii',
@@ -217,9 +232,9 @@ return [
     'Car_Service_Date' => 'Data',
     'Car_Service_Location' => 'Locatie',
     'Car_Service_Type' => 'Tipul serviciului',
+    'Car_Service_Type_Placeholder' => 'Spalare masina, Schimbat cauciucuri, Schimbat ulei, Altele...',
     'Car_Service_Type_Short' => 'Tipul',
-    'Car_Service_Cost' => 'Total cost',
-    'Car_Service_Type_Placeholder' => 'Spalare masina, Schimbat cauciucuri, Schimbat ulei, ALtele...',
+    'Car_Service_Cost' => 'Total cost',    
     'Car_Service_Note' => 'Detalii',
     'Car_Service_Register_Successfully' => 'Serviciile au fost inregistrate cu succes!',
     'Car_Service_Updated_Successfully' => 'Serviciile au fost actualizate cu succes!',
@@ -244,12 +259,19 @@ return [
 
     //Odometer
     'Car_Odometer_Type' => 'UM Kilometraj',
+    'Car_Odometer_Type_Placeholder' => 'Km, Altele...',
 
     //FuelType
     'Car_Fuel_Type' => 'Tip combustibil',
+    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Gasolin, LPG, Altele...',
+    'Delete_Fuel_Default_CarGarage' => 'Stergerea nu este permisa deoarece una dintre masinile dvs. are acest nume selectat la optiunea Tip combustibil. Va rugam sa il modificati, apoi il puteti sterge.',
 
     //FuelUnit
     'Car_Fuel_Unit' => 'UM combustibil',
+    'Car_Fuel_Unit_Placeholder' => 'Litru, Altele...',
+
+    //ExpenseTypes
+    'Delete_Fuel_Default_CarGarage_ExpenseTypes' => 'Stergerea nu este permisa deoarece una dintre masinile dvs. are acest nume selectat la optiunea Tip combustibil și a fost adăugat automat aici cand ati selectat tipul de combustibil implicit. Va rugam sa il modificati, apoi sa utilizati tabelul Tip combustibil pentru a-l sterge.',
 
     //Type
     'Types' => 'Tipuri',
@@ -300,10 +322,12 @@ return [
     'Run_Cron_Job_Artisan_Command_Info' => 'Ruleaza Cron Job automat pentru Comenzile de Artisan de mai sus. Inainte de a selecta <DA>, trebuie sa creati un Cron Job in cPanel sau Windows Task Scheduler pentru a rula la o ora anume (ex. 12 AM zilnic)',
     'Run_Cron_Job_Artisan_Command_Windows_Info' => 'Creati un fisier .bat si lipiti codul de mai jos in el. Fisierul va fi folosit la Task Scheduler Action TAB',
     'Run_Cron_Job_Update_Clear_Windows_Info' => 'Creati un fisier .bat si lipiti codul de mai jos in el. Fisierul va fi folosit la Task Scheduler Action TAB',
+    'Run_Cron_Job_All_Windows_Info' => 'Creati un fisier .bat si lipiti codul de mai jos in el. Fisierul va fi folosit la Task Scheduler Action TAB',    
     'Update_Information' => "Fiecare actualizare lasa o inregistrare in sistem si poate fi vazuta aici. Foloseste Cron Job pentru a sterge automat inregistrarile actualizarilor la o perioada de timp.",
     'Run_Cron_Job_Update_Clear' => 'Stergerea Inregistrarii Actualizarilor',
     'App_Version' => 'Versiune Aplicatie',
     'Cleanup_Confirm' => "Sigur vrei să rulezi curatarea inregistrarilor si backup-urile?",
+    'Run_All_Cron_Jobs' => "Ruleaza toate Cron Job",
     'Run_Update_Logs_Cleanup' => "Ruleaza toate Cron Job",
     'New_Update_Available' => 'Exista o versiune noua de actualizare',
     'Download_Update_ZIP' => 'Descarca fisierul ZIP de actualizare',
@@ -313,6 +337,18 @@ return [
     'Update' => "Actualizare",
     'Updates' => "Actualizari",
     'Logs' => "Inregistrari",
-    'Registration_Information' => "Arata butonul de Inregistrare in Aplicatie",    
+    'Registration_Information' => "Arata butonul de Inregistrare in Aplicatie",
+    'Run' => 'Run',
+    'Run_All' => 'Run All',
+
+    //Email Logs
+    'Email_Logs' => 'Email Loguri',
+    'Email_To' => 'Email Catre',
+    'Subject' => 'Subiect',
+    'Sent_At' => 'Data trimis ',
+    'Run_Manually' => 'Ruleaza Cron Job Manual',
+    'Important' => 'Important',
+    'View_Item' => 'Vizualizeaza produsul',
+    'Check_Restore_Stock' => 'Va rugam sa verificati stocul si sa reaprovizionati daca este necesar.',
 
 ];

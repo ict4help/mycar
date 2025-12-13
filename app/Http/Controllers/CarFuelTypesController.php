@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\CarFuelType;
+use App\Models\CarGarage;
 use DB;
 use Auth;
 
@@ -64,7 +65,7 @@ class CarFuelTypesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarFuelType::findOrFail($id);
+        $request = CarFuelType::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -80,9 +81,30 @@ class CarFuelTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carfueltype = CarFuelType::findOrFail($id);
-        $carfueltype->delete();
+        $carfueltype = CarFuelType::mine()->findOrFail($id);
 
-        return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
+        // We get the id of the record based on the Expense fuel name
+        $cargaragefueltypeid = CarGarage::where('carfueltype', $carfueltype->id)->value('id');
+        // dd($cargaragefueltypeid);
+
+        if ($cargaragefueltypeid > 0) {
+            // If record exist means the CarGarage has the default fuel name and should be deleted until is changed
+            return redirect()->back()->with('error', __('general.Delete_Fuel_Default_CarGarage'));
+        }else{
+            
+            // We check the record where is the same fueltype in CarExpensesType then delete it
+            $expensetypes = CarExpenseType::where('fueltypecode', $carfueltype->id)->get();
+
+            foreach ($expensetypes as $expensetype) {
+                $expensetype = CarExpenseType::findOrFail($expensetype->id);
+                //dd($expensetype->id);
+                $expensetype->delete();
+            }
+
+            $carfueltype->delete();
+
+            /*return redirect()->route('carfueltype.index');*/
+            return redirect()->back()->with('success', __('general.Deleted_Successfully'));
+        }
     }
 }

@@ -14,19 +14,24 @@
 
                 <div class="col-sm-12 mb-4">
                     <label class="input-group mb-1" for="userRole">{{ __('general.Role') }}</label>
-                    <select class="form-select" name="role" id="userRole" aria-label="userRole" required>
+                    @if(Auth::user()->role == 'Admin')
+                    <select class="form-select" name="role" id="profileRole" aria-label="profileRole">
                         @php
                             $role2 = ['Admin', 'User'];
                         @endphp
                         @foreach ($role2 as $role1)
-                            <option value="{{ $role1 }}" {{ $user->role === $role1 ? 'selected' : '' }}>{{ __($role1) }}</option>
+                            <option value="{{ $role1 }}" {{ $user->role === $role1 ? 'selected' : '' }}>{{ __('general.' . $role1) }}</option>
                         @endforeach            
                     </select>
+                    @else
+                        <input type="text" name="role" value="{{ old('role', $user->role ?? '') }}" id="profileRole" class="form-control" aria-label="profileRole" readonly>
+                    @endif
                 </div>
 
                 <div class="col-sm-12 mb-4">
                     <label class="input-group mb-1" for="userStatus">{{ __('general.Status') }}</label>
-                    <select class="form-select" name="status" id="userStatus" aria-label="userStatus" required>
+                    @if(Auth::user()->role == 'Admin')
+                    <select class="form-select" name="status" id="profileStatus" aria-label="profileStatus">
                         @php
                             $status2 = ['Enabled', 'Disabled'];
                         @endphp
@@ -34,6 +39,9 @@
                             <option value="{{ $status1 }}" {{ $user->status === $status1 ? 'selected' : '' }}>{{ __('general.' . $status1) }}</option>
                         @endforeach            
                     </select>
+                    @else
+                        <input type="text" name="status" value="{{ old('status', $user->status ?? '') }}" id="profileStatus" class="form-control" aria-label="profileStatus" readonly>
+                    @endif
                 </div>
 
                 <div class="col-sm-12 mb-4">
@@ -59,8 +67,8 @@
             </div>
         </div>
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
-            <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
-            <!-- <a href="{{ route('user.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
+            <a href="{{ url()->previous() }}" class="btn btn-sm btn-secondary">{{ __('general.BACK') }}</a>
+            <a href="{{ route('home') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
         </form>
     </div>
 </div>

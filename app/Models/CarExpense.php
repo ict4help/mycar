@@ -16,13 +16,33 @@ class CarExpense extends Model
     use HasFactory;
 
     protected $table = 'car_expenses';
-    protected $fillable = ['carid', 'shopname', 'shopdate', 'carodometer', 'carodometertype', 'expensestype', 'currency', 'expensescost', 'expensesnote', 'created_by', 'updated_by'];
+    protected $fillable = ['carid', 'shopname', 'shopdate', 'carodometer', 'carodometertype', 'expensestype', 'expensesqty', 'tankfull', 'currency', 'expensescost', 'expensesnote', 'created_by', 'updated_by'];
 
     public static function boot()
     {
         parent::boot();
 
         CarExpense::observe(new \App\Observers\UserActionsObserver);
+    }
+
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
+    public function scopeFullTank($query)
+    {
+        return $query->where('tankfull', 'YES');
+    }
+
+    public function scopeFuel($query)
+    {
+        return $query->where('expensestype', CarGarage::mine()->default()->value('carfueltype'));
+    }
+
+    public function scopeForCar($query, $carId)
+    {
+        return $query->where('carid', $carId);
     }
 
     public function carGarage()

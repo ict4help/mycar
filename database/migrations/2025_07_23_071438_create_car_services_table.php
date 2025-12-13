@@ -13,17 +13,17 @@ return new class extends Migration
     {
         Schema::create('car_services', function (Blueprint $table) {
             $table->id();
-            $table->string('carid', 4);
+            $table->unsignedInteger('carid');
             $table->string('shopname', 45);
             $table->string('servicedate', 10);
-            $table->integer('carodometer')->unsigned();
-            $table->string('carodometertype', 4);
-            $table->string('servicetype', 4);
-            $table->string('currency', 4);
+            $table->unsignedInteger('carodometer');
+            $table->unsignedInteger('carodometertype');
+            $table->unsignedInteger('servicetype');
+            $table->unsignedInteger('currency');
             $table->decimal('servicecost', 15, 2);
             $table->text('servicenote')->nullable();
-            $table->string('created_by', 4);
-            $table->string('updated_by', 4)->nullable(); 
+            $table->unsignedInteger('created_by');
+            $table->unsignedInteger('updated_by')->nullable(); 
             $table->timestamps();
         });
     }

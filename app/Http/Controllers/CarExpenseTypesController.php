@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
 use App\Models\CarExpenseType;
+use App\Models\CarFuelType;
+use App\Models\CarGarage;
 use DB;
 use Auth;
 
@@ -53,7 +55,7 @@ class CarExpenseTypesController extends Controller
     public function show(string $id)
     {
         //
-        $carexpensetype = CarExpenseType::findOrFail($id);
+        $carexpensetype = CarExpenseType::mine()->findOrFail($id);
 
         return view('car/carexpensetype.show', compact('carexpensetype'));
     }
@@ -64,7 +66,7 @@ class CarExpenseTypesController extends Controller
     public function edit(string $id)
     {
         //
-        $carexpensetype = CarExpenseType::findOrFail($id);
+        $carexpensetype = CarExpenseType::mine()->findOrFail($id);
 
         return view('car/carexpensetype.edit', compact('carexpensetype'));
     }
@@ -75,7 +77,7 @@ class CarExpenseTypesController extends Controller
     public function update(Request $request, string $id)
     {
         //
-        $request = CarExpenseType::findOrFail($id);
+        $request = CarExpenseType::mine()->findOrFail($id);
         
         $request->name = Request::get('name');
         $request->updated_by = Auth::user()->id;
@@ -91,11 +93,25 @@ class CarExpenseTypesController extends Controller
     public function destroy(string $id)
     {
         //
-        $carexpensetype = CarExpenseType::findOrFail($id);
-        $carexpensetype->delete();
+        $carexpensetype = CarExpenseType::mine()->findOrFail($id);
 
-        /*return redirect()->route('carexpensetype.index');*/
-        return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
+        // We get the name of fuel based on Expenses and FuelType Models
+        $carfueltypeid = CarFuelType::where('id', $carexpensetype->fueltypecode)->value('id');
+
+        // We get the id of the record based on the Expense fuel name
+        $cargaragefueltypeid = CarGarage::where('carfueltype', $carfueltypeid)->value('id');
+        // dd($cargaragefueltypeid);
+
+        if ($cargaragefueltypeid > 0) {
+
+            // If record exist means the CarGarage has the default fuel id and should be chnaged before delete it
+            return redirect()->back()->with('error', __('general.Delete_Fuel_Default_CarGarage'));
+        }else{
+            $carexpensetype->delete();
+
+            /*return redirect()->route('carexpensetype.index');*/
+            return redirect()->back()->with('success', __('general.Deleted_Successfully')); //we use this for the modal in Type
+        }        
     }
 
     /**
@@ -105,12 +121,12 @@ class CarExpenseTypesController extends Controller
      */
     public function massDestroy(Request $request)
     {
-        if (Request::get('ids')) {
+        /*if (Request::get('ids')) {
             $entries = CarExpenseType::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();
             }
-        }
+        }*/
     }
 }

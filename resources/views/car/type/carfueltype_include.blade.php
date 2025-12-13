@@ -8,7 +8,7 @@
             <form enctype="multipart/form-data" method="POST" action="{{ route('carfueltype.store') }}" style="display: inline;">
             @csrf
                 <div class="mb-1 form-group">
-                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
+                    <input type="text" name="name" maxlength="45" value="{{ old('name') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.Car_Fuel_Type_Placeholder') }}" required>
                 </div>
                 <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             </form>
@@ -49,7 +49,7 @@
                                             <div class="modal-body">
                                                 <div class="mb-1 form-group">
                                                     <label class="input-group mb-1" for="name">{{ __('general.Car_Fuel_Type') }}</label>
-                                                    <input type="text" name="name" maxlength="45" value="{{ old('name', $carfueltype->name ?? '') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.New_Placeholder') }}" required>
+                                                    <input type="text" name="name" maxlength="45" value="{{ old('name', $carfueltype->name ?? '') }}" id="name" class="form-control" aria-label="name" placeholder="{{ __('general.Car_Fuel_Type_Placeholder') }}" required>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">

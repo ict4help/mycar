@@ -25,6 +25,11 @@ class CarService extends Model
         CarService::observe(new \App\Observers\UserActionsObserver);
     }
 
+    public function scopeMine($query)
+    {
+        return $query->where('created_by', auth()->id());
+    }
+
     public function carGarage()
     {
         return $this->belongsTo(CarGarage::class, 'carid');
