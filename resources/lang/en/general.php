@@ -133,7 +133,7 @@ return [
     'QTY_Fuel_Used' => 'QTY Fuel Used',
     'Distance' => 'Distance',
     'No_Fuel_Record' => 'No records to calculate fuel consumption.',
-    'No_Fuel_Record_Small' => 'Add at least two entries on Expenses and select TankFull = DA.',
+    'No_Fuel_Record_Small' => 'Add at least two entries on Expenses and select TankFull = YES.',
 
     //Profile
     'Profile' => 'Profile',
@@ -195,7 +195,7 @@ return [
     'Car_Fuel_Type' => 'Fuel Type',
     'Car_Fuel_Unit' => 'Fuel Unit',
     'Car_Tank_Capacity' => 'Tank Capacity',
-    'Car_Picture' => 'Car Picture (< 2MB extension allowed: jpg,jpeg,png)',
+    'Car_Picture' => 'Car Picture (< 1MB extension allowed: jpg,jpeg,png)',
     'Car_Document' => 'Car Document (< 1MB extension allowed: txt,pdf)',
     'Car_Image_Path' => 'Car Images',
     'Car_Document_Path' => 'Car Documents',
@@ -209,6 +209,8 @@ return [
     'Make_Car_Default_Text' => 'Make Default & Show in Dashboard as Main Car',
     'Made_Default' => 'Made the Car as Default',
     'Drag_Car_Text' => 'Drag a car in front of the first one to make it default',
+    'Make_Car_Default_Info' => 'Make one Car as Default',
+    'Deleted_Car_Default_Prohibited' => 'Delete picture is Prohibited since is selected as Default. Please drag other picture in front of this one to mark it as Default, then can you can delete it!',
 
     //Car Expense
     'Expenses' => 'Expenses',
@@ -262,7 +264,7 @@ return [
 
     //FuelType
     'Car_Fuel_Type' => 'Fuel Type',
-    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Gasolin, LPG, Other...',
+    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Gasoline, LPG, Other...',
     'Delete_Fuel_Default_CarGarage' => 'Delete is not allowed since one of your cars has under Fuel Type option this name. Please, change it then delete it.',
 
     //FuelUnit
@@ -339,6 +341,7 @@ return [
     'Registration_Information' => "Show the Registration button",
     'Run' => 'Run',
     'Run_All' => 'Run All',
+    'Cleanup_Logs' => 'Cleanup Logs',
 
     //Email Logs
     'Email_Logs' => 'Email Logs',

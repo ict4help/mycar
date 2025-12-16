@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
-use App\Http\Requests\StoreCarLocationRequest;
-use App\Http\Requests\UpdateCarLocationRequest;
 use App\Models\CarLocation;
 use DB;
 use Auth;
@@ -37,7 +35,7 @@ class CarLocationsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCarLocationRequest $request)
+    public function store(Request $request)
     {
         //
         $request = new CarLocation;

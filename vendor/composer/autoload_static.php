@@ -651,6 +651,7 @@ class ComposerStaticInit2ea1303d62510f6a93f18802869fac14
         'App\\Models\\CarGarage' => __DIR__ . '/../..' . '/app/Models/CarGarage.php',
         'App\\Models\\CarLocation' => __DIR__ . '/../..' . '/app/Models/CarLocation.php',
         'App\\Models\\CarOdometerType' => __DIR__ . '/../..' . '/app/Models/CarOdometerType.php',
+        'App\\Models\\CarPic' => __DIR__ . '/../..' . '/app/Models/CarPic.php',
         'App\\Models\\CarService' => __DIR__ . '/../..' . '/app/Models/CarService.php',
         'App\\Models\\CarServiceType' => __DIR__ . '/../..' . '/app/Models/CarServiceType.php',
         'App\\Models\\CarShop' => __DIR__ . '/../..' . '/app/Models/CarShop.php',

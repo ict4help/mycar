@@ -41,11 +41,14 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
-                <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
+                    <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carodometerTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -54,27 +57,36 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="currencyType">{{ __('general.Currency') }}</label>
-                <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($currencies as $currency) <option value="{{ $currency->id }}">{{ $currency->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="currencyType">{{ __('general.Currency') }}</label>
+                    <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($currencies as $currency) <option value="{{ $currency->id }}">{{ $currency->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carCurrencyTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="currencyType">{{ __('general.Car_Fuel_Type') }}</label>
-                <select class="form-select" name="carfueltype" id="currencyType" aria-label="currencyType" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($carfueltypes as $carfueltype) <option value="{{ $carfueltype->id }}">{{ $carfueltype->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="fuelType">{{ __('general.Car_Fuel_Type') }}</label>
+                    <select class="form-select" name="carfueltype" id="fuelType" aria-label="fuelType" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($carfueltypes as $carfueltype) <option value="{{ $carfueltype->id }}">{{ $carfueltype->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carFuelTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carfuelUnit">{{ __('general.Car_Fuel_Unit') }}</label>
-                <select class="form-select" name="carfuelunit" id="carfuelUnit" aria-label="carfuelUnit" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($carfuelunits as $carfuelunit) <option value="{{ $carfuelunit->id }}">{{ $carfuelunit->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <label class="input-group mb-1" for="carfuelUnit">{{ __('general.Car_Fuel_Unit') }}</label>
+                    <select class="form-select" name="carfuelunit" id="carfuelUnit" aria-label="carfuelUnit" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($carfuelunits as $carfuelunit) <option value="{{ $carfuelunit->id }}">{{ $carfuelunit->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carfuelUnitModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -84,12 +96,12 @@
 
             <div class="col-sm-5 mb-4">
                 <label class="input-group mb-1" for="carPicture">{{ __('general.Car_Picture') }}</label>
-                <input type="file" name="carpicture" accept=".jpg,.jpeg,.png,.pdf" value="{{ old('carpicture') }}" id="carPicture" class="form-control" aria-label="carPicture">
+                <input type="file" name="carpicture" accept=".jpg,.jpeg,.png" value="{{ old('carpicture') }}" id="carPicture" class="form-control" aria-label="carPicture">
             </div>
 
             <div class="col-sm-5 mb-4">
                 <label class="input-group mb-1" for="carDocument">{{ __('general.Car_Document') }}</label>
-                <input type="file" name="cardocument" accept=".txt" value="{{ old('cardocument') }}" id="carDocument" class="form-control" aria-label="carDocument">
+                <input type="file" name="cardocument" accept=".txt,.pdf" value="{{ old('cardocument') }}" id="carDocument" class="form-control" aria-label="carDocument">
             </div>
 
             <div class="col-sm-12 mb-4">
@@ -102,6 +114,9 @@
         <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('cargarage.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    @include('car.cargarage.odometertype_modal')
+    @include('car.cargarage.currencytype_modal')
+    @include('car.cargarage.fueltype_modal')
+    @include('car.cargarage.fuelunit_modal')
 </div>
 @stop

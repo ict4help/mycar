@@ -196,7 +196,7 @@ return [
     'Car_Fuel_Type' => 'Tipul de combustibil',
     'Car_Fuel_Unit' => 'UM combustibil',
     'Car_Tank_Capacity' => 'Capacitate rezervor',
-    'Car_Picture' => 'Foto masina (< 2MB extensie: jpg,jpeg,png)',
+    'Car_Picture' => 'Foto masina (< 1MB extensie: jpg,jpeg,png)',
     'Car_Document' => 'Documente masina (< 1MB extensie: txt,pdf)',
     'Car_Image_Path' => 'Pozele masinii',
     'Car_Document_Path' => 'Documentele masinii',
@@ -210,6 +210,8 @@ return [
     'Make_Car_Default_Text' => 'Seteaza ca Implicit pentru a aparea in Pagina Principala.',
     'Made_Default' => 'Masina a fost setata ca Principala.',
     'Drag_Car_Text' => 'Trageti o masina in fata primei pentru a o face implicita',
+    'Make_Car_Default_Info' => 'Puneti o masina ca implicita',
+    'Deleted_Car_Default_Prohibited' => 'Nu se poate sterge poza deoarece este selectata ca Implicita. Trageti alta poza in dreptul acesteia pentru a o face Implicita, dupa care o puteti sterge!',
 
     //Car Expense
     'Expenses' => 'Cheltuieli',
@@ -340,6 +342,7 @@ return [
     'Registration_Information' => "Arata butonul de Inregistrare in Aplicatie",
     'Run' => 'Run',
     'Run_All' => 'Run All',
+    'Cleanup_Logs' => 'Sterge Inregistrarile',
 
     //Email Logs
     'Email_Logs' => 'Email Loguri',

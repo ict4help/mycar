@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('action');
             $table->string('app_table');
-            $table->string('app_name');
             $table->string('app_record_id');
             $table->string('ip');
             $table->string('user_id');

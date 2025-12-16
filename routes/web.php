@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\InstallationsController;
+use App\Http\Controllers\HomesController;
+use App\Http\Controllers\DashboardsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\CarGaragesController;
@@ -35,7 +38,7 @@ use Illuminate\Support\Facades\Route;
     return view('welcome');
 });*/
 
-Route::get('/home', [App\Http\Controllers\HomesController::class, 'index'])->name('home');
+Route::get('/home', [HomesController::class, 'index'])->name('home');
 // Route::get('/', [App\Http\Controllers\HomesController::class, 'index'])->name('home');
 
 Route::post('/language-switch', [LanguageController::class, 'languageSwitch'])->name('language.switch');
@@ -43,13 +46,13 @@ Route::get('/getLogo/{file}', 'App\Http\Controllers\FilesController@getLogo')->n
 Route::get('/getIcon/{file}', 'App\Http\Controllers\FilesController@getIcon')->name('getIcon');
 
 Route::prefix('install')->group(function() {
-    Route::get('/', [App\Http\Controllers\InstallationsController::class, 'welcome'])->name('install.welcome');
-    Route::get('/step', [App\Http\Controllers\InstallationsController::class, 'step'])->name('install.step');
-    Route::get('/step1', [App\Http\Controllers\InstallationsController::class, 'step1'])->name('install.step1');
-    Route::post('/saveStep1', [App\Http\Controllers\InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
-    Route::get('/step2', [App\Http\Controllers\InstallationsController::class, 'step2'])->name('install.step2');
-    Route::post('/runMigration', [App\Http\Controllers\InstallationsController::class, 'runMigration'])->name('install.runMigration');
-    Route::get('/done', [App\Http\Controllers\InstallationsController::class, 'step3'])->name('install.step3');
+    Route::get('/', [InstallationsController::class, 'welcome'])->name('install.welcome');
+    Route::get('/step', [InstallationsController::class, 'step'])->name('install.step');
+    Route::get('/step1', [InstallationsController::class, 'step1'])->name('install.step1');
+    Route::post('/saveStep1', [InstallationsController::class, 'saveStep1'])->name('install.saveStep1');
+    Route::get('/step2', [InstallationsController::class, 'step2'])->name('install.step2');
+    Route::post('/runMigration', [InstallationsController::class, 'runMigration'])->name('install.runMigration');
+    Route::get('/done', [InstallationsController::class, 'step3'])->name('install.step3');
 });
 
 /*Route::get('/dashboard', function () {
@@ -68,7 +71,7 @@ Route::middleware('auth')->group(function () {
 
     //Dashboard
     Route::resource('dashboard', 'App\Http\Controllers\DashboardsController');
-    Route::get('/', [App\Http\Controllers\DashboardsController::class, 'index'])->name('dashboard');
+    Route::get('/', [DashboardsController::class, 'index'])->name('dashboard');
 
     //User
     Route::resource('user', 'App\Http\Controllers\UsersController');
@@ -84,8 +87,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('cargarage', 'App\Http\Controllers\CarGaragesController');
     Route::post('cargarage_mass_destroy', [CarGaragesController::class, 'massDestroy'])->name('cargarage.mass_destroy');
     Route::get('/cargarage/{id}/copy', [CarGaragesController::class, 'copyCar'])->name('cargarage.copy');
-    Route::get('/cargarage/makedefault/{id}', [App\Http\Controllers\CarGaragesController::class, 'makeDefault'])->name('cargarage.makeDefault');
-    Route::post('/cargarage/dragdefault/{carid}/{docid}', [App\Http\Controllers\CarGaragesController::class, 'dragDefault'])->name('cargarage.dragDefault');
+    Route::get('/cargarage/makedefault/{id}', [CarGaragesController::class, 'makeDefault'])->name('cargarage.makeDefault');
+    Route::post('/cargarage/dragdefault/{carid}/{docid}', [CarGaragesController::class, 'dragDefault'])->name('cargarage.dragDefault');
+    Route::post('newodometertype', [CarGaragesController::class, 'cargarageOdometerTypeStore'])->name('cargarageOdometerType.store');
+    Route::post('newfueltype', [CarGaragesController::class, 'cargarageFuelType'])->name('cargarageFuelType.store');
+    Route::post('newfuelunit', [CarGaragesController::class, 'cargarageFuelUnit'])->name('cargarageFuelUnit.store');
+    Route::post('newcurrency', [CarGaragesController::class, 'cargarageCurrencyType'])->name('cargarageCurrencyType.store');
+    Route::delete('/cardoc/{id}', [CarGaragesController::class, 'deleteCarDoc'])->name('carDoc.delete');
+    Route::delete('/carpic/{id}', [CarGaragesController::class, 'deleteCarPic'])->name('carPic.delete');
 
     //Service
     Route::resource('carservice', 'App\Http\Controllers\CarServicesController');
@@ -134,11 +143,11 @@ Route::middleware('auth')->group(function () {
     //Settings
     Route::resource('setting', 'App\Http\Controllers\SettingsController');
     Route::post('setting_mass_destroy', [SettingsController::class, 'massDestroy'])->name('setting.mass_destroy');
-    Route::get('/license-check', [App\Http\Controllers\SettingsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
-    Route::post('/update/import', [App\Http\Controllers\SettingsController::class, 'importUpdate'])->name('update.import');
-    Route::get('/update/logs', [App\Http\Controllers\SettingsController::class, 'showUpdateLogs'])->name('update.logs');
-    Route::post('/run-update-cleanup', [\App\Http\Controllers\SettingsController::class, 'runCleanup'])->name('update.cleanup');
-    Route::get('/update/download', [\App\Http\Controllers\SettingsController::class, 'downloadZip'])->name('update.download');
+    Route::get('/license-check', [SettingsController::class, 'licenseCheck'])->name('license.check'); // For some reason license/check is not working
+    Route::post('/update/import', [SettingsController::class, 'importUpdate'])->name('update.import');
+    Route::get('/update/logs', [SettingsController::class, 'showUpdateLogs'])->name('update.logs');
+    Route::post('/run-update-cleanup', [SettingsController::class, 'runCleanup'])->name('update.cleanup');
+    Route::get('/update/download', [SettingsController::class, 'downloadZip'])->name('update.download');
 
     //Save or Get file
     Route::get('/uploadCar/{filename}', [FilesController::class, 'getCarImage'])->name('uploadCar.getCarImage');
@@ -162,6 +171,14 @@ Route::middleware('auth')->group(function () {
     })->middleware(['auth', 'verified'])->name('cronjoball');
 
     //Setting-Commands
+    Route::get('updatecleanup', function () {
+        if (Auth::user()->role == 'Admin') {
+            Artisan::call('run:updatecleanup');
+            return redirect()->back()->with('success', __('general.Completed_With_Success'));
+        }else{
+            return redirect()->back()->with('error', __('general.This_Command_Is_Prohibited'));
+        }
+    })->middleware(['auth', 'verified'])->name('updatecleanup');
     Route::get('artisancommands', function () {
         if (Auth::user()->role == 'Admin') {
             Artisan::call('run:artisancommands');

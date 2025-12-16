@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 //use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Request;
-use App\Http\Requests\StoreCarShopRequest;
-use App\Http\Requests\UpdateCarShopRequest;
 use App\Models\CarShop;
 use App\Models\CarLocation;
 use DB;

@@ -9,6 +9,7 @@ use App\Http\Requests\StoreCarGarageRequest;
 use App\Http\Requests\UpdateCarGarageRequest;
 use App\Models\CarGarage;
 use App\Models\CarDoc;
+use App\Models\CarPic;
 use App\Models\CarService;
 use App\Models\CarExpense;
 use App\Models\CarShop;
@@ -17,7 +18,6 @@ use App\Models\CarOdometerType;
 use App\Models\CarFuelType;
 use App\Models\CarFuelUnit;
 use App\Models\CarCurrencyType;
-
 use App\Http\Controllers\FilesController;
 use Illuminate\Support\Facades\Storage;
 use DB;
@@ -36,8 +36,11 @@ class CarGaragesController extends Controller
         //
         $count = CarGarage::mine()->count();
         $cargarages = CarGarage::mine()->orderBy('id', 'desc')->get();
+        $cargaragedefault = CarGarage::mine()->where('make_default', 'YES')->first();
+        $userCarsCount = CarGarage::mine()->count();
+        // dd($userCarsCount);
 
-        return view('car/cargarage.index', compact('cargarages', 'count'));
+        return view('car/cargarage.index', compact('count', 'cargarages', 'cargaragedefault', 'userCarsCount'));
     }
 
     /**
@@ -93,56 +96,7 @@ class CarGaragesController extends Controller
 
         $request->save();
 
-        $foldername = Request::get('carvin');
-        $vinlen = strlen($foldername);
-        $carid = CarGarage::orderBy('id', 'desc')->max('id');
-        //dd($foldername);
-
-        /*if (! file_exists(public_path('myfiles/uploads/Car') . '/' . $foldername)) {
-            mkdir(public_path('myfiles/uploads/Car') . '/' . $foldername, 0644);
-            mkdir(public_path('myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
-        }*/
-
-        $request = new CarDoc;
-
-        $request->carid = $carid;
-        $request->car_selection = '1';
-        $request->carpath = $foldername;
-        $request->created_by = Auth::user()->id;
-
-        $carpicture = request()->file('carpicture');
-        $cardocument = request()->file('cardocument');
-
-            if ($carpicture AND $cardocument) {
-                $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
-                $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
-                //dd($imagePath);
-                $validated ['carpicture'] = $imagePath;
-                $validated ['cardocument'] = $docPath;
-                $imageName = substr($imagePath, ++$vinlen, 44);
-                $docName = substr($docPath, $vinlen, 44);
-                //dd($imageName);
-                $request->carpicture = $imageName;
-                $request->cardocument = $docName;
-            }elseif ($carpicture) {
-                $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
-                //dd($imagePath);
-                $validated ['carpicture'] = $imagePath;
-                $imageName = substr($imagePath, ++$vinlen, 44);
-                //dd($imageName);
-                $request->carpicture = $imageName;
-            }elseif ($cardocument) {
-                $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
-                //dd($docPath);
-                $validated ['cardocument'] = $docPath;
-                $docName = substr($docPath, ++$vinlen, 45);
-                //dd($docName);
-                $request->cardocument = $docName;
-            }else{}
-
-        $request->save();
-
-        // We create automatically a record in ExpensesType to be used on comsum calculation in Dashboard
+        // We create automatically a record in ExpensesType to be used in Expenses-Create Menu and for comsum calculation in Dashboard. This data recorded in CarGarage are the default and used as references in other Menues and should be visible in other tables too.
         $carfueltypename = CarFuelType::where('id', $request->carfueltype)->value('name');
         $carexpensestypename = CarExpenseType::where('name', $carfueltypename)->where('created_by', Auth::user()->id)->value('name');
         // dd($carexpensestypename);
@@ -157,6 +111,58 @@ class CarGaragesController extends Controller
             ]);
         }
 
+        $foldername = Request::get('carvin');
+        $vinlen = strlen($foldername);
+        $carid = CarGarage::orderBy('id', 'desc')->max('id');
+        //dd($foldername);
+
+        /*if (! file_exists(public_path('myfiles/uploads/Car') . '/' . $foldername)) {
+            mkdir(public_path('myfiles/uploads/Car') . '/' . $foldername, 0644);
+            mkdir(public_path('myfiles/uploads/Car/thumb') . '/' . $foldername, 0644);
+        }*/
+
+        /*Insert Car picture*/
+        $request = new CarPic;
+        $request->carid = $carid;
+        $request->car_selection = '1';
+        $request->carpath = $foldername;
+        $request->created_by = Auth::user()->id;
+        $carpicture = request()->file('carpicture');
+        if ($carpicture) {
+            $validated = request()->validate(
+                [
+                    'carpicture' => 'file|mimes:jpg,jpeg,png|max:1024',
+                ]
+            );
+            $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
+            //dd($imagePath);
+            $validated ['carpicture'] = $imagePath;
+            $imageName = substr($imagePath, ++$vinlen, 44);
+            //dd($imageName);
+            $request->carpicture = $imageName;
+        }
+        $request->save();
+
+        /*Insert Car document*/
+        $request = new CarDoc;
+        $request->carid = $carid;
+        $request->carpath = $foldername;
+        $request->created_by = Auth::user()->id;
+        $cardocument = request()->file('cardocument');
+        if ($cardocument) {
+            $validated = request()->validate(
+                [
+                    'cardocument' => 'file|mimes:txt,pdf|max:1024',
+                ]
+            );
+            $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
+            //dd($imagePath);
+            $validated ['cardocument'] = $docPath;
+            $docName = substr($docPath, $vinlen, 44);
+            $request->cardocument = $docName;
+        }
+        $request->save();
+
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Register_Successfully'));
         //return redirect()->back()->with('success', 'The Car was successfully registered!');
     }
@@ -169,11 +175,13 @@ class CarGaragesController extends Controller
         //
         $cargarage = CarGarage::mine()->findOrFail($id);
 
-        $mycarpath = CarDoc::where('carid', $id)->orderBy('id', 'desc')->value('carpath');
-        $carpicture = CarDoc::where('carid', $id)->where('car_selection', 1)->orderBy('id', 'desc')->value('carpicture');
-        $cardocpics = CarDoc::where('carid', $id)->get()->sortByDesc('car_selection');
+        $mycarpath = CarPic::where('carid', $id)->orderBy('id', 'desc')->value('carpath');
+        $carpicture = CarPic::where('carid', $id)->where('car_selection', 1)->orderBy('id', 'desc')->value('carpicture');     
+        $carpics = CarPic::where('carid', $id)->get()->sortByDesc('car_selection');
+        $cardocs = CarDoc::where('carid', $id)->orderBy('id', 'desc')->get();
+        // dd($cardocs);
 
-        return view('car/cargarage.show', compact('cargarage', 'carpicture', 'cardocpics'));
+        return view('car/cargarage.show', compact('cargarage', 'carpicture', 'carpics', 'cardocs'));
     }
 
     /**
@@ -216,6 +224,21 @@ class CarGaragesController extends Controller
 
         $request->save();
 
+        // We create automatically a record in ExpensesType to be used in Expenses-Create Menu and for comsum calculation in Dashboard. This data recorded in CarGarage are the default and used as references in other Menues and should be visible in other tables too.
+        $carfueltypename = CarFuelType::where('id', $request->carfueltype)->value('name');
+        $carexpensestypename = CarExpenseType::where('name', $carfueltypename)->where('created_by', Auth::user()->id)->value('name');
+        // dd($carexpensestypename);
+
+        if ($carexpensestypename) {
+            // We don't add record since already exist
+        }else{
+            CarExpenseType::create([
+                'fueltypecode' => $request->carfueltype,
+                'name' => $carfueltypename,
+                'created_by' => Auth::user()->id,
+            ]);
+        }
+
         $foldername = Request::get('carvin');
         $vinlen = strlen($foldername);
         $carid = CarGarage::orderBy('id', 'desc')->max('id');
@@ -231,67 +254,34 @@ class CarGaragesController extends Controller
         $cardocument = request()->file('cardocument');
         //dd($cardocument);
 
-            if ($carpicture AND $cardocument) {
-                $validated = request()->validate(
-                    [
-                        'carpicture' => 'file|mimes:jpg,jpeg,png|max:2048',
-                        'cardocument' => 'file|mimes:txt,pdf|max:1024',
-                    ]
-                );
-                $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
-                $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
-                //dd($docPath);
-                $validated ['carpicture'] = $imagePath;
-                $validated ['cardocument'] = $docPath;
-                $imageName = substr($imagePath, ++$vinlen, 44);
-                $docName = substr($docPath, $vinlen, 44);
-                //dd($imageName);
-                $carpicture1 = $imageName;
-                $cardocument1 = $docName;
-                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed as preview on cargarage SHOW page
-                DB::insert('INSERT INTO car_docs (carid, car_selection, carpath, carpicture, cardocument, created_by) VALUES (?, ?, ?, ?, ?, ?)', array($id, $carselection, $foldername, $carpicture1, $cardocument1, $created_by));
-            }elseif ($carpicture) {
-                $validated = request()->validate(
-                    [
-                        'carpicture' => 'file|mimes:jpg,jpeg,png|max:2048',
-                    ]
-                );
-                $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
-                //dd($imagePath);
-                $validated ['carpicture'] = $imagePath;
-                $imageName = substr($imagePath, ++$vinlen, 44);
-                //dd($imageName);
-                $carpicture1 = $imageName;
-                DB::table('car_docs')->where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed as preview on cargarage SHOW page
-                DB::insert('INSERT INTO car_docs (carid, car_selection, carpath, carpicture, created_by) VALUES (?, ?, ?, ?, ?)', array($id, $carselection, $foldername, $carpicture1, $created_by));
-            }elseif ($cardocument) {
-                $validated = request()->validate(
-                    [
-                        'cardocument' => 'file|mimes:txt,pdf|max:1024',
-                    ]
-                );
-                $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
-                //dd($docPath);
-                $validated ['cardocument'] = $docPath;
-                $docName = substr($docPath, ++$vinlen, 45);
-                //dd($docName);
-                $cardocument1 = $docName;
-                DB::insert('INSERT INTO car_docs (carid, carpath, cardocument, created_by) VALUES (?, ?, ?, ?)', array($id, $foldername, $cardocument1, $created_by));
-            }else{}
+        if ($carpicture) {
+            $validated = request()->validate(
+                [
+                    'carpicture' => 'file|mimes:jpg,jpeg,png|max:1024',
+                ]
+            );
+            $imagePath = request()->file('carpicture')->store($foldername, 'publiclocalcarpath');
+            //dd($imagePath);
+            $validated ['carpicture'] = $imagePath;
+            $imageName = substr($imagePath, ++$vinlen, 44);
+            //dd($imageName);
+            $carpicture1 = $imageName;
+            CarPic::where('carid', $id)->update(['car_selection' => '0']); // We use car_selection to make it as default. If is 1 then is showed as preview on cargarage SHOW page
+            DB::insert('INSERT INTO car_pics (carid, car_selection, carpath, carpicture, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)', array($id, $carselection, $foldername, $carpicture1, $created_by, now()));
+        }
 
-        // We create automatically a record in ExpensesType to be used on comsum calculation in Dashboard
-        $carfueltypename = CarFuelType::where('id', $request->carfueltype)->value('name');
-        $carexpensestypename = CarExpenseType::where('name', $carfueltypename)->where('created_by', Auth::user()->id)->value('name');
-        // dd($carexpensestypename);
-
-        if ($carexpensestypename) {
-            // We don't add record since already exist
-        }else{
-            CarExpenseType::create([
-                'fueltypecode' => $request->carfueltype,
-                'name' => $carfueltypename,
-                'created_by' => Auth::user()->id,
-            ]);
+        if ($cardocument) {
+            $validated = request()->validate(
+                [
+                    'cardocument' => 'file|mimes:txt,pdf|max:1024',
+                ]
+            );
+            $docPath = request()->file('cardocument')->store($foldername, 'publiclocalcarpath');
+            //dd($docPath);
+            $validated ['cardocument'] = $docPath;
+            $docName = substr($docPath, ++$vinlen, 44);
+            $cardocument1 = $docName;
+            DB::insert('INSERT INTO car_docs (carid, carpath, cardocument, created_by, created_at) VALUES (?, ?, ?, ?, ?)', array($id, $foldername, $cardocument1, $created_by, now()));
         }
 
         return redirect()->route('cargarage.index')->with('success', __('general.Car_Updated_Successfully'));
@@ -327,26 +317,16 @@ class CarGaragesController extends Controller
     public function dragDefault(Request $request, string $carid, string $docid)
     {
         $userId = auth()->id();
+        // dd($docid);
 
-        //dd($docid);
-
-        // Optionally check that this doc belongs to a car owned by the user
-        $doc = CarDoc::where('id', $docid)->where('carid', $carid)->firstOrFail();
+        // Optionally check that this pic belongs to a car owned by the user
+        $pic = CarPic::where('id', $docid)->where('carid', $carid)->firstOrFail();
 
         // Reset all car_selection for that car to 0
-        CarDoc::where('carid', $carid)->update(['car_selection' => '0']);
+        CarPic::where('carid', $carid)->update(['car_selection' => '0']);
 
-        // Set dragged CarDoc to default
-        CarDoc::where('id', $docid)->update(['car_selection' => '1']);
-
-        // Set this one as selected
-        /*$doc->car_selection = 1;
-        $doc->save();*/
-
-        /*return response()->json([
-            'status' => 'success',
-            'message' => 'CarDoc set as default.'
-        ]);*/
+        // Set dragged CarPic to default
+        CarPic::where('id', $docid)->update(['car_selection' => '1']);
 
         return redirect()->route('cargarage.index')->with('success', __('general.Made_Default'));
     }
@@ -399,10 +379,21 @@ class CarGaragesController extends Controller
     {
         //
         $request = CarGarage::mine()->findOrFail($id);
+        $carpic = CarPic::where('carid', $id)->first();
         $cardoc = CarDoc::where('carid', $id)->first();
 
+        if ($carpic) {
+            // $folderPath = public_path('/myfiles/uploads/Car/' . $carpic->carpath);
+            $folderPath = Storage::disk('publiclocalcarpath')->path($carpic->carpath);
+
+            if (File::exists($folderPath)) {
+                File::deleteDirectory($folderPath);
+            }
+        }
+
         if ($cardoc) {
-            $folderPath = public_path('/myfiles/uploads/Car/' . $cardoc->carpath);
+            // $folderPath = public_path('/myfiles/uploads/Car/' . $cardoc->carpath);
+            $folderPath = Storage::disk('publiclocalcarpath')->path($cardoc->carpath);
 
             if (File::exists($folderPath)) {
                 File::deleteDirectory($folderPath);
@@ -411,6 +402,7 @@ class CarGaragesController extends Controller
 
         // List all related models to delete by carid
         $relatedModels = [
+            CarPic::class,
             CarDoc::class,
             CarExpense::class,
             CarService::class,
@@ -434,12 +426,121 @@ class CarGaragesController extends Controller
      */
     public function massDestroy(Request $request)
     {
-        if (Request::get('ids')) {
+        /*if (Request::get('ids')) {
             $entries = CarGarage::whereIn('id', Request::get('ids'))->get();
 
             foreach ($entries as $entry) {
                 $entry->delete();
             }
+        }*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function cargarageOdometerTypeStore(Request $request)
+    {
+        //
+        $name = Request::get('name');
+        $createdby = Auth::user()->id;
+
+        CarOdometerType::orderBy('id', 'desc')->insert(['name' => $name, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function cargarageFuelType(Request $request)
+    {
+        //
+        $name = Request::get('name');
+        $createdby = Auth::user()->id;
+
+        CarFuelType::orderBy('id', 'desc')->insert(['name' => $name, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function cargarageFuelUnit(Request $request)
+    {
+        //
+        $name = Request::get('name');
+        $createdby = Auth::user()->id;
+
+        CarFuelUnit::orderBy('id', 'desc')->insert(['name' => $name, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function cargarageCurrencyType(Request $request)
+    {
+        //
+        $symbol = Request::get('symbol');
+        $name = Request::get('name');
+        $createdby = Auth::user()->id;
+
+        CarCurrencyType::orderBy('id', 'desc')->insert(['symbol' => $symbol, 'name' => $name, 'created_by' => $createdby]);
+
+        return back();
+        /*return redirect()->route('item.create');*/
+    }
+
+    public function deleteCarDoc($id)
+    {
+        $doc = CarDoc::where('id', $id)
+            ->where('created_by', Auth::id())
+            ->firstOrFail();
+
+        $filename = basename($doc->cardocument);
+
+        // $path = './public/myfiles/uploads/Car/' . $doc->carpath . '/' . $filename;
+        $path = Storage::disk('publiclocalcarpath')->path($doc->carpath . '/' . $filename);
+
+        // delete file
+        if (file_exists($path)) {
+            unlink($path);
         }
+
+        // delete DB record
+        $doc->delete();
+
+        return back()->with('success', __('general.Deleted_Successfully'));
+    }
+
+    public function deleteCarPic($id)
+    {
+        $pic = CarPic::where('id', $id)
+            ->where('created_by', Auth::id())
+            ->firstOrFail();        
+
+        $filename = basename($pic->carpicture);
+        // $path = './public/myfiles/uploads/Car/' . $pic->carpath . '/' . $filename;
+        $path = Storage::disk('publiclocalcarpath')->path($pic->carpath . '/' . $filename);
+        // dd($path);
+
+        if ($pic->car_selection == 1) {
+            return back()->with('error', __('general.Deleted_Car_Default_Prohibited'));
+        }
+
+        // Delete file from storage
+        if (file_exists($path)) {
+            unlink($path);
+        }
+
+        // Delete DB record
+        $pic->delete();
+
+        return back()->with('success', __('general.Deleted_Successfully'));
     }
 }

@@ -16,7 +16,7 @@ trait FileUploadTrait
         $validated = request()->validate(
             [
                 //'cartankcapacity' => 'required',
-                'carpicture' => 'file|mimes:jpg,jpeg,png,gif|max:2048',
+                'carpicture' => 'file|mimes:jpg,jpeg,png,gif|max:1024',
                 'cardocument' => 'file|mimes:txt,pdf,png,gif|max:1024',
                 //'carpicture' => 'image',
             ]

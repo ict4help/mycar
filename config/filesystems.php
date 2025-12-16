@@ -56,10 +56,50 @@ return [
             'throw' => false,
         ],
 
-        'publiclocalcarpath' => [
+        /*'publiclocalcarpath' => [
             'driver' => 'local',
             'root' => public_path('myfiles/uploads/Car'),
             'url' => env('APP_URL') . '/myfiles/uploads/Car',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'publiclocallogopath' => [
+            'driver' => 'local',
+            'root' => public_path('myfiles/uploads/logo'),
+            'url' => env('APP_URL') . '/myfiles/uploads/logo',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'publiclocaliconspath' => [
+            'driver' => 'local',
+            'root' => public_path('myfiles/uploads/icons'),
+            'url' => env('APP_URL') . '/myfiles/uploads/icons',
+            'visibility' => 'public',
+            'throw' => false,
+        ],*/
+
+        'publiclocalcarpath' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/uploads/Car'),
+            'url' => env('APP_URL') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'publiclocallogopath' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/uploads/logo'),
+            'url' => env('APP_URL') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'publiclocaliconspath' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/uploads/icons'),
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
             'throw' => false,
         ],

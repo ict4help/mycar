@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-<?php use App\Models\CarDoc; ?>
+@php
+use App\Models\CarPic;
+@endphp
 
 <title>{{ __('general.Car_Garage') }}</title>
 
@@ -17,12 +19,19 @@
             </button>
         </div><hr>
 
+        <!-- if $cargaragedefault return no data (null) then a car should be made as default -->
+        @if(!$cargaragedefault && $userCarsCount > 0)
+            <div class="col-md-12 bg-danger text-white text-center mb-2">
+                {{ __('general.Make_Car_Default_Info') }}
+            </div>
+        @endif
+
         <div class="row justify-content-sm-center">
             @if (count($cargarages) > 0)
                 @foreach ($cargarages as $cargarage)
                     <?php
-                    $carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
-                    $carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
+                    $carpath = CarPic::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
+                    $carpicture = CarPic::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
                     ?>
                     <div class="col-md-3">
                         <div class="card shadow mb-4 shadow-lg">

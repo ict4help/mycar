@@ -3,7 +3,7 @@
 @section('content')
 
 @php 
-use App\Models\CarDoc;
+use App\Models\CarPic;
 @endphp
 
 <title>{{ __('general.Dashboard') }}</title>
@@ -34,8 +34,8 @@ use App\Models\CarDoc;
             @if (count($myDefaultCars) > 0)
                 @foreach ($myDefaultCars as $cargarage)
                 @php
-                    $carpath = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
-                    $carpicture = CarDoc::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
+                    $carpath = CarPic::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpath');
+                    $carpicture = CarPic::where('carid', $cargarage->id)->where('car_selection', 1)->value('carpicture');
                 @endphp
                 <img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="card-img-top rounded" alt="My Favourite Car"></img>
                 @endforeach
@@ -53,7 +53,7 @@ use App\Models\CarDoc;
         @else
             <div class="alert alert-info shadow-sm">
                 <i class="bi bi-exclamation-diamond"></i>
-                {{ __('general.No_Fuel_Record_Small') }}
+                {{ __('general.No_Fuel_Record') }}
                 <br>
                 <small>{{ __('general.No_Fuel_Record_Small') }}</b></small>
             </div>
@@ -79,7 +79,7 @@ use App\Models\CarDoc;
                 Welcome to MyCar!
             </div>
             <p>You logged as Admin.</p>
-            </n>Please, check the Menu and take care the Application!
+            </n>Please, check the Menu to handle the Application!
         </div>
     </div>
 @else

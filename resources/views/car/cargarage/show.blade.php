@@ -39,18 +39,30 @@
         <td>{!! $cargarage->cartankcapacity !!}</td></tr>
         <tr><th>{{__('general.Car_Image_Path') }}<p class="text-danger"><i>{{__('general.Drag_Car_Text') }}</i></p></th>
             <td>
-                <div class="d-flex flex-wrap gap-2 car-gallery" data-carid="{{ $cargarage->id }}">
-                    @foreach($cardocpics as $cardocpic)
+                <div class="d-flex flex-wrap flex-lg-nowrap gap-4 car-gallery" data-carid="{{ $cargarage->id }}">
+                    @foreach($carpics as $carpic)
                         <?php
-                            //$value1 = substr($cardocpic->carpicture, -44); // We remove the last 44 char and get the remained text
-                            $value1 = basename($cardocpic->carpicture); // This will return just the filename portion (e.g., myimage.jpg)
-                            // $value2 = strpos($value1, '.png') || strpos($value1, '.jpg') || strpos($value1, '.jpeg');
-                            $value2 = strpos($value1, '.png') !== false || strpos($value1, '.jpg') !== false || strpos($value1, '.jpeg') !== false;
+                            //$filenamepic  = substr($cardocpic->carpicture, -44); // We remove the last 44 char and get the remained text
+                            $filenamepic  = basename($carpic->carpicture); // This will return just the filenamepic portion (e.g., myimage.jpg)
+                            // $isImage = strpos($filenamepic , '.png') || strpos($filenamepic , '.jpg') || strpos($filenamepic , '.jpeg');
+                            $isImage = strpos($filenamepic , '.png') !== false || strpos($filenamepic , '.jpg') !== false || strpos($filenamepic , '.jpeg') !== false;
                         ?>
-                        @if($value2 !== false)
-                            <div class="d-flex flex-column align-items-center car-item" data-id="{{ $cardocpic->id }}">
-                                <img src="{{ route('getCarImage', [$value1]) }}" style="height: 4rem; width: 8rem; cursor: pointer;" class="img-thumbnail car-img" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="{{ route('getCarImage', [$value1]) }}">
-                                <a href="{{ route('getCarImage', [$value1]) }}" class="btn btn-sm mt-2" target="_blank">Download</a>
+                        @if($isImage)
+                            <div class="d-flex" data-id="{{ $carpic->id }}">
+                                <a href="{{ route('getCarImage', [$filenamepic ]) }}" class="btn btn-sm btn-outline-success mt-2" target="_blank"><i class="bi bi-download"></i></a>
+                                <img src="{{ route('getCarImage', [$filenamepic ]) }}" style="height: 4rem; width: 8rem; cursor: pointer;" class="img-thumbnail car-img" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="{{ route('getCarImage', [$filenamepic ]) }}">
+                                
+                                <!-- Delete -->
+                                <form action="{{ route('carPic.delete', $carpic->id) }}" 
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this image?');">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
                             </div>
                         @endif
                     @endforeach
@@ -69,17 +81,28 @@
         </tr>
         <tr><th>{{__('general.Car_Document_Path') }}</th>
             <td>
-                @foreach($cardocpics as $cardocpic)
-                    <?php 
-                        // $value1 = substr($cardocpic->cardocument, -44); // We remove the last 44 char and get the remained text
-                    $value1 = basename($cardocpic->cardocument); // This will return just the filename portion (e.g., myimage.jpg)
-                        // $value2 = strpos($value1, '.txt') || strpos($value1, '.pdf');
-                        $value2 = strpos($value1, '.txt') !== false || strpos($value1, '.pdf') !== false;
-                    ?>
-                    @if($value2 !== false)
-                        <a href="{{ route('getCarDoc',[$value1]) }}" class="btn btn-sm btn-outline-info" target="blank">Link{{$cardocpic->id}}</a>
+                <div class="d-flex flex-wrap flex-lg-nowrap gap-4">
+                @foreach($cardocs as $cardoc)
+                    @php 
+                        // $filenamedoc = substr($cardoc->cardocument, -44); // We remove the last 44 char and get the remained text
+                    $filenamedoc = basename($cardoc->cardocument); // This will return just the filenamedoc portion (e.g., myimage.jpg)
+                        // $isDoc = strpos($filenamedoc, '.txt') || strpos($filenamedoc, '.pdf');
+                        $isDoc = strpos($filenamedoc, '.txt') !== false || strpos($filenamedoc, '.pdf') !== false;
+                    @endphp
+                    @if($isDoc)
+                    <div class="d-flex">
+                        <a href="{{ route('getCarDoc',[$filenamedoc]) }}" class="btn btn-sm btn-outline-success" target="blank"><i class="bi bi-download border"></i>{{$cardoc->id}}</a>
+                        <!-- delete -->
+                        <form action="{{ route('carDoc.delete', $cardoc->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this file?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
                     @endif
                 @endforeach
+                </div>
             </td>
         </tr>
         <tr><th>{{__('general.Car_Note_Short') }}</th>
@@ -122,14 +145,14 @@
             animation: 150,
             onEnd: function (evt) {
                 const draggedEl = evt.item; // dragged element
-                const carDocId = draggedEl.getAttribute('data-id');
+                const carPicId = draggedEl.getAttribute('data-id');
 
-                if (!carDocId || !carid) {
-                    console.error('Missing carDocId or carid');
+                if (!carPicId || !carid) {
+                    console.error('Missing carPicId or carid');
                     return;
                 }
 
-                fetch(`${baseUrl}/cargarage/dragdefault/${carid}/${carDocId}`, {
+                fetch(`${baseUrl}/cargarage/dragdefault/${carid}/${carPicId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -142,7 +165,7 @@
                     return res.json();
                 })*/
                 .then(data => {
-                    console.log('Default CarDoc updated:', data);
+                    console.log('Default CarPic updated:', data);
                     setTimeout(() => location.reload(), 300); // reload after 300ms delay
                 })
                 .catch(err => console.error('Fetch error:', err));

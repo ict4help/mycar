@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Models\CarDoc;
+use App\Models\CarPic;
 use File;
 use DB;
 use Auth;
@@ -19,7 +21,8 @@ class FilesController extends Controller
 
     public function getCar($any)
     {
-        $fullPath = base_path("public/myfiles/uploads/Car/{$any}");
+        // $fullPath = base_path("public/myfiles/uploads/Car/{$any}");
+        $fullPath = Storage::disk('publiclocalcarpath')->path($any);
 
         if (!File::exists($fullPath)) {
             abort(404, 'File not found.');
@@ -34,7 +37,8 @@ class FilesController extends Controller
 
     public static function getLogo($filename) {
 
-        $path = './public/myfiles/uploads/logo/' .$filename;
+        // $path = './public/myfiles/uploads/logo/' .$filename;
+        $path = Storage::disk('publiclocallogopath')->path($filename);
         //dd($path);
 
         if (!file_exists($path)) {
@@ -49,7 +53,8 @@ class FilesController extends Controller
 
     public static function getIcon($filename) {
 
-        $path = './public/myfiles/uploads/icons/' .$filename;
+        // $path = './public/myfiles/uploads/icons/' .$filename;
+        $path = Storage::disk('publiclocaliconspath')->path($filename);
         //dd($path);
 
         if (!file_exists($path)) {
@@ -64,7 +69,8 @@ class FilesController extends Controller
 
     public static function getImagesBackground($filename) {
 
-        $path = './public/myfiles/uploads/logo/' .$filename;
+        // $path = './public/myfiles/uploads/logo/' .$filename;
+        $path = Storage::disk('publiclocallogopath')->path($filename);
         //dd($path);
 
         if (!file_exists($path)) {
@@ -79,9 +85,10 @@ class FilesController extends Controller
 
     public static function getCarImage($filename) {
 
-        $mycarimagepath = CarDoc::where('created_by', Auth()->user()->id)->where('carpicture', $filename)->orderBy('id', 'desc')->value('carpath');
+        $mycarimagepath = CarPic::where('created_by', Auth()->user()->id)->where('carpicture', $filename)->orderBy('id', 'desc')->value('carpath');
         //dd($mycarpicturepath);
-        $path = './public/myfiles/uploads/Car/' .$mycarimagepath .'/' .$filename;
+        // $path = './public/myfiles/uploads/Car/' .$mycarimagepath .'/' .$filename;
+        $path = Storage::disk('publiclocalcarpath')->path($mycarimagepath .'/' .$filename);
         //dd($path);
 
         //readfile($path); //this shows the pdf file encoded
@@ -93,7 +100,8 @@ class FilesController extends Controller
 
         $mycardocpath = CarDoc::where('created_by', Auth()->user()->id)->where('cardocument', $filename)->orderBy('id', 'desc')->value('carpath');
         //dd($filename);
-        $path = './public/myfiles/uploads/Car/' .$mycardocpath .'/' .$filename;
+        // $path = './public/myfiles/uploads/Car/' .$mycardocpath .'/' .$filename;
+        $path = Storage::disk('publiclocalcarpath')->path($mycardocpath .'/' .$filename);
         //dd($path);
 
         //readfile($path);

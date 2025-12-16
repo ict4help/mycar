@@ -73,6 +73,7 @@ return array(
     'App\\Models\\CarGarage' => $baseDir . '/app/Models/CarGarage.php',
     'App\\Models\\CarLocation' => $baseDir . '/app/Models/CarLocation.php',
     'App\\Models\\CarOdometerType' => $baseDir . '/app/Models/CarOdometerType.php',
+    'App\\Models\\CarPic' => $baseDir . '/app/Models/CarPic.php',
     'App\\Models\\CarService' => $baseDir . '/app/Models/CarService.php',
     'App\\Models\\CarServiceType' => $baseDir . '/app/Models/CarServiceType.php',
     'App\\Models\\CarShop' => $baseDir . '/app/Models/CarShop.php',
