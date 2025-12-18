@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
 @section('content')
 
 <title>{{ __('general.Car_Expenses') }}</title>
@@ -42,7 +46,7 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="shopDate">{{ __('general.Car_Expense_Date') }}</label>
-                    <input type="date" name="shopdate" value="{{ old('shopdate', $carexpense->shopdate ?? '') }}" id="shopDate" class="form-control" aria-label="shopDate" required>
+                    <input type="date" name="shopdate" value="{{ Carbon::parse($carexpense->shopdate)->format('Y-m-d')}}" id="shopDate" class="form-control" aria-label="shopDate" required>
                 </div>
 
                 <div class="col-sm-6 mb-4">
