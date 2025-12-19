@@ -209,7 +209,7 @@ return [
     'Make_Car_Default' => 'Implicit',
     'Make_Car_Default_Text' => 'Seteaza ca Implicit pentru a aparea in Pagina Principala.',
     'Made_Default' => 'Masina a fost setata ca Principala.',
-    'Drag_Car_Text' => 'Trageti o masina in fata primei pentru a o face implicita',
+    'Drag_Car_Text' => 'Trageti o poza in fata primei pentru a o face implicita',
     'Make_Car_Default_Info' => 'Puneti o masina ca implicita',
     'Deleted_Car_Default_Prohibited' => 'Nu se poate sterge poza deoarece este selectata ca Implicita. Trageti alta poza in dreptul acesteia pentru a o face Implicita, dupa care o puteti sterge!',
 

@@ -208,7 +208,7 @@ return [
     'Make_Car_Default' => 'Make Default',
     'Make_Car_Default_Text' => 'Make Default & Show in Dashboard as Main Car',
     'Made_Default' => 'Made the Car as Default',
-    'Drag_Car_Text' => 'Drag a car in front of the first one to make it default',
+    'Drag_Car_Text' => 'Drag a picture in front of the first one to make it default',
     'Make_Car_Default_Info' => 'Make one Car as Default',
     'Deleted_Car_Default_Prohibited' => 'Delete picture is Prohibited since is selected as Default. Please drag other picture in front of this one to mark it as Default, then can you can delete it!',
 
