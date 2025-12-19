@@ -342,15 +342,14 @@ class CarGaragesController extends Controller
         //$newcargarage->save();
 
         // Create a duplicate
-        $maxid = Cargarage::orderBy('id', 'desc')->max('id');
+        $maxid = CarGarage::orderBy('id', 'desc')->max('id');
         $carname = $cargarage->name . '_copied' . $maxid;
         $cargarage_code = $cargarage->cargarage_code . '_copied' . $maxid;
         $carvin = $cargarage->carvin . '_copied' . $maxid;
         $created_by = auth()->id();
 
-        Cargarage::create([
+        CarGarage::create([
             'name' => $carname,
-            'cargarage_code' => $cargarage_code,
             'caryear' => $cargarage->caryear,
             'carvin' => $carvin,
             'cargarageodometer' => $cargarage->cargarageodometer,
@@ -368,6 +367,9 @@ class CarGaragesController extends Controller
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        /*CarPic::create(['carid' => $id, 'car_selection' => '1', 'carpath' => $carvin, 'carpicture' => '', 'created_by' => $created_by]);
+        CarDoc::create(['carid' => $id, 'carpath' => $carvin, 'cardocument' => '', 'created_by' => $created_by]);*/
 
         return redirect()->route('cargarage.index')->with('success', __('general.Record_Copied'));
     }

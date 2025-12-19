@@ -10,9 +10,12 @@
 
 <div class="container shadow-lg border p-4">
     
+    @if($carpicture)
     <div class="card" style="auto">
         <img src="{{ route('getCarImage', [$carpicture]) }}"></img>
     </div>
+    @else
+    @endif
 
     <table class="table table-bordered table-striped shadow">
         <tr><th>{{ __('general.Car_Name') }}</th>

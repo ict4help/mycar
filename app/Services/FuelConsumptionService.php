@@ -15,6 +15,7 @@ class FuelConsumptionService
     {
         /** STEP 1 – Get default car */
         $car = CarGarage::mine()->default()->first();
+        // dd($car);
 
         if (!$car) {
             return null; // No default car set
@@ -27,7 +28,7 @@ class FuelConsumptionService
         $fuelUnitName = optional($car->carFuelUnit)->name;
         // Because the expensestype from CarExpenses is not the same with the carfueltype from CarGarage, we have to correlate them here
         $expensesFuelType = CarExpenseType::where('fueltypecode', $fuelType)->value('id');
-        // dd($fuelTypeName);
+        // dd($expensesFuelType);
 
         if (!$expensesFuelType) return null;
 
@@ -39,7 +40,7 @@ class FuelConsumptionService
             ->orderByDesc('carodometer')
             ->take(2)
             ->get();
-        // dd($fuelType);
+        // dd($fullTanks);
 
         if ($fullTanks->count() < 2) return null; // Not enough data to compute
 
