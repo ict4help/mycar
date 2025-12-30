@@ -26,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
         // Only try if the settings table exists (prevents error during migrations)
         $timezone = null;
 
+        if (!file_exists(storage_path('installed.lock'))) {
+            config(['session.driver' => 'file']); //By default the session is saved on DB, but since the DB has no sessions table created yes, we push the session to be save on file only on install process, then will switch back to DB by itself.
+        }
+
         // Check if the app is installed before touching the DB
         if (file_exists(storage_path('installed.lock'))) {
             try {
