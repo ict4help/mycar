@@ -13,7 +13,7 @@
 			<div class="col-md-4">
 				<div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
 					<label class="input-group-text text-success" for="appEmail">{{ __('general.App_Email_Form') }}</label>
-					<input type="text" name="app_email" id="appEmail" value="{{ $setting->app_email }}" class="form-control" aria-label="appName" required="true">
+					<input type="text" name="app_email" id="appEmail" value="{{ $setting->app_email }}" class="form-control" aria-label="appEmail" required="true">
 				</div>
 			</div>
 			<div class="col-md-4">
