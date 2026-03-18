@@ -92,7 +92,8 @@ class FilesController extends Controller
         //dd($path);
 
         //readfile($path); //this shows the pdf file encoded
-        return Response::download($path); //this download the file
+        return response()->file($path);
+        // return Response::download($path); //this download the file
 
     }
 
@@ -105,7 +106,8 @@ class FilesController extends Controller
         //dd($path);
 
         //readfile($path);
-        return Response::download($path); //this shows and downloads the pdf file
+        return response()->file($path);
+        // return Response::download($path); //this shows and downloads the pdf file
 
     }
 }
