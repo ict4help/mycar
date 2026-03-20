@@ -69,10 +69,21 @@
 							</ul>
 						</div>
 						<div class="dropdown mt-3">
+							<button class="btn border-bottom dropdown-toggle text-start" style="width: 12rem;" type="button" data-bs-toggle="dropdown">
+							{{ __('general.Alerts') }}
+							</button>
+							<ul class="dropdown-menu" style="width: 12rem;">
+								<li><a class="dropdown-item text-center" href="{{ route('cronjob.index') }}">{{ __('general.View') }}</a></li>
+								<li><hr class="dropdown-divider"></li>
+								<li><a class="dropdown-item text-center" href="{{ route('cronjob.create') }}">{{ __('general.Create') }}</a></li>
+							</ul>
+						</div>
+						<div class="dropdown mt-3">
 							<a href="{{ route('type.index') }}" class="btn border-bottom text-start" style="width: 12rem;" type="button">
 							{{ __('general.Types') }}
 							</a>
-						</div><br>
+						</div>
+						<br>
 
 						<!-- Description Status -->
 						@if ($descstatus === 'Enabled')

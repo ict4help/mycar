@@ -21,6 +21,7 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\FilesController;
 use App\Http\Controllers\EmailLogsController;
+use App\Http\Controllers\CronJobsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,6 +38,10 @@ use Illuminate\Support\Facades\Route;
 /*Route::get('/', function () {
     return view('welcome');
 });*/
+
+Route::get('/registration-message', function () {
+    return view('registration-message');
+});
 
 Route::get('/home', [HomesController::class, 'index'])->name('home');
 // Route::get('/', [App\Http\Controllers\HomesController::class, 'index'])->name('home');
@@ -159,6 +164,10 @@ Route::middleware('auth')->group(function () {
     //Email Log
     Route::resource('emaillog', 'App\Http\Controllers\EmailLogsController');
     Route::get('emaillog_deleteall', [EmailLogsController::class, 'DeleteAll'])->name('emaillog.DeleteAll');
+
+    //CronJob
+    Route::resource('cronjob', CronJobsController::class);
+    Route::post('cronjob_mass_destroy', [CronJobsController::class, 'massDestroy'])->name('cronjob.mass_destroy');
 
     // Con Jobs
     Route::get('cronjoball', function () {

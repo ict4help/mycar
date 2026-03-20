@@ -354,4 +354,15 @@ return [
     'View_Item' => 'Vizualizeaza produsul',
     'Check_Restore_Stock' => 'Va rugam sa verificati stocul si sa reaprovizionati daca este necesar.',
 
+    //CronJob
+    'CronJob' => 'CronJob',
+    'Alerts' => 'Alerte',
+    'Period' => 'Perioada',
+    'Interval' => 'Interval',
+    'Remindbefore_Days' => 'Alerta zile inainte',
+    'Lastrun_At' => 'Ultima rulare',
+    'Daily' => 'Zilnic',
+    'Monthly' => 'Lunar',
+    'Yearly' => 'Anual',
+
 ];

@@ -77,6 +77,11 @@ class RegisteredUserController extends Controller
 
         Mail::html("<h3>MyCar - New User Registration</h3><p>A new User (<a href='" . route('user.edit', $lastid) . "' target='_blank'>{$request->name}</a>) has been Registered at <strong>" . now() . "</strong>.</p><p>This is an automated message.</p>", function ($message) use ($app_email1) {$message->to($app_email1)->subject('MyCar - New User Registration');});
 
-        return redirect(RouteServiceProvider::HOME);
+        // return redirect(RouteServiceProvider::HOME);
+
+        // Logout immediately after registration
+        Auth::logout();
+
+        return redirect('/registration-message');
     }
 }

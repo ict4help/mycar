@@ -352,4 +352,15 @@ return [
     'Important' => 'Important',
     'View_Item' => 'View Item',
 
+    //CronJob
+    'CronJob' => 'CronJob',
+    'Alerts' => 'Alerts',
+    'Period' => 'Period',
+    'Interval' => 'Interval',
+    'Remindbefore_Days' => 'Remind Before Days',
+    'Lastrun_At' => 'Last Run At',
+    'Daily' => 'Daily',
+    'Monthly' => 'Monthly',
+    'Yearly' => 'Yearly',
+
 ];

@@ -29,8 +29,12 @@
                             <td>{!! $user->id !!}</td>
                             <td>{!! $user->name !!}</td>
                             <td>{!! $user->email !!}</td>
-                            <td>{!! $user->role !!}</td>                                                        
+                            <td>{!! $user->role !!}</td>
+                            @if ($user->status == 'Enabled')                                                        
                             <td>{!! $user->status !!}</td>
+                            @else
+                            <td class="bg-danger text-white">{!! $user->status !!}</td>
+                            @endif
                             <td>
                                 <button
                                   type="button" class="btn btn-sm btn-outline-success edit-user-btn" data-url="{{ route('user.editModal', $user->id) }}" data-email="{{ $user->email }}">
