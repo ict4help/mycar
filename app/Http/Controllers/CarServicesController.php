@@ -59,6 +59,7 @@ class CarServicesController extends Controller
         $request->carid = Request::get('carid');
         $request->shopname = Request::get('shopname');
         $request->servicedate = Request::get('servicedate');
+        $request->expiredate = Request::get('expiredate');
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
         $request->servicetype = Request::get('servicetype');
@@ -111,6 +112,7 @@ class CarServicesController extends Controller
         $request->carid = Request::get('carid');
         $request->shopname = Request::get('shopname');
         $request->servicedate = Request::get('servicedate');
+        $request->expiredate = Request::get('expiredate');
         $request->carodometer = Request::get('carodometer');
         $request->carodometertype = Request::get('carodometertype');
         $request->servicetype = Request::get('servicetype');

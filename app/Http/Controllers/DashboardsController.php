@@ -48,7 +48,8 @@ class DashboardsController extends Controller
             ->whereMonth('shopdate', now()->month)
             ->sum('expensescost');
 
-        $totalpaid = $totalpaidservices + $totalpaidexpenses;
+        $totalpaid1 = $totalpaidservices + $totalpaidexpenses;
+        $totalpaid = number_format($totalpaid1, 2);
 
         /** CAR LISTS */
         $mycars = CarGarage::mine()->orderByDesc('id')->get();
@@ -129,7 +130,7 @@ class DashboardsController extends Controller
         /** ----------------------------------------------------
          * RETURN VIEW
          * -------------------------------------------------- */
-        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaid', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars', 'currencySymbol', 'expenseslastsixmonths', 'odometerlastsixmonths', 'fuelConsumption'), ['odometerGarage'  => $odometerGarage ?? 0, 'odometerService' => $odometerService ?? 0, 'odometerExpense' => $odometerExpense ?? 0,]);
+        return view('dashboard.index', compact('mycars', 'servicescount', 'expensescount', 'shopscount', 'locationscount', 'totalpaidservices', 'totalpaidexpenses', 'totalpaid', 'labels', 'data', 'labels1', 'data1', 'labels2', 'data2', 'myDefaultCars', 'currencySymbol', 'expenseslastsixmonths', 'odometerlastsixmonths', 'fuelConsumption'), ['odometerGarage'  => $odometerGarage ?? 0, 'odometerService' => $odometerService ?? 0, 'odometerExpense' => $odometerExpense ?? 0,]);
     }
 
     /**

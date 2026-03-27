@@ -38,7 +38,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="cargarageOdometer">{{ __('general.Car_Odometer') }}</label>
-                <input type="number" name="cargarageodometer" min="0" max="999999999" value="{{ old('cargarageodometer', $cargarage->cargarageodometer ?? '') }}" id="cargarageOdometer" class="form-control" aria-label="cargarageOdometer" required>
+                <input type="number" name="cargarageodometer" min="0" value="{{ old('cargarageodometer', $cargarage->cargarageodometer ?? '') }}" id="cargarageOdometer" class="form-control" aria-label="cargarageOdometer" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -46,7 +46,7 @@
                 <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
                     @foreach($carodometertypes as $carodometertype)
                         <option value="{{ $carodometertype->id }}"
-                            @if($carodometertype->id == $cargarage->carOdometerType['id']) selected @endif>
+                            @if($carodometertype->id == $cargarage->carodometertype) selected @endif>
                             {{ $carodometertype->name }}
                         </option>
                     @endforeach
@@ -55,7 +55,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carpurchasePrice">{{ __('general.Car_Purchased_Price') }}</label>
-                <input type="number" name="carpurchaseprice" min="0" max="999999999" value="{{ old('carpurchaseprice', $cargarage->carpurchaseprice ?? '') }}" id="carpurchasePrice" class="form-control" aria-label="carpurchasePrice" required>
+                <input type="number" name="carpurchaseprice" min="0" value="{{ old('carpurchaseprice', $cargarage->carpurchaseprice ?? '') }}" id="carpurchasePrice" class="form-control" aria-label="carpurchasePrice" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -63,7 +63,7 @@
                 <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
                     @foreach($currencies as $currency)
                         <option value="{{ $currency->id }}"
-                            @if($currency->id == $cargarage->carCurrencyType['id']) selected @endif>
+                            @if($currency->id == $cargarage->currency) selected @endif>
                             {{ $currency->name }}
                         </option>
                     @endforeach
@@ -87,7 +87,7 @@
                 <select class="form-select" name="carfuelunit" id="carfuelUnit" aria-label="carfuelUnit" required>
                     @foreach($carfuelunits as $carfuelunit)
                         <option value="{{ $carfuelunit->id }}"
-                            @if($carfuelunit->id == $cargarage->carFuelUnit['id']) selected @endif>
+                            @if($carfuelunit->id == $cargarage->carfuelunit) selected @endif>
                             {{ $carfuelunit->name }}
                         </option>
                     @endforeach
@@ -96,7 +96,7 @@
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="cartankCapacity">{{ __('general.Car_Tank_Capacity') }}</label>
-                <input type="number" name="cartankcapacity" min="0" max="9999" value="{{ old('cartankcapacity', $cargarage->cartankcapacity ?? '') }}" id="cartankCapacity" class="form-control" aria-label="cartankCapacity" required>
+                <input type="number" name="cartankcapacity" min="0" value="{{ old('cartankcapacity', $cargarage->cartankcapacity ?? '') }}" id="cartankCapacity" class="form-control" aria-label="cartankCapacity" required>
             </div>
 
             <div class="col-sm-5 mb-4">
@@ -106,7 +106,7 @@
 
             <div class="col-sm-5 mb-4">
                 <label class="input-group mb-1" for="carDocument">{{ __('general.Car_Document') }}</label>
-                <input type="file" name="cardocument" accept=".txt,.pdf" value="{{ old('cardocument', $cargarage->cardocument ?? '') }}" id="carDocument" class="form-control" aria-label="carDocument">
+                <input type="file" name="cardocument" accept=".txt,.jpg,.jpeg,.png,.pdf" value="{{ old('cardocument', $cargarage->cardocument ?? '') }}" id="carDocument" class="form-control" aria-label="carDocument">
             </div>
 
             <div class="col-sm-12 mb-4">

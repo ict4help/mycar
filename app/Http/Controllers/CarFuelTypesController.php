@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Request;
 use App\Models\CarFuelType;
 use App\Models\CarGarage;
+use App\Models\CarExpenseType;
 use DB;
 use Auth;
 

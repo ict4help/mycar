@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\CronJob;
-use App\Models\CarServiceType;
+use App\Models\CarService;
 use App\Models\CarGarage;
 
 class CronJobsController extends Controller
@@ -25,11 +25,17 @@ class CronJobsController extends Controller
      */
     public function create()
     {
-        //
-        $serviceTypes = CarServiceType::all();
+        // Get IDs of services already linked to CronJobs
+        $cronServiceIds = CronJob::pluck('service_id')->toArray();
+
+        // Only get services not already in CronJobs
+        $services = CarService::mine()
+            ->whereNotIn('id', $cronServiceIds)
+            ->get();
+
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.create', compact('serviceTypes', 'cars'));
+        return view('cronjob.create', compact('services', 'cars'));
     }
 
     /**
@@ -59,10 +65,10 @@ class CronJobsController extends Controller
     {
         //
         $cronjob = CronJob::findOrFail($id);
-        $serviceTypes = CarServiceType::all();
+        $services = CarService::mine()->get();
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.show', compact('cronjob', 'serviceTypes', 'cars'));
+        return view('cronjob.show', compact('cronjob', 'services', 'cars'));
     }
 
     /**
@@ -70,12 +76,22 @@ class CronJobsController extends Controller
      */
     public function edit(string $id)
     {
-        //
         $cronjob = CronJob::findOrFail($id);
-        $serviceTypes = CarServiceType::all();
+
+        // Get IDs of services already linked to other CronJobs, excluding this one
+        $cronServiceIds = CronJob::where('id', '!=', $cronjob->id)
+            ->pluck('service_id')
+            ->toArray();
+
+        // Only get services not already in other CronJobs, plus the one linked to this CronJob
+        $services = CarService::mine()
+            ->whereNotIn('id', $cronServiceIds)
+            ->orWhere('id', $cronjob->service_id)
+            ->get();
+
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.edit', compact('cronjob', 'serviceTypes', 'cars'));
+        return view('cronjob.edit', compact('cronjob', 'services', 'cars'));
     }
 
     /**

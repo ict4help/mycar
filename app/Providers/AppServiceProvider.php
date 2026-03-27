@@ -6,6 +6,10 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
+use Carbon\Carbon;
+use App\Models\CronJob;
+use App\Models\CarService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -41,5 +45,47 @@ class AppServiceProvider extends ServiceProvider
                 $timezone = null;
             }
         }
+
+        // Pass $statusAlert to Navigation Bar        
+        View::composer('*', function ($view) {
+            $statusAlert = 0;
+            $now = Carbon::now();
+
+            if (auth()->check()) {
+                $cronjobs = CronJob::where('created_by', auth()->id())->get();
+
+                foreach ($cronjobs as $job) {
+
+                    // Last service for this car and service type
+                    $lastService = CarService::where('carid', $job->car_id)
+                        ->where('servicetype', $job->servicetype_id)
+                        ->orderByDesc('servicedate')
+                        ->first();
+
+                    if (!$lastService) continue;
+
+                    $serviceDate = Carbon::parse($lastService->servicedate);
+                    $period = strtolower($job->period); // 'daily', 'monthly', 'yearly'
+
+                    // Next due date
+                    $nextDue = match ($period) {
+                        'day' => $serviceDate->copy()->addDays($job->interval),
+                        'monthy' => $serviceDate->copy()->addMonths($job->interval),
+                        'year' => $serviceDate->copy()->addYears($job->interval),
+                    };
+
+                    // Trigger reminder
+                    $triggerDate = $nextDue->copy()->subDays($job->remindbefore_days);
+
+                    // Check if now is within reminder window
+                    if ($now >= $triggerDate && $now <= $nextDue) {
+                        $statusAlert++;
+                    }
+                }
+            }
+
+            // Share with all views
+            $view->with('statusAlert', $statusAlert);
+        });
     }
 }

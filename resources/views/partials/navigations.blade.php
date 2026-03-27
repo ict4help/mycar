@@ -2,13 +2,27 @@
 <nav class="navbar" style="height: 2.8rem;">
 	<div class="container-fluid text-dark">
 
-		<div class="switch position-absolute top-1 start-50">
-			@include('components.language-switch')
-		</div>
+		<div class="d-flex align-items-center w-100 position-relative">
 
-		<button class="navbar-toggler position-absolute p-1 end-0 fs-6 bg-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" aria-expanded="false" aria-label="Toggle navigation" style="height: 1.8rem;">
-			<span class="navbar-toggler-icon"></span>
-		</button>
+			<div class="position-absolute start-50 translate-middle-x">
+				@include('components.language-switch')
+			</div>
+
+			{{-- Alerts + Toggler on right --}}
+	    	<div class="ms-auto d-flex align-items-center gap-5">
+	    		{{-- Alerts icon --}}
+				<a href="{{route('cronjob.index')}}" type="button position-relative" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{ __('general.Alerts') }}">
+					@if($statusAlert > 0)
+						<i class="bi bi-exclamation-circle-fill top-0 position-absolute text-danger fs-3 pulse-alert"></i>
+					@endif
+				</a>					
+				{{-- Offcanvas toggler --}}
+				<button class="navbar-toggler p-1 end-0 fs-6 bg-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" aria-expanded="false" aria-label="Toggle navigation" style="height: 1.8rem;">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+			</div>
+		</div>
+		{{-- Offcanvas --}}
 		<div class="offcanvas offcanvas-end" style="width: 14rem;" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
 			@if (file_exists(storage_path('installed.lock')))				
 				<div class="offcanvas-header">

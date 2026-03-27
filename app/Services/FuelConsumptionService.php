@@ -26,8 +26,9 @@ class FuelConsumptionService
         $fuelUnit  = $car->carfuelunit;    // e.g. Liters
         $fuelTypeName = optional($car->carFuelType)->name;
         $fuelUnitName = optional($car->carFuelUnit)->name;
+
         // Because the expensestype from CarExpenses is not the same with the carfueltype from CarGarage, we have to correlate them here
-        $expensesFuelType = CarExpenseType::where('fueltypecode', $fuelType)->value('id');
+        $expensesFuelType = CarExpenseType::mine()->where('fueltypecode', $fuelType)->first();
         // dd($expensesFuelType);
 
         if (!$expensesFuelType) return null;
@@ -36,7 +37,7 @@ class FuelConsumptionService
         $fullTanks = CarExpense::mine()
             ->where('carid', $carId)
             ->where('tankfull', 'YES')
-            ->where('expensestype', $expensesFuelType)
+            ->where('expensestype', $expensesFuelType->id)
             ->orderByDesc('carodometer')
             ->take(2)
             ->get();
@@ -54,7 +55,7 @@ class FuelConsumptionService
             // ->whereBetween('carodometer', [$startOdo, $endOdo]) // We don't use this since we don't need the last tankfull
             ->where('carodometer', '>=', $startOdo)   // keep the first tankfull
             ->where('carodometer', '<', $endOdo)      // exclude the last tankfull
-            ->where('expensestype', $expensesFuelType)
+            ->where('expensestype', $expensesFuelType->id)
             ->orderBy('carodometer')
             ->get();
 

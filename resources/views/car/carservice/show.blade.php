@@ -17,16 +17,18 @@
         <td>{!! $carservice->carmodel !!}</td></tr> -->
         <tr><th>{{__('general.Car_Shop_Name') }}</th>
         <td><!-- {!! $carservice->name !!} -->{!! $carservice->carShop['name'] ?? ''!!}</td></tr>
+        <tr><th>{{__('general.Car_Service_Type_Short') }}</th>
+        <td><!-- {!! $carservice->servicetype !!} -->{!! $carservice->carServiceType['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Date') }}</th>
         <td>{!! $carservice->servicedate !!}</td></tr>
+        <tr><th>{{__('general.Car_Service_Expire') }}</th>
+        <td>{!! $carservice->expiredate !!}</td></tr>
         <!-- <tr><th>{{__('general.Car_Service_Location') }}</th>
         <td>{!! $carservice->servicelocation !!}</td></tr> -->
         <tr><th>{{__('general.Car_Odometer') }}</th>
         <td>{!! $carservice->carodometer !!}</td></tr>
         <tr><th>{{__('general.Car_Odometer_Type') }}</th>
-        <td><!-- {!! $carservice->carodometertype !!} -->{!! $carservice->carOdometerType['name'] ?? ''!!}</td></tr>
-        <tr><th>{{__('general.Car_Service_Type_Short') }}</th>
-        <td><!-- {!! $carservice->servicetype !!} -->{!! $carservice->carServiceType['name'] ?? ''!!}</td></tr>
+        <td><!-- {!! $carservice->carodometertype !!} -->{!! $carservice->carOdometerType['name'] ?? ''!!}</td></tr>        
         <tr><th>{{__('general.Currency') }}</th>
         <td><!-- {!! $carservice->currency !!} -->{!! $carservice->carCurrency['name'] ?? ''!!}</td></tr>
         <tr><th>{{__('general.Car_Service_Cost') }}</th>

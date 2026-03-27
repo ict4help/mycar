@@ -16,7 +16,7 @@ class CarService extends Model
     use HasFactory;
 
     protected $table = 'car_services';
-    protected $fillable = ['carid', 'shopname', 'servicedate', 'carodometer', 'carodometertype', 'servicetype', 'currency', 'servicecost', 'servicenote', 'created_by', 'updated_by'];
+    protected $fillable = ['carid', 'shopname', 'servicedate', 'expiredate', 'carodometer', 'carodometertype', 'servicetype', 'currency', 'servicecost', 'servicenote', 'created_by', 'updated_by'];
 
     public static function boot()
     {

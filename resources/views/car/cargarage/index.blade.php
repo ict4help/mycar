@@ -36,7 +36,7 @@ use App\Models\CarPic;
                     <div class="col-md-3">
                         <div class="card shadow mb-4 shadow-lg">
                             <div class="card-header bg-secondary">             
-                                <img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="card-img-top" alt="MyCar"  style="height: 10rem;"></img>
+                                <img src="{{ route('getCar', $carpath . '/' . $carpicture) }}" class="" alt="MyCar" style="width: 100%; height: 100%;"></img>
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title">{!! $cargarage->carname !!}<!--  {!! $cargarage->carmodel !!} --></h5>

@@ -31,9 +31,22 @@
                 </select>
             </div>
 
-            <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="serviceDate">{{ __('general.Car_Expense_Date') }}</label>
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="serviceType">{{ __('general.Car_Service_Type') }}</label>
+                <select class="form-select" name="servicetype" id="serviceType" aria-label="serviceType" required>
+                    <option value="" disabled selected>{{ __('general.Select') }}</option>
+                    @foreach($servicetypes as $servicetype) <option value="{{ $servicetype->id }}">{{ $servicetype->name }}</option>@endforeach
+                </select>
+            </div>
+
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="serviceDate">{{ __('general.Car_Service_Date') }}</label>
                 <input type="date" name="servicedate" value="{{ old('servicedate') }}" id="serviceDate" class="form-control" aria-label="serviceDate" required>
+            </div>
+
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="expireDate">{{ __('general.Car_Service_Expire') }}</label>
+                <input type="date" name="expiredate" value="{{ old('expiredate') }}" id="expireDate" class="form-control" aria-label="expireDate" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -47,19 +60,11 @@
                     <option value="" disabled selected>{{ __('general.Select') }}</option>
                     @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
                 </select>
-            </div>
-
-            <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="serviceType">{{ __('general.Car_Service_Type') }}</label>
-                <select class="form-select" name="servicetype" id="serviceType" aria-label="serviceType" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($servicetypes as $servicetype) <option value="{{ $servicetype->id }}">{{ $servicetype->name }}</option>@endforeach
-                </select>
-            </div>
+            </div>            
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="serviceCost">{{ __('general.Car_Service_Cost') }}</label>
-                <input type="number" name="servicecost" step="0.00" min="0" max="999999999" value="{{ old('servicecost') }}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
+                <input type="number" name="servicecost" step="0.01" min="0" value="{{ old('servicecost') }}" id="serviceCost" class="form-control" aria-label="serviceCost" required>
             </div>
 
             <div class="col-sm-6 mb-4">

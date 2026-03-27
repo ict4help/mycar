@@ -27,7 +27,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carYear">{{ __('general.Car_Year') }}</label>
-                <input type="number" name="caryear" min="0" max="9999" value="{{ old('caryear') }}" id="carYear" class="form-control" aria-label="carYear" required>
+                <input type="number" name="caryear" min="0" value="{{ old('caryear') }}" id="carYear" class="form-control" aria-label="carYear" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -37,7 +37,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="cargarageOdometer">{{ __('general.Car_Odometer') }}</label>
-                <input type="number" name="cargarageodometer" min="0" max="999999999" value="{{ old('cargarageodometer') }}" id="cargarageOdometer" class="form-control" aria-label="cargarageOdometer" required>
+                <input type="number" name="cargarageodometer" min="0" value="{{ old('cargarageodometer') }}" id="cargarageOdometer" class="form-control" aria-label="cargarageOdometer" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -53,7 +53,7 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carpurchasePrice">{{ __('general.Car_Purchased_Price') }}</label>
-                <input type="number" name="carpurchaseprice" min="0" max="999999999" value="{{ old('carpurchaseprice') }}" id="carpurchasePrice" class="form-control" aria-label="carpurchasePrice" required>
+                <input type="number" name="carpurchaseprice" min="0" value="{{ old('carpurchaseprice') }}" id="carpurchasePrice" class="form-control" aria-label="carpurchasePrice" required>
             </div>
 
             <div class="col-sm-6 mb-4">
@@ -91,7 +91,7 @@
 
             <div class="col-sm-2 mb-4">
                 <label class="input-group mb-1" for="cartankCapacity">{{ __('general.Car_Tank_Capacity') }}</label>
-                <input type="number" name="cartankcapacity" min="0" max="9999" value="{{ old('cartankcapacity') }}" id="cartankCapacity" class="form-control" aria-label="cartankCapacity" required>
+                <input type="number" name="cartankcapacity" min="0" value="{{ old('cartankcapacity') }}" id="cartankCapacity" class="form-control" aria-label="cartankCapacity" required>
             </div>
 
             <div class="col-sm-5 mb-4">
@@ -101,7 +101,7 @@
 
             <div class="col-sm-5 mb-4">
                 <label class="input-group mb-1" for="carDocument">{{ __('general.Car_Document') }}</label>
-                <input type="file" name="cardocument" accept=".txt,.pdf" value="{{ old('cardocument') }}" id="carDocument" class="form-control" aria-label="carDocument">
+                <input type="file" name="cardocument" accept=".txt,.jpg,.jpeg,.png,.pdf" value="{{ old('cardocument') }}" id="carDocument" class="form-control" aria-label="carDocument">
             </div>
 
             <div class="col-sm-12 mb-4">

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedInteger('carid');
             $table->string('shopname', 45);
             $table->string('servicedate', 10);
+            $table->string('expiredate', 10);
             $table->unsignedInteger('carodometer');
             $table->unsignedInteger('carodometertype');
             $table->unsignedInteger('servicetype');

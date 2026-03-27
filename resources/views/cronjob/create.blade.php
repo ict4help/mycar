@@ -24,19 +24,19 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carServiceType">{{ __('general.Car_Service_Type') }}</label>
-                <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
+                <label class="input-group mb-1" for="carService">{{ __('general.Car_Service') }}</label>
+                <select class="form-select" name="service_id" id="carService" aria-label="carService" required>
                     <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($serviceTypes as $serviceType) <option value="{{ $serviceType->id }}">{{ $serviceType->name }}</option>@endforeach
+                    @foreach($services as $service) <option value="{{ $service->id }}">{{ $service->carServiceType->name }}</option>@endforeach
                 </select>
             </div>            
 
             <div class="col-sm-4 mb-4">
-                <label>Period</label>
+                <label>{{ __('general.Period') }}</label>
                 <select class="form-select" name="period" id="alertPeriod" aria-label="alertPeriod" required>
-                    <option value="{{ __('Daily') }}">{{ __('Daily') }}</option>
-                    <option value="{{ __('Monthly') }}">{{ __('Monthly') }}</option>
-                    <option value="{{ __('Yearly') }}">{{ __('Yearly') }}</option>
+                    <option value="{{ __('day') }}">{{ __('general.day') }}</option>
+                    <option value="{{ __('month') }}">{{ __('general.month') }}</option>
+                    <option value="{{ __('year') }}">{{ __('general.year') }}</option>
                 </select>
             </div>
 

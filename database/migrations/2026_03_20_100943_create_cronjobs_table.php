@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('cronjobs', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('car_id');
-            $table->unsignedInteger('servicetype_id');
+            $table->unsignedInteger('service_id');
             $table->string('period', 10);
             $table->unsignedInteger('interval')->default(1);
             $table->unsignedInteger('remindbefore_days')->default(0);

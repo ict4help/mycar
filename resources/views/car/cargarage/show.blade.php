@@ -11,7 +11,7 @@
 <div class="container shadow-lg border p-4">
     
     @if($carpicture)
-    <div class="card" style="auto">
+    <div class="card">
         <img src="{{ route('getCarImage', [$carpicture]) }}"></img>
     </div>
     @else
@@ -49,7 +49,7 @@
                             $extension = pathinfo($file, PATHINFO_EXTENSION);
                         @endphp
                         @if($extension)
-                            <div class="d-flex" data-id="{{ $carpic->id }}">
+                            <div class="d-flex gap-1" data-id="{{ $carpic->id }}">
                                 <a href="{{ route('getCarImage', [$file ]) }}" class="btn btn-sm btn-outline-success mt-2" target="_blank"><i class="bi bi-download"></i></a>
                                 <img src="{{ route('getCarImage', [$file ]) }}" style="height: 4rem; width: 8rem; cursor: pointer;" class="img-thumbnail car-img" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="{{ route('getCarImage', [$file ]) }}">
                                 
@@ -80,14 +80,14 @@
         </tr>
         <tr><th>{{__('general.Car_Document_Path') }}</th>
             <td>
-                <div class="d-flex flex-wrap flex-lg-nowrap gap-1">
+                <div class="d-flex flex-wrap flex-lg-nowrap gap-4">
                 @foreach($cardocs as $cardoc)
                     @php
                         $file = $cardoc->cardocument;
                         $extension = pathinfo($file, PATHINFO_EXTENSION);
                     @endphp
                     @if($extension)
-                    <div class="d-flex gap-4">
+                    <div class="d-flex gap-1">
                         <a href="{{ route('getCarDoc',[$file]) }}" class="btn btn-sm btn-outline-success" target="blank"><i class="bi bi-download border"></i></a>
                         <!-- delete -->
                         <form action="{{ route('carDoc.delete', $cardoc->id) }}" method="POST" class="d-inline"

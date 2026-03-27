@@ -114,7 +114,9 @@ return [
     'Contact' => "Contact",
     'Good_To_Know' => 'Informatii!',
     'Good_To_Know_Text' => 'Daca selectati [Persoana fizica] si nu aveti licenta veti putea adauga doar 1 auto. Daca aveti licenta si selectati [Persoana fizica], puteti adauga 3 auto, iar la [Companie] 9 auto. Pentru a putea adauga mai multe masini  pe site-ul nostru sau a achizitiona aplicatia si suportul instalarii ei pe serverele dumneavoastra, va rugam sa donati accesand butonul de la Menu specificand in nota procesului de plata o adresa de contact (ex. Email-ul folosit la procesul de inregistrare pe site...).',
-    'Total_Paid_This_Month' => "Total cheltuieli luna aceasta",
+    'Total_Paid_This_Month' => "Cheltuieli luna aceasta",
+    'Total_Services_This_Month' => "Servicii luna aceasta",
+    'Total_Expenses_This_Month' => "Cheltuieli luna aceasta",
     'No_Data' => "Nu sunt date",
     'Log_In' => "Logare",
     'Sign_Out' => 'Deconectare',
@@ -218,7 +220,7 @@ return [
     'Car_Expense_Date' => 'Data',
     'Car_Expense_Location' => 'Locatie',
     'Car_Expense_Type' => 'Tipul cheltuielii',
-    'Car_Expense_Type_Placeholder' => 'Benzina, Taxe, Impozite, Asigurare, Altele...',
+    'Car_Expense_Type_Placeholder' => 'Benzina, GPL, Motorina, Taxe, Impozite, Asigurare, Altele...',
     'Car_Expense_QTY' => 'Cantitate',
     'Car_Expense_Type_Short' => 'Tip chelt.',
     'Car_Expense_Cost' => 'Total cost',
@@ -232,6 +234,7 @@ return [
     'Services' => 'Servicii',
     'Car_Service_Shop_Name' => 'Magazin',
     'Car_Service_Date' => 'Data',
+    'Car_Service_Expire' => 'Data expirare',
     'Car_Service_Location' => 'Locatie',
     'Car_Service_Type' => 'Tipul serviciului',
     'Car_Service_Type_Placeholder' => 'Spalare masina, Schimbat cauciucuri, Schimbat ulei, Altele...',
@@ -265,12 +268,12 @@ return [
 
     //FuelType
     'Car_Fuel_Type' => 'Tip combustibil',
-    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Gasolin, LPG, Altele...',
+    'Car_Fuel_Type_Placeholder' => 'Electric, Diesel, Benzina, LPG, Altele...',
     'Delete_Fuel_Default_CarGarage' => 'Stergerea nu este permisa deoarece una dintre masinile dvs. are acest nume selectat la optiunea Tip combustibil. Va rugam sa il modificati, apoi il puteti sterge.',
 
     //FuelUnit
     'Car_Fuel_Unit' => 'UM combustibil',
-    'Car_Fuel_Unit_Placeholder' => 'Litru, Altele...',
+    'Car_Fuel_Unit_Placeholder' => 'Litri, Altele...',
 
     //ExpenseTypes
     'Delete_Fuel_Default_CarGarage_ExpenseTypes' => 'Stergerea nu este permisa deoarece una dintre masinile dvs. are acest nume selectat la optiunea Tip combustibil și a fost adăugat automat aici cand ati selectat tipul de combustibil implicit. Va rugam sa il modificati, apoi sa utilizati tabelul Tip combustibil pentru a-l sterge.',
@@ -361,8 +364,8 @@ return [
     'Interval' => 'Interval',
     'Remindbefore_Days' => 'Alerta zile inainte',
     'Lastrun_At' => 'Ultima rulare',
-    'Daily' => 'Zilnic',
-    'Monthly' => 'Lunar',
-    'Yearly' => 'Anual',
+    'day' => 'Zi',
+    'month' => 'Luna',
+    'year' => 'An',
 
 ];

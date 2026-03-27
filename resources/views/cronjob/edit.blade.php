@@ -29,28 +29,28 @@
             </div>
 
             <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carServiceType">{{ __('general.Car_Service_Type') }}</label>
-                <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
-                    @foreach($serviceTypes as $serviceType)
-                        <option value="{{ $serviceType->id }}"
-                            @if($serviceType->id == $cronjob->serviceType['id']) selected @endif>
-                            {{ $serviceType->name }}
+                <label class="input-group mb-1" for="carService">{{ __('general.Car_Service') }}</label>
+                <select class="form-select" name="service_id" id="carService" aria-label="carService" required>
+                    @foreach($services as $service)
+                        <option value="{{ $service->id }}"
+                            @if($service->id == $cronjob->service_id) selected @endif>
+                            {{ $service->carServiceType->name }}
                         </option>
                     @endforeach
                 </select>
             </div>            
 
             <div class="col-sm-4 mb-4">
-                <label>Period</label>
-                <select class="form-select" name="status" id="alertPeriod" aria-label="alertPeriod" required>
+                <label>{{ __('general.Period') }}</label>
+                <select class="form-select" name="period" id="alertPeriod" aria-label="alertPeriod" required>
                     @php
-                        $periods = ['Daily', 'Monthly', 'Yearly'];
+                        $periods = ['day', 'month', 'year'];
                     @endphp
                     @foreach ($periods as $period)
                         <option value="{{ $period }}" {{ $cronjob->period === $period ? 'selected' : '' }}>
-                            {{ $period }}
+                            {{ __('general.' .$period) }}
                         </option>
-                    @endforeach            
+                    @endforeach
                 </select>
             </div>
 

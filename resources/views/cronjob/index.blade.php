@@ -2,12 +2,16 @@
 
 @section('content')
 
+@php
+use Carbon\Carbon;
+@endphp
+
 <title>{{ __('general.CronJob') }}  {{ __('general.View') }}</title>
 
 <div class="container">
     <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 
-        <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-info-circle"></i> {{ __('general.CronJob')}}</b>            
+        <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-info-circle"></i> {{ __('general.Alerts')}}</b>            
             <button class="btn btn-sm btn-dark text-white float-end">
                 <a href="{{route('cronjob.create')}}">
                     <span class="badge"><i class="bi bi-plus-lg"></i></span><b>{{ __('general.Create') }}</b>
@@ -38,8 +42,30 @@
                             <tr data-entry-id="{{ $cronjob->id }}">
                                 <td>{!! $cronjob->id !!}</td>
                                 <td>{!! $cronjob->car['name'] ?? ''!!}</td>
-                                <td>{!! $cronjob->serviceType['name'] ?? ''!!}</td>
-                                <td>{!! $cronjob->period !!}</td>
+                                @php
+                                    $now = \Carbon\Carbon::now();
+                                    $isAlert = false;
+
+                                    if ($cronjob->service && $cronjob->service->carServiceType) {
+                                        $serviceDate = \Carbon\Carbon::parse($cronjob->service->servicedate);
+                                        $period = strtolower($cronjob->period);
+
+                                        $nextDue = match ($period) {
+                                            'day' => $serviceDate->copy()->addDays($cronjob->interval),
+                                            'month' => $serviceDate->copy()->addMonths($cronjob->interval),
+                                            'year' => $serviceDate->copy()->addYears($cronjob->interval),
+                                        };
+
+                                        $triggerDate = $nextDue->copy()->subDays($cronjob->remindbefore_days);
+
+                                        $isAlert = $now >= $triggerDate && $now <= $nextDue;
+                                    }
+                                @endphp
+
+                                <td class="{{ $isAlert ? 'bg-danger text-white' : '' }}">
+                                    {!! $cronjob->service->carServiceType->name ?? '' !!}
+                                </td>
+                                <td>{{ __('general.' . ($cronjob->period)) }}</td>
                                 <td>{!! $cronjob->interval !!}</td>
                                 <td>{!! $cronjob->remindbefore_days !!}</td>
                                 <td>{!! $cronjob->lastrun_at !!}</td>                       

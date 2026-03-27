@@ -10,7 +10,7 @@ class CronJob extends Model
     protected $table = 'cronjobs';
     protected $fillable = [
         'car_id',
-        'servicetype_id',
+        'service_id',
         'period',
         'interval',
         'remindbefore_days',
@@ -29,9 +29,9 @@ class CronJob extends Model
         return $this->belongsTo(CarGarage::class, 'car_id');
     }
 
-    public function serviceType()
+    public function service()
     {
-        return $this->belongsTo(CarServiceType::class, 'servicetype_id');
+        return $this->belongsTo(CarService::class, 'service_id');
     }
 
     public function userCreated()
