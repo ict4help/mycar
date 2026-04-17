@@ -45,19 +45,22 @@ class FuelConsumptionService
 
         if ($fullTanks->count() < 2) return null; // Not enough data to compute
 
+        //We get the odometer from last full tank and previous full tank
         $startOdo = (float) $fullTanks[1]->carodometer; // previous
         $endOdo   = (float) $fullTanks[0]->carodometer; // last
         $totalDistance = $endOdo - $startOdo;
+        // dd($totalDistance);
 
-        /** STEP 3 – Select fuel records BETWEEN the two full tank events */
+        /** STEP 3 – Get fuel records BETWEEN the two full tank events based on carodometer */
         $records = CarExpense::mine()
             ->where('carid', $carId)
             // ->whereBetween('carodometer', [$startOdo, $endOdo]) // We don't use this since we don't need the last tankfull
-            ->where('carodometer', '>=', $startOdo)   // keep the first tankfull
-            ->where('carodometer', '<', $endOdo)      // exclude the last tankfull
+            ->where('carodometer', '>', $startOdo)   // keep the previous tankfull
+            ->where('carodometer', '<=', $endOdo)      // exclude the last tankfull
             ->where('expensestype', $expensesFuelType->id)
             ->orderBy('carodometer')
             ->get();
+        // dd($records);
 
         /** STEP 4 — Calculate odometer progression per fuel type */
         $otherFuelDistance = 0;
@@ -65,32 +68,14 @@ class FuelConsumptionService
         $totalFuelCost = 0;
         $lastOdo = $startOdo;
 
-        /*foreach ($records as $rec) {
-            $stepDistance = max(0, $rec->carodometer - $lastOdo);
-            // dd($stepDistance);
-
-            if ($rec->expensestype != $fuelType) {
-                // distance driven on a different fuel → subtract it
-                $otherFuelDistance += $stepDistance;
-            } else {
-                // same fuel → add qty + cost
-                $totalFuelQty  += $rec->expensesqty;
-                $totalFuelCost += $rec->expensescost;
-            }
-
-            $lastOdo = $rec->carodometer;
-        }*/
-        // dd($lastOdo);
-
-        /** STEP 4 — Real fuel distance */
-        // $realDistance = $totalDistance - $otherFuelDistance;
-
         foreach ($records as $rec) {
             $totalFuelQty  += $rec->expensesqty;
             $totalFuelCost += $rec->expensescost;
-        }
+        }        
 
         $realDistance = $totalDistance;
+
+        // dd($realDistance);
 
         if ($realDistance <= 0) return null;
 
