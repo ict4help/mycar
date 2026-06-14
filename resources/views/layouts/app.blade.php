@@ -15,26 +15,6 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
-    @php
-        use Illuminate\Support\Facades\Schema;
-        use Illuminate\Support\Facades\DB;
-
-        // Check if the app is installed before touching the DB
-        if (file_exists(storage_path('installed.lock'))) {
-
-            if (Schema::hasTable('settings')) {
-                $appname = DB::table('settings')->orderBy('id', 'desc')->value('app_name');
-                $descstatus = DB::table('settings')->orderBy('id', 'desc')->value('descstatus');
-                $docstatus = DB::table('settings')->orderBy('id', 'desc')->value('docstatus');
-            }
-        }else{
-            $appname = null;
-            $policytermstatus = null;
-            $descstatus = null;
-            $docstatus = null;
-        }
-    @endphp
-
     @include('partials.stylesheets')
     
 </head>
@@ -55,6 +35,20 @@
             <div class="row">
                 <div class="mt-3">
                     <div style="margin-left: 90px;">
+                        <!-- Maintenance Mode -->
+                        @if(isset($appMaintenanceStatus) && $appMaintenanceStatus === 'Enabled' && Auth::check() && Auth::user()->role == 'Admin')
+                            <div class="alert alert-warning d-flex justify-content-between align-items-center mb-4" style="border-radius:0;">
+                                <span>
+                                    ⚠️ {{ __('general.Maintenance_Mode') }}
+                                </span>
+                                <form method="POST" action="{{ route('admin.maintenance.toggle') }}" class="no-change-detection">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-{{ $appMaintenanceStatus === 'Enabled' ? 'danger' : 'success' }}">
+                                        {{ $appMaintenanceStatus === 'Enabled' ? 'Disable Maintenance' : 'Enable Maintenance' }}
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
                         @include('partials.messagess')
                     </div>
                     @yield('content')

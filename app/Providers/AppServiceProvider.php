@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\View;
 use Carbon\Carbon;
 use App\Models\CronJob;
 use App\Models\CarService;
+use App\Models\Setting;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
     {
         //
         // Only try if the settings table exists (prevents error during migrations)
+        $setting = null;
+        $maintenanceStatus = 'Disabled';
+        $appname = 'MyCar';
+        $descstatus = 'Disabled';
+        $docstatus = 'Disabled';
+        $policytermstatus = 'Enabled';
         $timezone = null;
 
         if (!file_exists(storage_path('installed.lock'))) {
@@ -38,13 +45,32 @@ class AppServiceProvider extends ServiceProvider
         if (file_exists(storage_path('installed.lock'))) {
             try {
                 if (Schema::hasTable('settings')) {
+                    $setting = Setting::orderBy('id', 'desc')->first();
+                    $maintenanceStatus = $setting->maintenancestatus ?? 'Disabled';
+                    $appname = 'MyCar';
+                    $descstatus = $setting->descstatus ?? 'Disabled';
+                    $docstatus = $setting->docstatus ?? 'Disabled';
+                    $policytermstatus = $setting->policytermstatus ?? 'Disabled';
                     $timezone = DB::table('settings')->orderBy('id', 'desc')->value('timezone');
                 }
             } catch (\Exception $e) {
                 // Optional: log the error or handle silently
+                $setting = null;
+                $maintenanceStatus = 'Disabled'; // fallback value if migrating
+                $appname = 'MyCar';
+                $descstatus = 'Disabled';
+                $docstatus = 'Disabled';
+                $policytermstatus = 'Enabled';
                 $timezone = null;
             }
         }
+
+        View::share('setting', $setting);
+        View::share('appMaintenanceStatus', $maintenanceStatus);
+        View::share('appname', $appname);
+        View::share('descstatus', $descstatus);
+        View::share('docstatus', $docstatus);
+        View::share('policytermstatus', $policytermstatus);
 
         // Pass $statusAlert to Navigation Bar        
         View::composer('*', function ($view) {

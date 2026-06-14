@@ -43,7 +43,7 @@
                     @endif
                 </div>
 
-                <div class="col-sm-4 mb-4">
+                <div class="col-sm-3 mb-4">
                     <label class="input-group mb-1" for="profileStatus">{{ __('general.Status') }}</label>
                     @if(Auth::user()->role == 'Admin')
                     <select class="form-select" name="status" id="profileStatus" aria-label="profileStatus">
@@ -59,27 +59,29 @@
                     @endif
                 </div>
 
-                <div class="col-sm-4 mb-4">
+                <div class="col-sm-3 mb-4">
                     <label class="input-group mb-1" for="profileLanguage">{{ __('general.Language') }}</label>
                     <input type="text" name="language" minlength="0" maxlength="10" value="{{ old('language', $profile->language ?? '') }}" id="profileLanguage" class="form-control" aria-label="profileLanguage" placeholder="{{ __('en, ro...') }}" required>
                 </div>
 
-                <div class="col-sm-4 mb-4">
+                <div class="col-sm-3 mb-4">
                     <label class="form-label mb-1" for="profilePassword">{{ __('general.Password') }}</label>
                     <input type="password" name="password" minlength="6" maxlength="20" pattern="^\S+$" title="{{ __('general.No_Space') }}" id="profilePassword" class="form-control" aria-label="profilePassword" autocomplete="new-password" placeholder="{{ __('general.No_Space') }}">
                 </div>
 
-                <div class="col-sm-4 mb-4 form-group">
+                <div class="col-sm-3 mb-4 form-group">
                     <label class="form-label mb-1" for="passwordConfirm">{{ __('general.Confirm_Password') }}</label>
                     <input id="passwordConfirm" type="password" minlength="6" maxlength="20" class="form-control" name="password_confirmation" autocomplete="new-password" placeholder="{{ __('general.No_Space') }}">
-                </div>
+                </div>                
 
             </div>
         </div>
             <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
             <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
             <a href="{{ route('dashboard') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
-    </form>
+    </form><hr>
+
+    @include('profile.QR')
 
 </div>
 

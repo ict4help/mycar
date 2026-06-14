@@ -10,7 +10,7 @@ class Setting extends Model
     use HasFactory;
 
     protected $table = 'settings';
-    protected $fillable = ['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
+    protected $fillable = ['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'maintenancestatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand', 'appversion', 'created_by', 'updated_by'];
 
     public static function boot()
     {

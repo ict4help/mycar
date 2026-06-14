@@ -87,6 +87,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::view('/profile/security', 'profile.security')->name('security');
 
     //Car Garage
     Route::resource('cargarage', 'App\Http\Controllers\CarGaragesController');
@@ -153,6 +154,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/update/logs', [SettingsController::class, 'showUpdateLogs'])->name('update.logs');
     Route::post('/run-update-cleanup', [SettingsController::class, 'runCleanup'])->name('update.cleanup');
     Route::get('/update/download', [SettingsController::class, 'downloadZip'])->name('update.download');
+    Route::post('/admin/maintenance-toggle', [App\Http\Controllers\SettingsController::class, 'toggleMaintenance'])->name('admin.maintenance.toggle');
 
     //Save or Get file
     Route::get('/uploadCar/{filename}', [FilesController::class, 'getCarImage'])->name('uploadCar.getCarImage');

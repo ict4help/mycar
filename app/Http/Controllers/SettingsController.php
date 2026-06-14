@@ -103,7 +103,7 @@ class SettingsController extends Controller
     public function update(Request $request, Setting $setting)
     {
         //
-        $data = $request::only(['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand']);
+        $data = $request::only(['app_name', 'app_email', 'app_link', 'registrationstatus', 'descstatus', 'docstatus', 'maintenancestatus', 'timezone', 'license', 'licenseserverpath', 'cronjobartisancommand']);
 
         foreach ($data as $key => $value) {
             if ($setting->$key != $value) {
@@ -113,7 +113,7 @@ class SettingsController extends Controller
 
         $setting->save();
 
-        return redirect()->back()->with('success', __('Setting.Updated_Successfully'));
+        return redirect()->back()->with('success', __('general.Updated_Successfully'));
     }
 
     /**
@@ -441,5 +441,16 @@ class SettingsController extends Controller
         } catch (\Exception $e) {
             abort(404, 'Failed to fetch update file.');
         }
+    }
+
+    public function toggleMaintenance(Request $request)
+    {
+        $setting = Setting::first();
+
+        // Toggle maintenance mode
+        $setting->maintenancestatus = $setting->maintenancestatus === 'Enabled' ? 'Disabled' : 'Enabled';
+        $setting->save();
+
+        return back()->with('success', 'Maintenance mode updated successfully!');
     }
 }

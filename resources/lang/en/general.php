@@ -36,6 +36,10 @@ return [
 
     //Login
     'Account_Disabled' => 'Your account is Disabled. Please contact the administrator!',
+    'Two_Factor_Authentication' => 'Two Factor Authentication',
+    'Scan_QR_Code' => 'Scan this QR Code',
+    'Use_Authenticator' => 'Use Google Authenticator / Microsoft Authenticator',
+    '2FA_Enabled' => '2FA is Enabled',
 
     //User
     'User' => 'User',
@@ -64,7 +68,9 @@ return [
     'View' => 'View',
     'Create' => 'Create',
     'Edit' => 'Edit',
+    'Enable' => 'Enable',
     'Enabled' => 'Enabled',
+    'Disabled' => 'Disable',
     'Disabled' => 'Disabled',
     'Add_Car' => 'Add Car',
     'Total_Cars' => 'Total Cars',
@@ -97,6 +103,8 @@ return [
     'Completed_With_Success' => 'Completed With Success!',
     'This_Command_Is_Prohibited' => 'This command is prohibited',
     'Edit_Admin_Account_Not_Allowed' => 'Editing the main Admin or User accounts is not allowed.',
+    '2FA_Confirm_Password' => 'This is a secure area of the application. Please confirm your password before continuing.',
+    'Confirm' => 'Confirm',
 
     //Menu
     'Forbiden_Page_Access_User' => 'Forbiden access on this page. Contact Admin.',
@@ -304,9 +312,10 @@ return [
     'Google_Analytic_Code' => "Analytic Code",
     'Google_Analytic_Code_Placeholder' => '<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=your_ID_here"></script>...',
     'Google_Analytic_Status' => "Analytic Status",
+    'PayPal_Donation_Button_Status' => 'Show PayPal Donation Button',
     'App_Maintenance' => "App Maintenance",
     'App_Maintenance_Mode' => "Maintenance Mode",
-    'PayPal_Donation_Button_Status' => 'Show PayPal Donation Button',
+    'Maintenance_Mode' => 'The site is currently in maintenance mode. Only Admin can access the site.',
     'Policy_Terms_Status' => 'Show Policy Terms',
     'Registration_Form_Status' => 'Allow Registration',
     'Desc_Status' => 'Show Description',

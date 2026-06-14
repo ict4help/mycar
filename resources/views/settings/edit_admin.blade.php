@@ -22,7 +22,7 @@
 					<input type="text" name="app_link" id="appLink" value="{{ $setting->app_link }}" class="form-control" aria-label="appName" required="true" placeholder="http://...">
 				</div>
 			</div>
-            <div class="col-md-4">
+            <div class="col-md-3">
 				<div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
                     <label class="input-group-text text-success" for="statusRegistration">{{ __('general.Registration_Form_Status') }}</label>
                     <select class="form-select" name="registrationstatus" id="statusRegistration" aria-label="statusRegistration" required>
@@ -37,7 +37,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
 				<div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
                     <label class="input-group-text text-success" for="statusDesc">{{ __('general.Desc_Status') }}</label>
                     <select class="form-select" name="descstatus" id="statusDesc" aria-label="statusDesc" required>
@@ -52,7 +52,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
 				<div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
                     <label class="input-group-text text-success" for="statusDoc">{{ __('general.Doc_Status') }}</label>
                     <select class="form-select" name="docstatus" id="statusDoc" aria-label="statusDoc" required>
@@ -62,6 +62,21 @@
                         @foreach ($docstatus2 as $docstatus1)
                             <option value="{{ $docstatus1 }}" {{ $setting->docstatus === $docstatus1 ? 'selected' : '' }}>
                                 {{ __($docstatus1) }}
+                            </option>
+                        @endforeach            
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+				<div class="card mb-3 shadow p-2 bg-body-tertiary rounded">
+                    <label class="input-group-text text-success" for="statusDoc">{{ __('general.App_Maintenance_Mode') }}</label>
+                    <select class="form-select" name="maintenancestatus" id="statusDoc" aria-label="statusDoc" required>
+                        @php
+                            $maintenancestatus2 = ['Enabled', 'Disabled'];
+                        @endphp
+                        @foreach ($maintenancestatus2 as $maintenancestatus1)
+                            <option value="{{ $maintenancestatus1 }}" {{ $setting->maintenancestatus === $maintenancestatus1 ? 'selected' : '' }}>
+                                {{ __($maintenancestatus1) }}
                             </option>
                         @endforeach            
                     </select>

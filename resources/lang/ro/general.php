@@ -36,6 +36,10 @@ return [
 
     //Login
     'Account_Disabled' => 'Contul dumneavoastra este Dezactivat. Va rugam sa contactați administratorul!',
+    'Two_Factor_Authentication' => 'Autentificare cu doi factori',
+    'Scan_QR_Code' => 'Scaneaza codul QR',
+    'Use_Authenticator' => 'Foloseste Google Authenticator / Microsoft Authenticator',
+    '2FA_Enabled' => 'Autentificare cu doi factori este Activa',
 
     //User
     'User' => 'User',
@@ -64,7 +68,9 @@ return [
     'View' => 'Vizualizeaza',
     'Create' => 'Adauga',
     'Edit' => 'Editeaza',
+    'Enable' => 'Activeaza',
     'Enabled' => 'Activat',
+    'Disable' => 'Dezactiveaza',
     'Disabled' => 'Dezactivat',
     'Add_Car' => 'Adauga masina',
     'Total_Cars' => 'Total masini',
@@ -97,6 +103,8 @@ return [
     'Completed_With_Success' => 'Executat cu succes!',
     'This_Command_Is_Prohibited' => 'Comanda este interzisa!',
     'Edit_Admin_Account_Not_Allowed' => 'Editarea contului Admin sau User este interzisa',
+    '2FA_Confirm_Password' => 'Aceasta este o zona securizata a aplicatiei. Va rugam sa confirmati parola inainte de a continua.',
+    'Confirm' => 'Confirm',
 
     //Menu
     'Settings' => 'Setari',
@@ -305,8 +313,9 @@ return [
     'Google_Analytic_Code' => "Analytic Code",
     'Google_Analytic_Code_Placeholder' => '<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=your_ID_here"></script>...',
     'Google_Analytic_Status' => "Analytic Status",
-    'App_Maintenance' => "App Maintenance",
-    'App_Maintenance_Mode' => "Maintenance Mode",
+    'App_Maintenance' => "Aplicatie in constructie/intretinere",
+    'App_Maintenance_Mode' => "Mod constructie/intretinere",
+    'Maintenance_Mode' => 'Site-ul este în prezent in modul de intretinere. Doar Admin poate accesa site-ul.',
     'PayPal_Donation_Button_Status' => 'Arata butonul de PayPal Donatie',
     'Policy_Terms_Status' => 'Arata Confidentialitate si Termenii',
     'Registration_Form_Status' => 'Permite Inregistrarea',

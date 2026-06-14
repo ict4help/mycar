@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // \App\Http\Middleware\CheckAdminOfficeMiddleware::class,
             \App\Http\Middleware\InstallLockMiddleware::class,
             \App\Http\Middleware\CheckInstallationMiddleware::class,
+            \App\Http\Middleware\MaintenanceMode::class,
         ]);
         $middleware->alias([
             'check.admin.office' => \App\Http\Middleware\CheckAdminOfficeMiddleware::class,

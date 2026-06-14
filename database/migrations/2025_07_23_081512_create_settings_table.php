@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('registrationstatus', 8);
             $table->string('descstatus', 8);
             $table->string('docstatus', 8);
+            $table->string('maintenancestatus', 8);
             $table->string('timezone', 45);
             $table->string('licenseserverpath', 100);
             $table->string('license', 45);
@@ -39,6 +40,7 @@ return new class extends Migration
                 'registrationstatus' => 'Disabled',
                 'descstatus' => 'Enabled',
                 'docstatus' => 'Enabled',
+                'maintenancestatus' => 'Disabled',
                 'timezone' => 'UTC',
                 'licenseserverpath' => 'https://pms.allinsidemarket.eu',
                 'license' => '0',
