@@ -373,8 +373,10 @@ return [
     'Interval' => 'Interval',
     'Remindbefore_Days' => 'Alerta zile inainte',
     'Lastrun_At' => 'Ultima rulare',
+    'Nextrun_At' => 'Urmatoarea rulare',
     'day' => 'Zi',
     'month' => 'Luna',
     'year' => 'An',
+    'Start_Date' => 'Data start',
 
 ];

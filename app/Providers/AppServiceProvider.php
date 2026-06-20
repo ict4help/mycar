@@ -82,31 +82,19 @@ class AppServiceProvider extends ServiceProvider
 
                 foreach ($cronjobs as $job) {
 
-                    // Last service for this car and service type
-                    $lastService = CarService::where('carid', $job->car_id)
-                        ->where('servicetype', $job->servicetype_id)
-                        ->orderByDesc('servicedate')
-                        ->first();
+                    // Next due date
+                    $nextDueDate = \Carbon\Carbon::parse($job->nextrun_at);
 
-                    if (!$lastService) continue;
-
-                    $serviceDate = Carbon::parse($lastService->servicedate);
                     $period = strtolower($job->period); // 'daily', 'monthly', 'yearly'
 
-                    // Next due date
-                    $nextDue = match ($period) {
-                        'day' => $serviceDate->copy()->addDays($job->interval),
-                        'monthy' => $serviceDate->copy()->addMonths($job->interval),
-                        'year' => $serviceDate->copy()->addYears($job->interval),
-                    };
-
                     // Trigger reminder
-                    $triggerDate = $nextDue->copy()->subDays($job->remindbefore_days);
+                    $triggerDate = $nextDueDate->copy()->subDays($job->remindbefore_days);
 
                     // Check if now is within reminder window
-                    if ($now >= $triggerDate && $now <= $nextDue) {
+                    if ($now >= $triggerDate && $now <= $nextDueDate) {
                         $statusAlert++;
                     }
+                    // dd($statusAlert);
                 }
             }
 

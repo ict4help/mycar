@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use App\Models\CronJob;
-use App\Models\CarService;
+use App\Models\CarServiceType;
 use App\Models\CarGarage;
 
 class CronJobsController extends Controller
@@ -25,17 +26,19 @@ class CronJobsController extends Controller
      */
     public function create()
     {
-        // Get IDs of services already linked to CronJobs
+        /*// Get IDs of services already linked to CronJobs
         $cronServiceIds = CronJob::pluck('service_id')->toArray();
 
         // Only get services not already in CronJobs
         $services = CarService::mine()
             ->whereNotIn('id', $cronServiceIds)
-            ->get();
+            ->get();*/
+
+        $servicetypes = CarServiceType::mine()->get();
 
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.create', compact('services', 'cars'));
+        return view('cronjob.create', compact('servicetypes', 'cars'));
     }
 
     /**
@@ -44,16 +47,27 @@ class CronJobsController extends Controller
     public function store(Request $request)
     {
         //
-        /*CronJob::create([
+        $baseDate = Carbon::parse($request->startdate);
+
+        $nextRunAt = match (strtolower($request->period)) {
+            'day'   => $baseDate->copy()->addDays($request->interval),
+            'month' => $baseDate->copy()->addMonths($request->interval),
+            'year'  => $baseDate->copy()->addYears($request->interval),
+            default => throw new \Exception("Unknown period: {$request->period}"),
+        };
+        
+        CronJob::create([
             'car_id' => $request->car_id,
             'servicetype_id' => $request->servicetype_id,
+            'startdate' => $request->startdate,
             'period' => $request->period,
             'interval' => $request->interval,
             'remindbefore_days' => $request->remindbefore_days,
+            'nextrun_at' => $nextRunAt,
             'created_by' => auth()->id(),
-        ]);*/
+        ]);
 
-        CronJob::create($request->all());
+        // CronJob::create($request->all());
 
         return redirect()->route('cronjob.index')->with('success', 'Saved');
     }
@@ -65,10 +79,10 @@ class CronJobsController extends Controller
     {
         //
         $cronjob = CronJob::findOrFail($id);
-        $services = CarService::mine()->get();
+        $servicetypes = CarServiceType::mine()->get();
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.show', compact('cronjob', 'services', 'cars'));
+        return view('cronjob.show', compact('cronjob', 'servicetypes', 'cars'));
     }
 
     /**
@@ -78,7 +92,7 @@ class CronJobsController extends Controller
     {
         $cronjob = CronJob::findOrFail($id);
 
-        // Get IDs of services already linked to other CronJobs, excluding this one
+        /*// Get IDs of services already linked to other CronJobs, excluding this one
         $cronServiceIds = CronJob::where('id', '!=', $cronjob->id)
             ->pluck('service_id')
             ->toArray();
@@ -87,11 +101,13 @@ class CronJobsController extends Controller
         $services = CarService::mine()
             ->whereNotIn('id', $cronServiceIds)
             ->orWhere('id', $cronjob->service_id)
-            ->get();
+            ->get();*/
+
+        $servicetypes = CarServiceType::mine()->get();
 
         $cars = CarGarage::mine()->get();
 
-        return view('cronjob.edit', compact('cronjob', 'services', 'cars'));
+        return view('cronjob.edit', compact('cronjob', 'servicetypes', 'cars'));
     }
 
     /**
@@ -102,7 +118,32 @@ class CronJobsController extends Controller
         //
         $cronjob = CronJob::findOrFail($id);
 
-        $cronjob->update($request->all());
+        $baseDate = Carbon::parse($request->startdate);
+
+        // Due to the hereunder error
+        // Carbon\Carbon::rawAddUnit(): Argument #3 ($value) must be of type int|float, string given
+        // We make the interval int even in DB is int but Carbon return as sttring
+        // ...because Carbon normally accepts numeric strings in many cases
+        $interval = (int) $request->interval;
+
+        $newNextRunAt = match (strtolower($request->period)) {
+            'day'   => $baseDate->copy()->addDays($interval),
+            'month' => $baseDate->copy()->addMonths($interval),
+            'year'  => $baseDate->copy()->addYears($interval),
+            default => throw new \Exception("Unknown period: {$request->period}"),
+        };
+
+        // dd($newNextRunAt);
+
+        $cronjob->update([
+            'startdate' => $request->startdate,
+            'period' => $request->period,
+            'interval' => $request->interval,
+            'remindbefore_days' => $request->remindbefore_days,
+            'nextrun_at' => $newNextRunAt,
+        ]);
+
+        // $cronjob->update($request->all());
 
         return redirect()->route('cronjob.index')->with('success', 'Updated');
     }

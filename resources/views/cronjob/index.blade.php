@@ -26,10 +26,12 @@ use Carbon\Carbon;
                         <th>{{ __('general.ID') }}</th>
                         <th>{{ __('general.Car_Name') }}</th>
                         <th>{{ __('general.Car_Service_Type') }}</th>
+                        <th>{{ __('general.Start_Date') }}</th>
                         <th>{{ __('general.Period') }}</th>               
                         <th>{{ __('general.Interval') }}</th>
                         <th>{{ __('general.Remindbefore_Days') }}</th>
                         <th>{{ __('general.Lastrun_At') }}</th>
+                        <th>{{ __('general.Nextrun_At') }}</th>
                         <th>{{ __('general.Created_By') }}</th>
                         <th>{{ __('general.Updated_By') }}</th>
                         <th>{{__('general.Options') }}</th>
@@ -46,29 +48,24 @@ use Carbon\Carbon;
                                     $now = \Carbon\Carbon::now();
                                     $isAlert = false;
 
-                                    if ($cronjob->service && $cronjob->service->carServiceType) {
-                                        $serviceDate = \Carbon\Carbon::parse($cronjob->service->servicedate);
-                                        $period = strtolower($cronjob->period);
+                                    $nextDueDate = \Carbon\Carbon::parse($cronjob->nextrun_at);
 
-                                        $nextDue = match ($period) {
-                                            'day' => $serviceDate->copy()->addDays($cronjob->interval),
-                                            'month' => $serviceDate->copy()->addMonths($cronjob->interval),
-                                            'year' => $serviceDate->copy()->addYears($cronjob->interval),
-                                        };
+                                    $period = strtolower($cronjob->period);
 
-                                        $triggerDate = $nextDue->copy()->subDays($cronjob->remindbefore_days);
+                                    $triggerDate = $nextDueDate->copy()->subDays($cronjob->remindbefore_days);
 
-                                        $isAlert = $now >= $triggerDate && $now <= $nextDue;
-                                    }
+                                    $isAlert = $now >= $triggerDate && $now <= $nextDueDate;
                                 @endphp
 
                                 <td class="{{ $isAlert ? 'bg-danger text-white' : '' }}">
-                                    {!! $cronjob->service->carServiceType->name ?? '' !!}
+                                    {!! $cronjob->serviceType->name ?? '' !!}
                                 </td>
+                                <td>{!! $cronjob->startdate !!}</td>
                                 <td>{{ __('general.' . ($cronjob->period)) }}</td>
                                 <td>{!! $cronjob->interval !!}</td>
                                 <td>{!! $cronjob->remindbefore_days !!}</td>
-                                <td>{!! $cronjob->lastrun_at !!}</td>                       
+                                <td>{!! $cronjob->lastrun_at !!}</td>
+                                <td>{!! $cronjob->nextrun_at !!}</td>                      
                                 <td>{!! $cronjob->userCreated['name'] ?? ''!!}</td>
                                 <td>{!! $cronjob->userUpdated['name'] ?? ''!!}</td>
                                 <td>

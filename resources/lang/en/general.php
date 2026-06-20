@@ -371,8 +371,10 @@ return [
     'Interval' => 'Interval',
     'Remindbefore_Days' => 'Remind Before Days',
     'Lastrun_At' => 'Last Run At',
-    'day' => 'Day', //PHP is case sensitive and get error on cronjob - Unhandled match case Daily - So, we use daily - 👉 match() in PHP is STRICT (case-sensitive + exact match)
+    'Nextrun_At' => 'Next Run At',
+    'day' => 'Day',
     'month' => 'Month',
     'year' => 'Year',
+    'Start_Date' => 'Start Date',
 
 ];

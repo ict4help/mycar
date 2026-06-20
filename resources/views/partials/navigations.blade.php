@@ -13,7 +13,7 @@
 	    		{{-- Alerts icon --}}
 				<a href="{{route('cronjob.index')}}" type="button position-relative" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{ __('general.Alerts') }}">
 					@if($statusAlert > 0)
-						<i class="bi bi-exclamation-circle-fill top-0 position-absolute text-danger fs-3 pulse-alert"></i>
+						<i class="bi bi-exclamation-circle-fill top-0 mt-1 position-absolute text-danger bg-white rounded fs-4 pulse-alert"></i>
 					@endif
 				</a>					
 				{{-- Offcanvas toggler --}}

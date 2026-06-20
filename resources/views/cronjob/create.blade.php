@@ -23,13 +23,18 @@
                 </select>
             </div>
 
-            <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carService">{{ __('general.Car_Service') }}</label>
-                <select class="form-select" name="service_id" id="carService" aria-label="carService" required>
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="carServiceType">{{ __('general.Car_Service_Type') }}</label>
+                <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
                     <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($services as $service) <option value="{{ $service->id }}">{{ $service->carServiceType->name }}</option>@endforeach
+                    @foreach($servicetypes as $servicetype) <option value="{{ $servicetype->id }}">{{ $servicetype->name }}</option>@endforeach
                 </select>
-            </div>            
+            </div>
+
+            <div class="col-sm-2 mb-4">
+                <label class="input-group mb-1" for="startDate">{{ __('general.Start_Date') }}</label>
+                <input type="date" name="startdate" value="{{ old('startdate') }}" id="startDate" class="form-control" aria-label="startDate" required>
+            </div>
 
             <div class="col-sm-4 mb-4">
                 <label>{{ __('general.Period') }}</label>

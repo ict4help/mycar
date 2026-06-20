@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+use Carbon\Carbon as Carbon;
+@endphp
+
 @section('content')
 
 <title>{{ __('general.Alerts') }}</title>
@@ -28,17 +32,22 @@
                 </select>
             </div>
 
-            <div class="col-sm-6 mb-4">
-                <label class="input-group mb-1" for="carService">{{ __('general.Car_Service') }}</label>
-                <select class="form-select" name="service_id" id="carService" aria-label="carService" required>
-                    @foreach($services as $service)
-                        <option value="{{ $service->id }}"
-                            @if($service->id == $cronjob->service_id) selected @endif>
-                            {{ $service->carServiceType->name }}
+            <div class="col-sm-4 mb-4">
+                <label class="input-group mb-1" for="carServiceType">{{ __('general.Car_Service_Type') }}</label>
+                <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
+                    @foreach($servicetypes as $servicetype)
+                        <option value="{{ $servicetype->id }}"
+                            @if($servicetype->id == $cronjob->servicetype_id) selected @endif>
+                            {{ $servicetype->name }}
                         </option>
                     @endforeach
                 </select>
-            </div>            
+            </div>
+
+            <div class="col-sm-2 mb-4">
+                <label class="input-group mb-1" for="startDate">{{ __('general.Start_Date') }}</label>
+                <input type="date" name="startdate" value="{{ Carbon::parse($cronjob->startdate)->format('Y-m-d')}}" id="startDate" class="form-control" aria-label="startDate" required>
+            </div>
 
             <div class="col-sm-4 mb-4">
                 <label>{{ __('general.Period') }}</label>
