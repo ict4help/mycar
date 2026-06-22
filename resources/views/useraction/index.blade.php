@@ -4,11 +4,13 @@
 
 @section('content')
 
-@if(Auth::user()->role_id == 1)
+@if(Auth::user()->role == 'Admin')
 
-    <div class="fs-4"><b>{{ __('UserAction')}}</b>
+<div class="shadow p-2 mt-2 bg-body-tertiary rounded">
+
+    <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-file-earmark-text"></i> {{ __('general.UserAction')}}</b>
         <i class="bi bi-arrow-right-circle"></i>
-        <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-danger" onclick="return confirm('{{__('Delete Confirm')}}');">{{__('Delete All')}}</a>
+        <a href="{{ route('useraction.DeleteAll') }}" class="btn btn-sm btn-danger" onclick="return confirm('{{__('general.Delete_Confirm')}}');">{{__('general.Delete_All')}}</a>
     </div><hr>
 
     <div class="p-3">
@@ -18,10 +20,9 @@
                         <!-- <th style="text-align:center;"><input type="checkbox" id="select-all" /></th> -->
                         <th>{{ __('ID') }}</th>
                         <th>{{ __('User') }}</th>
-                        <th>{{ __('Username') }}</th>
                         <th>{{ __('Action') }}</th>
                         <th>{{ __('App Table') }}</th>
-                        <th>{{ __('Model Rec ID') }}</th>
+                        <th>{{ __('Table Rec ID') }}</th>
                         <th>{{ __('Record IP') }}</th>
                         <th>{{ __('Created_at') }}</th>
                         <th>{{ __('Options') }}</th>
@@ -33,11 +34,10 @@
                         @foreach ($useractions as $useraction)
                             <tr data-entry-id="{{ $useraction->id }}">
                                 <td>{{ $useraction->id }}</td>
-                                <td>{!! $useraction->userActionName['name'] ?? ''!!}</td>
-                                <td>{{ $useraction->user_name }}</td>
+                                <td>{!! $useraction->user['name'] ?? ''!!}</td>
                                 <td>{{ $useraction->action }}</td>
                                 <td>{{ $useraction->app_table }}</td>
-                                <td>{{ $useraction->model_id }}</td>
+                                <td>{{ $useraction->app_record_id }}</td>
                                 <td>{{ $useraction->ip }}</td>
                                 <td>{{ $useraction->created_at }}</td>
                                 <td>
@@ -45,7 +45,7 @@
                                         <form method="POST" action="{{ route('useraction.destroy',[$useraction->id]) }}" style="display: inline;" onclick="return confirm('{{__('Delete Confirm')}}');">
                                         @csrf
                                         @method ('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><div class="{{ $icondelete }}"></div></img></button>
+                                        <button class="btn btn-sm btn-outline-danger" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="{{__('Delete')}}"><i class="bi bi-trash3-fill"></i></button>
                                         </form>
                                     </div>
                                 </td>

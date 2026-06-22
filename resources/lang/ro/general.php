@@ -366,6 +366,9 @@ return [
     'View_Item' => 'Vizualizeaza produsul',
     'Check_Restore_Stock' => 'Va rugam sa verificati stocul si sa reaprovizionati daca este necesar.',
 
+    //Menu
+    'UserAction' => 'Loguri',
+
     //CronJob
     'CronJob' => 'CronJob',
     'Alerts' => 'Alerte',

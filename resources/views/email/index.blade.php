@@ -2,8 +2,6 @@
 
 @section('content')
 
-<?php use App\Models\EmailLog;?>
-
 @if(Auth::user()->role == 'Admin')
 
 <title>{{ __('general.Email_Logs') }}</title>

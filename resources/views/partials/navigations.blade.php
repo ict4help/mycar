@@ -97,7 +97,6 @@
 							{{ __('general.Types') }}
 							</a>
 						</div>
-						<br>
 
 						<!-- Description Status -->
 						@if ($descstatus === 'Enabled')
@@ -119,6 +118,13 @@
 							<a href="{{ route('emaillog.index') }}" class="btn border-bottom text-start" style="width: 12rem;" type="button">
 								<div class="p-1">
 									{{ __('general.Email_Logs') }}
+								</div>
+							</a>
+						</div>
+						<div class="dropdown mt-3">
+							<a href="{{ route('useraction.index') }}" class="btn border-bottom text-start" style="width: 12rem;" type="button">
+								<div class="p-1">
+									{{ __('general.UserAction') }}
 								</div>
 							</a>
 						</div>
