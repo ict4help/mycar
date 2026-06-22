@@ -51,7 +51,7 @@ class CarGaragesController extends Controller
     public function create()
     {
         //
-        $carcount = DB::table('car_garages')->where('created_by', Auth::user()->id)->count();
+        $carcount = CarGarage::mine()->count();
         $carfueltypes = CarFuelType::mine()->orderBy('name', 'asc')->get();
         $carfuelunits = CarFuelUnit::mine()->orderBy('name', 'asc')->get();
         $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
@@ -95,6 +95,7 @@ class CarGaragesController extends Controller
         $request->carnote = Request::get('carnote');
         $request->make_default = 'NO';
         $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
         // dd($request->carfueltype);
 
         $request->save();
@@ -259,7 +260,7 @@ class CarGaragesController extends Controller
         $request->carfuelunit = Request::get('carfuelunit');
         $request->cartankcapacity = Request::get('cartankcapacity');
         $request->carnote = Request::get('carnote');
-        $request->created_by = Auth::user()->id;
+        $request->updated_by = Auth::user()->id;
         $created_by = Auth::user()->id;
         // dd($request->carfueltype);
 

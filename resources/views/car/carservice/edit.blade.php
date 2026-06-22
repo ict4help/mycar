@@ -11,7 +11,7 @@ use Carbon\Carbon as Carbon;
 <div class="shadow p-2 text-start px-4"> 
 
         <div class="text-left fs-4" style="margin-left: 90px;">
-            <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Car_Service')}} | {{ __('general.Edit') }}</b>
+            <b><i class="bi bi-gear"></i> {{ __('general.Car_Service')}} | {{ __('general.Edit') }}</b>
         </div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('carservice.update', $carservice->id) }}">

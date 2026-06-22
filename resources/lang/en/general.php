@@ -376,5 +376,6 @@ return [
     'month' => 'Month',
     'year' => 'Year',
     'Start_Date' => 'Start Date',
+    'Cronjob_DB_Backup_Info' => 'When you run All Cron Jobs a Database Backup will be executed too and saved under Storage/app/dbbackups folder',
 
 ];

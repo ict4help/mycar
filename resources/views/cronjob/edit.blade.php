@@ -11,7 +11,7 @@ use Carbon\Carbon as Carbon;
 <div class="shadow p-2 text-start px-4"> 
 
         <div class="text-left fs-4" style="margin-left: 90px;">
-            <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Alerts')}} | {{ __('general.Create') }}</b>
+            <b><i class="bi bi-info-circle"></i> {{ __('general.Alerts')}} | {{ __('general.Create') }}</b>
         </div><hr>
 
     <form enctype="multipart/form-data" method="POST" action="{{ route('cronjob.update', $cronjob->id) }}">

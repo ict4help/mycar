@@ -7,7 +7,7 @@
 <div class="shadow p-2 text-start px-4"> 
 
         <div class="text-left fs-4" style="margin-left: 90px;">
-            <b><i class="bi bi-person-lines-fill"></i> {{ __('general.Types')}}</b>
+            <b><i class="bi bi-gear"></i> {{ __('general.Types')}}</b>
         </div><hr>
         
         <div class="row justify-content-sm-center">

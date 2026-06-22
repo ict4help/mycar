@@ -9,6 +9,7 @@
             </form>
         </div>
         <div class="card-body">
+            <div class="text-danger">{{ __('general.Cronjob_DB_Backup_Info') }}</div><hr>
             <form enctype="multipart/form-data" method="POST" action="{{ route('setting.update', $setting->id) }}">
                 @csrf
                 @method('PUT')

@@ -105,13 +105,22 @@ class CronJobAll extends Command
                 " -h\"$host\" -P\"$port\" -u\"$username\" -p\"$password\" \"$database\"" .
                 " > \"$outputPath\"" .
                 '"';
+
+            $logCommand = 'cmd /c "' .
+                '"' . $mysqldumpPath . '"' .
+                " -h\"$host\" -P\"$port\" -u\"$username\" -p\"********\" \"$database\"" .
+                " > \"$outputPath\"" .
+                '"';
         } else {
             // Linux / Mac
             $fullCommand =
                 "\"$mysqldumpPath\" -h\"$host\" -P\"$port\" -u\"$username\" -p\"$password\" \"$database\" > \"$outputPath\"";
+
+            $logCommand =
+                "\"$mysqldumpPath\" -h\"$host\" -P\"$port\" -u\"$username\" -p\"********\" \"$database\" > \"$outputPath\"";
         }
 
-        Log::debug("Executing backup command: $fullCommand");
+        Log::debug("Executing backup command: $logCommand");
 
         $output = [];
         $result = 0;

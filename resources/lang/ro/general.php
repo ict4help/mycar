@@ -378,5 +378,6 @@ return [
     'month' => 'Luna',
     'year' => 'An',
     'Start_Date' => 'Data start',
+    'Cronjob_DB_Backup_Info' => 'Cand se ruleaza toate CronJob se va salva si o Copie de Rezerva a Bazei de Date in folderul Storage/app/dbbackups',
 
 ];

@@ -7,7 +7,7 @@
 <div class="container">
     <div class="shadow p-2 mt-2 bg-body-tertiary rounded">
 
-        <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-ev-front-fill"></i> {{ __('general.Car_Service')}}</b>
+        <div class="text-left fs-4" style="margin-left: 90px;"><b><i class="bi bi-gear"></i> {{ __('general.Car_Service')}}</b>
             <i class="bi bi-arrow-right-circle"></i>
             <button class="btn btn-sm btn-dark text-white float-end">
                 <a href="{{route('carservice.create')}}">

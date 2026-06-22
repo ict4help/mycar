@@ -5,7 +5,7 @@
 <title>{{ __('general.Car_Shops') }}</title>
 
     <div class="text-left px-4 fs-4" style="margin-left: 90px;">
-        <b><i class="bi bi-building-fill"></i> {{ __('general.Car_Shops')}} | {{ __('general.View') }}</b>
+        <b><i class="bi bi-shop"></i> {{ __('general.Car_Shops')}} | {{ __('general.View') }}</b>
     </div><hr>
 
 <div class="container shadow-lg border p-4">
