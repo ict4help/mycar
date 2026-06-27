@@ -364,7 +364,7 @@ return [
     'Important' => 'Important',
     'View_Item' => 'View Item',
 
-    //Menu
+    //UserAction
     'UserAction' => 'UserAction',
 
     //CronJob
