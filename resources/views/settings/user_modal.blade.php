@@ -66,7 +66,7 @@
 
             </div>
         </div>
-            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Submit') }}">
+            <input type="submit" class="btn btn-sm btn-success" name="submit" value="{{ __('general.Update') }}">
             <a href="{{ url()->previous() }}" class="btn btn-sm btn-secondary">{{ __('general.BACK') }}</a>
             <a href="{{ route('home') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
         </form>

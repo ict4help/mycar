@@ -52,7 +52,6 @@ return [
     'No_Entries_in_Table' => 'Nu sunt inregistrari in tabel',
     'Save' => "Salveaza",
     'Saved' => "Salvat",
-    'Update' => "Actualizeaza",
     'Created_By' => 'Creat de',
     'Updated_By' => 'Actualizat de',
     'Created_Successfully' => 'Inregistrarea s-a creat cu succes!',

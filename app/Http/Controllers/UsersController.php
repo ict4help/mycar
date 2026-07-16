@@ -125,11 +125,16 @@ class UsersController extends Controller
         $emailcheck = Request::get('email');
         //dd($passwordcheck);
 
-        if (Request::get('email') === 'admin@admin.com' OR Request::get('email') === 'user@admin.com') {
+        Request::validate([
+            'email' => ['string', 'lowercase', 'email', 'max:45', 'unique:' . User::class],
+            // 'password' => ['required', Password::defaults()],
+        ]);
+
+        /*if (Request::get('email') === 'admin@admin.com' OR Request::get('email') === 'user@admin.com') {
 
             return redirect()->back()->with('error', __('general.Delete_Denied'));
 
-        }
+        }*/
 
         if($passwordcheck !== $passwordconfirmcheck) {
             return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
