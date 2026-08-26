@@ -81,10 +81,16 @@ class InstallationsController extends Controller
 
         File::put($envPath, $envContent);
 
+        config([
+            'database.connections.mysql.connection' => $request->db_connection,
+            'database.connections.mysql.host' => $request->db_host,
+            'database.connections.mysql.port' => $request->db_port,
+            'database.connections.mysql.database' => $request->db_database,
+            'database.connections.mysql.username' => $request->db_username,
+            'database.connections.mysql.password' => $request->db_password,
+        ]);
+
         Artisan::call('config:clear');
-        Artisan::call('cache:clear');
-        Artisan::call('view:clear');
-        Artisan::call('route:clear');
 
         try {
             \DB::purge();
