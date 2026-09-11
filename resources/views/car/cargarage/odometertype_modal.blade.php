@@ -1,9 +1,9 @@
 <!-- Modal -->
-<div class="modal fade" id="carodometerTypeModal" tabindex="-1" aria-labelledby="carodometerTypeModalLabel" aria-hidden="true">
+<div class="modal fade" id="carOdometerTypeModal" tabindex="-1" aria-labelledby="carodOmeterTypeModalLabel" aria-hidden="true">
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h1 class="modal-title fs-5" id="carodometerTypeModalLabel">{{ __('general.Car_Odometer_Type') }} | {{ __('general.Create') }}</h1>
+				<h1 class="modal-title fs-5" id="carOdometerTypeModalLabel">{{ __('general.Car_Odometer_Type') }} | {{ __('general.Create') }}</h1>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">

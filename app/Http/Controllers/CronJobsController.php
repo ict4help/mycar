@@ -78,7 +78,7 @@ class CronJobsController extends Controller
     public function show(string $id)
     {
         //
-        $cronjob = CronJob::findOrFail($id);
+        $cronjob = CronJob::mine()->findOrFail($id);
         $servicetypes = CarServiceType::mine()->get();
         $cars = CarGarage::mine()->get();
 
@@ -90,7 +90,7 @@ class CronJobsController extends Controller
      */
     public function edit(string $id)
     {
-        $cronjob = CronJob::findOrFail($id);
+        $cronjob = CronJob::mine()->findOrFail($id);
 
         /*// Get IDs of services already linked to other CronJobs, excluding this one
         $cronServiceIds = CronJob::where('id', '!=', $cronjob->id)
@@ -136,6 +136,7 @@ class CronJobsController extends Controller
         // dd($newNextRunAt);
 
         $cronjob->update([
+            'car_id' => $request->car_id,
             'startdate' => $request->startdate,
             'period' => $request->period,
             'interval' => $request->interval,

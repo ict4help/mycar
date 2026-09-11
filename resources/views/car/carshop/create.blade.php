@@ -22,10 +22,13 @@
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="locationName">{{ __('general.Car_Location_Name') }}</label>
-                <select class="form-select" name="locationname" id="locationName" aria-label="locationName" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($locationnames as $locationname) <option value="{{ $locationname->id }}">{{ $locationname->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="locationname" id="locationName" aria-label="locationName" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($locationnames as $locationname) <option value="{{ $locationname->id }}">{{ $locationname->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carLocationModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
         </div>
     </div>
@@ -33,6 +36,6 @@
         <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('carshop.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    @include('car.carlocation.carlocation_modal')
 </div>
 @stop

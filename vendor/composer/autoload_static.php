@@ -733,6 +733,7 @@ class ComposerStaticInit2ea1303d62510f6a93f18802869fac14
         'App\\Http\\Controllers\\SettingsController' => __DIR__ . '/../..' . '/app/Http/Controllers/SettingsController.php',
         'App\\Http\\Controllers\\Traits\\FileUploadTrait' => __DIR__ . '/../..' . '/app/Http/Controllers/Traits/FileUploadTrait.php',
         'App\\Http\\Controllers\\TypesController' => __DIR__ . '/../..' . '/app/Http/Controllers/TypesController.php',
+        'App\\Http\\Controllers\\UserActionsController' => __DIR__ . '/../..' . '/app/Http/Controllers/UserActionsController.php',
         'App\\Http\\Controllers\\UsersController' => __DIR__ . '/../..' . '/app/Http/Controllers/UsersController.php',
         'App\\Http\\Kernel' => __DIR__ . '/../..' . '/app/Http/Kernel.php',
         'App\\Http\\Middleware\\Authenticate' => __DIR__ . '/../..' . '/app/Http/Middleware/Authenticate.php',

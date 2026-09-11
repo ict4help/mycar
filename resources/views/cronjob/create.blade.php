@@ -25,10 +25,13 @@
 
             <div class="col-sm-4 mb-4">
                 <label class="input-group mb-1" for="carServiceType">{{ __('general.Car_Service_Type') }}</label>
-                <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
-                    <option value="" disabled selected>{{ __('general.Select') }}</option>
-                    @foreach($servicetypes as $servicetype) <option value="{{ $servicetype->id }}">{{ $servicetype->name }}</option>@endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="servicetype_id" id="carServiceType" aria-label="carServiceType" required>
+                        <option value="" disabled selected>{{ __('general.Select') }}</option>
+                        @foreach($servicetypes as $servicetype) <option value="{{ $servicetype->id }}">{{ $servicetype->name }}</option>@endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carServiceTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-2 mb-4">
@@ -63,6 +66,6 @@
         <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('cronjob.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    @include('car.carservicetype.carservicetype_modal')
 </div>
 @stop

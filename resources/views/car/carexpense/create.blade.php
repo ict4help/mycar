@@ -25,10 +25,13 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
-                    <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
-                        <option value="" disabled selected>{{ __('general.Select') }}</option>
-                        @foreach($shopnames as $shopname) <option value="{{ $shopname->id }}">{{ $shopname->name }}</option>@endforeach
-                    </select>
+                    <div class="mb-4 input-group">
+                        <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
+                            <option value="" disabled selected>{{ __('general.Select') }}</option>
+                            @foreach($shopnames as $shopname) <option value="{{ $shopname->id }}">{{ $shopname->name }}</option>@endforeach
+                        </select>
+                        <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carShopModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
                 </div>
 
                 <div class="col-sm-6 mb-4">
@@ -43,18 +46,24 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
-                    <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
-                        <option value="" disabled selected>{{ __('general.Select') }}</option>
-                        @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
-                    </select>
+                    <div class="mb-4 input-group">
+                        <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
+                            <option value="" disabled selected>{{ __('general.Select') }}</option>
+                            @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
+                        </select>
+                        <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carOdometerTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                    </div>
                 </div>
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="expensesType">{{ __('general.Car_Expense_Type') }}</label>
-                    <select class="form-select" name="expensestype" id="expensesType" aria-label="expensesType" required>
-                        <option value="" disabled selected>{{ __('general.Select') }}</option>
-                        @foreach($expensestypes as $expensestype) <option value="{{ $expensestype->id }}">{{ $expensestype->name }}</option>@endforeach
-                    </select>
+                    <div class="mb-4 input-group">
+                        <select class="form-select" name="expensestype" id="expensesType" aria-label="expensesType" required>
+                            <option value="" disabled selected>{{ __('general.Select') }}</option>
+                            @foreach($expensestypes as $expensestype) <option value="{{ $expensestype->id }}">{{ $expensestype->name }}</option>@endforeach
+                        </select>
+                        <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carExpenseTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                    </div>
                 </div>
 
                 <div class="col-sm-6 mb-4">
@@ -78,10 +87,13 @@
 
                 <div class="col-sm-6 mb-4">
                     <label class="input-group mb-1" for="carCurrency">{{ __('general.Currency') }}</label>
-                    <select class="form-select" name="currency" id="carCurrency" aria-label="carCurrency" required>
-                        <option value="" disabled selected>{{ __('general.Select') }}</option>
-                        @foreach($currencies as $currency) <option value="{{ $currency->id }}">{{ $currency->name }}</option>@endforeach
-                    </select>
+                    <div class="mb-4 input-group">
+                        <select class="form-select" name="currency" id="carCurrency" aria-label="carCurrency" required>
+                            <option value="" disabled selected>{{ __('general.Select') }}</option>
+                            @foreach($currencies as $currency) <option value="{{ $currency->id }}">{{ $currency->name }}</option>@endforeach
+                        </select>
+                        <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carCurrencyTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                    </div>
                 </div>
 
                 <div class="col-sm-12 mb-4">
@@ -95,6 +107,10 @@
         <!-- <a href="{{ url()->previous() }}" class="btn btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('carexpense.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    @include('car.carshop.carshop_modal')
+    @include('car.carlocation.carlocation_modal')
+    @include('car.cargarage.odometertype_modal')
+    @include('car.carexpensetype.carexpensetype_modal')
+    @include('car.cargarage.currencytype_modal')
 </div>
 @stop

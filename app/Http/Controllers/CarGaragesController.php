@@ -71,7 +71,7 @@ class CarGaragesController extends Controller
         $validated = request()->validate(
             [
                 //'cartankcapacity' => 'required',
-                'carpicture' => 'file|mimes:jpg,jpeg,png|max:2048',
+                // 'carpicture' => 'file|mimes:jpg,jpeg,png|max:2048',
                 'cardocument' => 'file|mimes:txt,jpg,jpeg,png,pdf|max:1024',
                 //'carpicture' => 'image',
             ]
@@ -156,13 +156,13 @@ class CarGaragesController extends Controller
             $width = $imageBig->width();
             $height = $imageBig->height();
 
-            // $imageBig->resize(512, 512);
             // Apply 30% ratio
-            $newWidth = (int) ($width * 0.7);
-            $newHeight = (int) ($height * 0.7);
+            // $newWidth = (int) ($width * 0.7);
+            // $newHeight = (int) ($height * 0.7);
 
             // Resize using calculated values
-            $imageBig->resize($newWidth, $newHeight);
+            // $imageBig->resize($newWidth, $newHeight);
+            $imageBig->resize(512, 256);
             Storage::disk('public')->put($folder .'/' . $imageName,(string) $imageBig->encode());
 
             // Save in DB

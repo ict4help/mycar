@@ -33,18 +33,18 @@
                                 <!-- <a href="{{ route('carodometertype.show',[$carodometertype->id]) }}" class="btn btn-sm btn-outline-info">{{__('general.View') }}</a> -->
                                 <!-- <a href="{{ route('carodometertype.edit',[$carodometertype->id]) }}" class="btn btn-sm btn-outline-success">{{__('general.Edit') }}</a> -->
 
-                                <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#carodometertypeModal{{$carodometertype->id}}">
+                                <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#carOdometerTypeModal{{$carodometertype->id}}">
                                   {{__('general.Edit') }}
                                 </button>
 
                                 <form enctype="multipart/form-data" method="POST" action="{{ route('carodometertype.update', $carodometertype->id) }}" style="display: inline;">
                                     @csrf
                                     @method('PUT')
-                                    <div class="modal fade" id="carodometertypeModal{{$carodometertype->id}}" tabindex="-1" aria-labelledby="carodometertypeModalLabel" aria-hidden="true">
+                                    <div class="modal fade" id="carOdometerTypeModal{{$carodometertype->id}}" tabindex="-1" aria-labelledby="carOdometerTypeModalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h1 class="modal-title fs-5" id="carodometertypeModalLabel">{{ __('general.Car_Odometer_Type') }}</h1>
+                                                    <h1 class="modal-title fs-5" id="carOdometerTypeModalLabel">{{ __('general.Car_Odometer_Type') }}</h1>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">

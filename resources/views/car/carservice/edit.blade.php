@@ -34,26 +34,32 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="shopName">{{ __('general.Car_Shop_Name') }}</label>
-                <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
-                    @foreach($shopnames as $shopname)
-                        <option value="{{ $shopname->id }}"
-                            @if($shopname->id == $carservice->carShop['id']) selected @endif>
-                            {{ $shopname->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="shopname" id="shopName" aria-label="shopName" required>
+                        @foreach($shopnames as $shopname)
+                            <option value="{{ $shopname->id }}"
+                                @if($shopname->id == $carservice->carShop['id']) selected @endif>
+                                {{ $shopname->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carShopModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-4 mb-4">
                 <label class="input-group mb-1" for="serviceType">{{ __('general.Car_Service_Type') }}</label>
-                <select class="form-select" name="servicetype" id="serviceType" aria-label="serviceType" required>
-                    @foreach($servicetypes as $servicetype)
-                        <option value="{{ $servicetype->id }}"
-                            @if($servicetype->id == $carservice->carServiceType['id']) selected @endif>
-                            {{ $servicetype->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="servicetype" id="serviceType" aria-label="serviceType" required>
+                        @foreach($servicetypes as $servicetype)
+                            <option value="{{ $servicetype->id }}"
+                                @if($servicetype->id == $carservice->carServiceType['id']) selected @endif>
+                                {{ $servicetype->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carServiceTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-4 mb-4">
@@ -68,19 +74,22 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carOdometer">{{ __('general.Car_Odometer') }}</label>
-                <input type="text" name="carodometer" maxlength="45" value="{{ old('carodometer', $carservice->carodometer ?? '') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
+                <input type="number" name="carodometer" min="0" value="{{ old('carodometer', $carservice->carodometer ?? '') }}" id="carOdometer" class="form-control" aria-label="carOdometer" required>
             </div>
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="carodometerType">{{ __('general.Car_Odometer_Type') }}</label>
-                <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
-                    @foreach($carodometertypes as $carodometertype)
-                        <option value="{{ $carodometertype->id }}"
-                            @if($carodometertype->id == $carservice->carOdometerType['id']) selected @endif>
-                            {{ $carodometertype->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="carodometertype" id="carodometerType" aria-label="carodometerType" required>
+                        @foreach($carodometertypes as $carodometertype)
+                            <option value="{{ $carodometertype->id }}"
+                                @if($carodometertype->id == $carservice->carOdometerType['id']) selected @endif>
+                                {{ $carodometertype->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carOdometerTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>            
 
             <div class="col-sm-6 mb-4">
@@ -90,14 +99,17 @@ use Carbon\Carbon as Carbon;
 
             <div class="col-sm-6 mb-4">
                 <label class="input-group mb-1" for="currencyType">{{ __('general.Currency') }}</label>
-                <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
-                    @foreach($currencies as $currency)
-                        <option value="{{ $currency->id }}"
-                            @if($currency->id == $carservice->carCurrency['id']) selected @endif>
-                            {{ $currency->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <div class="mb-4 input-group">
+                    <select class="form-select" name="currency" id="currencyType" aria-label="currencyType" required>
+                        @foreach($currencies as $currency)
+                            <option value="{{ $currency->id }}"
+                                @if($currency->id == $carservice->carCurrency['id']) selected @endif>
+                                {{ $currency->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carCurrencyTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                </div>
             </div>
 
             <div class="col-sm-12 mb-4">
@@ -110,6 +122,10 @@ use Carbon\Carbon as Carbon;
         <!-- <a href="{{ url()->previous() }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a> -->
         <a href="{{ route('carservice.index') }}" class="btn btn-sm btn-danger">{{ __('general.Cancel') }}</a>
     </form>
-
+    @include('car.carshop.carshop_modal')
+    @include('car.carlocation.carlocation_modal')
+    @include('car.carservicetype.carservicetype_modal')
+    @include('car.cargarage.odometertype_modal')
+    @include('car.cargarage.currencytype_modal')
 </div>
 @stop

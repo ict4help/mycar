@@ -53,6 +53,7 @@ return array(
     'App\\Http\\Controllers\\SettingsController' => $baseDir . '/app/Http/Controllers/SettingsController.php',
     'App\\Http\\Controllers\\Traits\\FileUploadTrait' => $baseDir . '/app/Http/Controllers/Traits/FileUploadTrait.php',
     'App\\Http\\Controllers\\TypesController' => $baseDir . '/app/Http/Controllers/TypesController.php',
+    'App\\Http\\Controllers\\UserActionsController' => $baseDir . '/app/Http/Controllers/UserActionsController.php',
     'App\\Http\\Controllers\\UsersController' => $baseDir . '/app/Http/Controllers/UsersController.php',
     'App\\Http\\Kernel' => $baseDir . '/app/Http/Kernel.php',
     'App\\Http\\Middleware\\Authenticate' => $baseDir . '/app/Http/Middleware/Authenticate.php',

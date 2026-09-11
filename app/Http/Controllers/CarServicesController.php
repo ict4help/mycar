@@ -10,6 +10,7 @@ use App\Models\CarService;
 use App\Models\CarServiceType;
 use App\Models\CarExpense;
 use App\Models\CarShop;
+use App\Models\CarLocation;
 use App\Models\CarExpenseType;
 use App\Models\CarOdometerType;
 use App\Models\CarFuelType;
@@ -26,9 +27,9 @@ class CarServicesController extends Controller
     public function index()
     {
         //
-        $count = DB::table('car_services')->where('created_by', Auth()->user()->id)->count();
+        $count = DB::table('car_services')->mine()->count();
         $carservices = CarService::all();
-        $carservices = CarService::where('created_by', Auth()->user()->id)->orderBy('id', 'desc')->take(5)->get();
+        $carservices = CarService::mine()->orderBy('id', 'desc')->take(5)->get();
 
         return view('car/carservice.index', compact('carservices', 'count'));
     }
@@ -39,13 +40,14 @@ class CarServicesController extends Controller
     public function create()
     {
         //
-        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $servicetypes = CarServiceType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $locationnames = CarLocation::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
+        $servicetypes = CarServiceType::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
-        return view('car/carservice.create', compact('carids', 'shopnames', 'carodometertypes', 'servicetypes', 'currencies'));
+        return view('car/carservice.create', compact('carids', 'shopnames', 'locationnames', 'carodometertypes', 'servicetypes', 'currencies'));
     }
 
     /**
@@ -92,13 +94,14 @@ class CarServicesController extends Controller
         //
         $carservice = CarService::mine()->findOrFail($id);
 
-        $carids = CarGarage::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $shopnames = CarShop::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $carodometertypes = CarOdometerType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $servicetypes = CarServiceType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
-        $currencies = CarCurrencyType::where('created_by', Auth()->user()->id)->orderBy('name', 'asc')->get();
+        $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
+        $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $locationnames = CarLocation::mine()->orderBy('name', 'asc')->get();
+        $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
+        $servicetypes = CarServiceType::mine()->orderBy('name', 'asc')->get();
+        $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
-        return view('car/carservice.edit', compact('carservice', 'carids', 'shopnames', 'carodometertypes', 'servicetypes', 'currencies'));
+        return view('car/carservice.edit', compact('carservice', 'carids', 'shopnames', 'locationnames', 'carodometertypes', 'servicetypes', 'currencies'));
     }
 
     /**

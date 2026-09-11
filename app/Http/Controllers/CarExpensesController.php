@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Request;
 use App\Models\CarGarage;
 use App\Models\CarExpense;
 use App\Models\CarShop;
+use App\Models\CarLocation;
 use App\Models\CarExpenseType;
 use App\Models\CarOdometerType;
 use App\Models\CarCurrencyType;
@@ -35,11 +36,12 @@ class CarExpensesController extends Controller
         //        
         $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
         $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $locationnames = CarLocation::mine()->orderBy('name', 'asc')->get();
         $expensestypes = CarExpenseType::mine()->orderBy('name', 'asc')->get();
         $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
         $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
-        return view('car/carexpense.create', compact('carids', 'shopnames', 'carodometertypes', 'expensestypes', 'currencies'));
+        return view('car/carexpense.create', compact('carids', 'shopnames', 'locationnames', 'carodometertypes', 'expensestypes', 'currencies'));
     }
 
     /**
@@ -88,11 +90,12 @@ class CarExpensesController extends Controller
         $carexpense = CarExpense::mine()->mine()->findOrFail($id);
         $carids = CarGarage::mine()->orderBy('name', 'asc')->get();
         $shopnames = CarShop::mine()->orderBy('name', 'asc')->get();
+        $locationnames = CarLocation::mine()->orderBy('name', 'asc')->get();
         $expensestypes = CarExpenseType::mine()->orderBy('name', 'asc')->get();
         $carodometertypes = CarOdometerType::mine()->orderBy('name', 'asc')->get();
         $currencies = CarCurrencyType::mine()->orderBy('name', 'asc')->get();
 
-        return view('car/carexpense.edit', compact('carexpense', 'carids', 'shopnames', 'carodometertypes', 'expensestypes', 'currencies'));
+        return view('car/carexpense.edit', compact('carexpense', 'carids', 'shopnames', 'locationnames', 'carodometertypes', 'expensestypes', 'currencies'));
     }
 
     /**

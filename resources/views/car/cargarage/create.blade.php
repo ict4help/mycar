@@ -47,7 +47,7 @@
                         <option value="" disabled selected>{{ __('general.Select') }}</option>
                         @foreach($carodometertypes as $carodometertype) <option value="{{ $carodometertype->id }}">{{ $carodometertype->name }}</option>@endforeach
                     </select>
-                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carodometerTypeModal"><i class="bi bi-plus-lg"></i></a></span>
+                    <span class="input-group-text" id="basic-addon1"><a data-bs-toggle="modal" data-bs-target="#carOdometerTypeModal"><i class="bi bi-plus-lg"></i></a></span>
                 </div>
             </div>
 
