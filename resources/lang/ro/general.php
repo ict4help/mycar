@@ -31,7 +31,7 @@ return [
     'ContactUs' => 'Contacteaza-ne',
 
     //Register
-    'One_Lower_Word_Only' => 'Numai un cuvant cu caractere mici',
+    'One_Lower_Word_Only' => 'Numai caractere mici si fara spatii',
     'Only_Letters_Allowed' => 'Numai caractere',
 
     //Login

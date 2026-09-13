@@ -31,7 +31,7 @@ return [
     'ContactUs' => 'Contact us',
 
     //Register
-    'One_Lower_Word_Only' => 'One lowercase word only',
+    'One_Lower_Word_Only' => 'Lowercase word only and no spaces',
     'Only_Letters_Allowed' => 'Only letters allowed',
 
     //Login

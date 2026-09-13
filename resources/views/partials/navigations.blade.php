@@ -100,14 +100,14 @@
 
 						<!-- Description Status -->
 						@if ($descstatus === 'Enabled')
-						<a href="{{ url('/description') }}" class="btn border-bottom text-start" style="width: 12rem;" type="button">
+						<a href="{{ url('/description') }}" class="btn border-bottom text-start mt-3" style="width: 12rem;" type="button">
 						{{ __('general.Description') }}
 						</a>       
 						@else
 						@endif
 						<!-- Description Status -->
 						@if ($docstatus === 'Enabled')
-						<a href="{{ url('/documentation') }}" class="btn border-bottom text-start" style="width: 12rem;" type="button">
+						<a href="{{ url('/documentation') }}" class="btn border-bottom text-start mt-3" style="width: 12rem;" type="button">
 						{{ __('general.Documentation') }}
 						</a>       
 						@else

@@ -27,7 +27,7 @@ class CarServicesController extends Controller
     public function index()
     {
         //
-        $count = DB::table('car_services')->mine()->count();
+        $count = CarService::mine()->count();
         $carservices = CarService::all();
         $carservices = CarService::mine()->orderBy('id', 'desc')->take(5)->get();
 

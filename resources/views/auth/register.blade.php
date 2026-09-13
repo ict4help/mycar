@@ -32,7 +32,7 @@
                             <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('general.Email') }}</label>
 
                             <div class="col-md-8">
-                                <input id="email" type="email" minlength="6" maxlength="45" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('One Lower Word Only') }}">
+                                <input id="email" type="email" minlength="6" maxlength="45" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" oninput="this.value = this.value.toLowerCase().replace(/\s/g, '')" required autocomplete="email" placeholder="{{ __('general.One_Lower_Word_Only') }}">
 
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">
