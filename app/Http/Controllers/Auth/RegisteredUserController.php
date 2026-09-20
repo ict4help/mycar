@@ -50,7 +50,7 @@ class RegisteredUserController extends Controller
         $user = User::create([
             'name' => $request->name,
             'role' => 'User',
-            'status' => 'Disabled',
+            'status' => 'Enabled',
             'language' => 'en',
             'email' => $request->email,
             'password' => Hash::make($request->password),

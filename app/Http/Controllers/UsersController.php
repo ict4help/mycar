@@ -119,29 +119,15 @@ class UsersController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
         $passwordcheck = Request::get('password');
         $passwordconfirmcheck = Request::get('password_confirmation');
-        $emailcheck = Request::get('email');
-        //dd($passwordcheck);
 
         Request::validate([
-            'email' => ['string', 'lowercase', 'email', 'max:45', 'unique:' . User::class],
-            // 'password' => ['required', Password::defaults()],
+            'email' => ['string', 'lowercase', 'email', 'max:45', 'unique:users,email,' . $id],
         ]);
 
-        /*if (Request::get('email') === 'admin@admin.com' OR Request::get('email') === 'user@admin.com') {
-
-            return redirect()->back()->with('error', __('general.Delete_Denied'));
-
-        }*/
-
-        if($passwordcheck !== $passwordconfirmcheck) {
-            return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
-        }
-
-        if (!$passwordcheck AND !$passwordconfirmcheck) {
-            $request = User::where('id', $id)->update([
+        if (!$passwordcheck && !$passwordconfirmcheck) {
+            User::where('id', $id)->update([
                 'role' => Request::get('role'),
                 'name' => Request::get('name'),
                 'email' => Request::get('email'),
@@ -151,27 +137,31 @@ class UsersController extends Controller
             ]);
 
             return redirect()->back()->with('success', __('general.Updated_Successfully'));
+        }
 
-        }elseif(!$passwordcheck OR !$passwordconfirmcheck) {
+        if (!$passwordcheck || !$passwordconfirmcheck) {
             return redirect()->back()->with('error', __('general.Password_And_Confirm_Required'));
-        }elseif($passwordcheck !== $passwordconfirmcheck) {
-            return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
-        }else{
-            Request::validate([
-                'password' => ['required', Password::defaults()],
-            ]);
-            $request = User::where('id', $id)->update([
-                'role' => Request::get('role'),
-                'name' => Request::get('name'),
-                'email' => Request::get('email'),
-                'status' => Request::get('status'),
-                'language' => Request::get('language'),
-                'password' => Hash::make(Request::get('password')),
-                'updated_by' => Auth::user()->id,
-            ]);
-
-            return redirect()->back()->with('success', __('general.Updated_Successfully'));
         }
+
+        if ($passwordcheck !== $passwordconfirmcheck) {
+            return redirect()->back()->with('error', __('general.Password_Does_Not_Match'));
+        }
+
+        Request::validate([
+            'password' => ['required', 'confirmed', Password::defaults()],
+        ]);
+
+        User::where('id', $id)->update([
+            'role' => Request::get('role'),
+            'name' => Request::get('name'),
+            'email' => Request::get('email'),
+            'status' => Request::get('status'),
+            'language' => Request::get('language'),
+            'password' => Hash::make(Request::get('password')),
+            'updated_by' => Auth::user()->id,
+        ]);
+
+        return redirect()->back()->with('success', __('general.Updated_Successfully'));
     }
 
     public function destroy(Request $request, string $id)
