@@ -37,7 +37,8 @@ class CronJobAll extends Command
 
         if ($cronjobArtisanstatus === 'YES') {
             \Artisan::call('run:updatecleanup');
-            \Artisan::call('run:artisancommands');            
+            \Artisan::call('run:artisancommands');
+            \Artisan::call('run:cronjob-alerts');
 
             $this->info('-------------------------------------');
             $this->info(now() . ' - All Cron executed...');
